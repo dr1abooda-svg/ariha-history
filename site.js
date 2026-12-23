@@ -30,7 +30,7 @@
  function announce(s){const a=$("actionStatus");if(a){a.textContent=s;a.classList.remove("sr");a.classList.add("status");a.style.position="fixed";a.style.bottom="12px";a.style.left="12px";a.style.zIndex="5";a.style.background="#fff";a.style.padding="8px 12px";setTimeout(()=>a.classList.add("sr"),2600)}}
  async function copy(text){try{await navigator.clipboard.writeText(text);announce("تم نسخ النص")}catch{const x=document.createElement("textarea");x.value=text;document.body.append(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch{};x.remove();announce(ok?"تم نسخ النص":"تعذر النسخ التلقائي؛ يمكنك تحديد النص ونسخه.")}}
  document.addEventListener("click",e=>{let x=e.target.closest("[data-copy], [data-copy-target]");if(x)copy(x.dataset.copy??$(x.dataset.copyTarget)?.textContent??"")});
- const labels={evidence:"الوثائق والخرائط",settlements:"قيود القرى والمزارع",sources:"المصادر",archives:"الدفاتر",claims:"المعلومات",families:"الأسر",gaps:"الفجوات والتساؤلات",people:"أعلام في الإحالات",names:"قراءات اسمية غير محققة",places:"المواضع الجغرافية",timeline:"الخط الزمني"};
+ const labels={latepeople:"الأسماء في السجلات المتأخرة",laterecords:"السجلات المتأخرة",evidence:"الوثائق والخرائط",settlements:"قيود القرى والمزارع",sources:"المصادر",archives:"الدفاتر",claims:"المعلومات",families:"الأسر",gaps:"الفجوات والتساؤلات",people:"أعلام في الإحالات",names:"قراءات اسمية غير محققة",places:"المواضع الجغرافية",timeline:"الخط الزمني"};
  const global=$("globalForm");
  if(global){
    let activeQuery="",activeCount=0,opened=false,serial=0;
@@ -112,6 +112,7 @@
   $("exportFiltered").addEventListener("click",()=>{
     if(scope==="names"){csv("ariha-readings-v3.csv",["المعرف","رقم داخل الحارة","المحلة","الاسم","حالة الاسم","الأب","حالة الأب","البديل","الموضع التقديري","المصدر","الإصدار"],shown.map(n=>[n.key,n.n,n.quarter,n.name,n.nameState,n.father,n.fatherState,n.alternativeFather,n.page,n.source,D.version]));return}
     const ids=new Set(shown.map(x=>x.id));let rows=[],headers=[];
+    if(scope==="latepeople"){headers=["المعرف","الاسم","الرسم","الفترة","السجل","الصفة","النطاق","الحدود","المصدر","الموضع","الحالة","النوع","الإصدار"];rows=D.latePeople.filter(x=>ids.has(x.id)).map(x=>[x.id,x.name,x.latin,x.period,x.record,x.role,x.scope,x.note,x.refs,x.locator,D.lateStates[x.state],D.lateKinds[x.kind],D.version])}
     if(scope==="evidence"){headers=["المعرف","النوع","الفترة","العنوان","المصدر","الموضع","الرابط","الحالة","الحدود","الحقوق"];rows=D.evidence.filter(x=>ids.has(x.id)).map(x=>[x.id,D.evidenceCategories[x.category],x.period,x.title,x.refs,x.locator,x.url,D.evidenceStates[x.state],x.limit,x.rights])}
     if(scope==="sources"){headers=["المعرف","العنوان","النوع","الوصول المسجل","التفاصيل","الرابط","الرابط البديل","تاريخ السجل"];rows=D.sources.filter(x=>ids.has(x.id)).map(x=>[x.id,x.title,x.kind,x.access,x.detail,x.url,x.direct,x.statusDate])}
     if(scope==="archives"){headers=["المعرف","ميلادي","هجري","الدفتر","موضع","الحدود","الإسناد","المصادر"];rows=D.archives.filter(x=>ids.has(x.id)).map(x=>[x.id,x.year,x.hijri,x.number,x.page,x.description,D.levels[x.level][0],x.refs])}
@@ -133,10 +134,10 @@
    $("compareForm").addEventListener("submit",e=>{e.preventDefault();compare();signal("compare",{})});compare()
  }
  if($("releaseA")){
-   cf("releaseA","3.1");cf("releaseB","3.2");
+   cf("releaseA","3.2");cf("releaseB","3.3");
    function compareReleases(){
     const a=D.releases.find(x=>x.version===$("releaseA").value),b=D.releases.find(x=>x.version===$("releaseB").value);
-    const labels={sources:"بطاقات المراجع",claims:"العبارات",archives:"الدفاتر",names:"البنود الترجيحية",families:"الأسر",gaps:"الفجوات المسجلة",verifiedNames:"أسماء محققة من الأصل",disputedFields:"حقول أب مختلفة مسجلة",places:"المواضع في الأطلس",mappedPlaces:"النقاط ذات إحداثيات مرجعية",timelineEvents:"سجلات الخط الزمني",evidenceRecords:"مواد المكتبة",villageRecords:"قيود القرى",farmRecords:"قيود المزارع"};
+    const labels={sources:"بطاقات المراجع",claims:"العبارات",archives:"الدفاتر",names:"البنود الترجيحية",families:"الأسر",gaps:"الفجوات المسجلة",verifiedNames:"أسماء محققة من الأصل",disputedFields:"حقول أب مختلفة مسجلة",places:"المواضع في الأطلس",mappedPlaces:"النقاط ذات إحداثيات مرجعية",timelineEvents:"سجلات الخط الزمني",evidenceRecords:"مواد المكتبة",villageRecords:"قيود القرى",farmRecords:"قيود المزارع",latePeople:"مواضع ذكر أسماء متأخرة",lateRecords:"بطاقات سجلات متأخرة",lateStats:"مؤشرات سكانية وصفية"};
     $("releaseComparison").innerHTML=table(["المؤشر",a.version,b.version,"التغير"],Object.entries(labels).map(([k,label])=>{const x=a[k],y=b[k];return [label,esc(x??"لم يُقَس"),esc(y??"لم يُقَس"),x==null||y==null?"غير قابل للمقارنة":y-x===0?"دون تغير":(y-x>0?"+":"")+(y-x)]}),"المقارنة بين إصدارات منشورة");
    }
    $("releaseA").addEventListener("change",compareReleases);$("releaseB").addEventListener("change",compareReleases);compareReleases()

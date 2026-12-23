@@ -1,7 +1,7 @@
 /* Local report only. Files are never uploaded. */
 (function(root){
  "use strict";
- function parse(text,ack=false,version="3.2"){
+ function parse(text,ack=false,version="3.3"){
   const rows=[];let row=[],col="",quoted=false;
   for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){col+='"';i++}else if(c==='"')quoted=false;else col+=c}else if(c==='"'&&col==="")quoted=true;else if(c===','){row.push(col);col=""}else if(c==='\n'){row.push(col.replace(/\r$/,""));rows.push(row);row=[];col=""}else col+=c}
   if(quoted)throw Error("ملف CSV غير صالح: علامات اقتباس غير مغلقة.");if(col||row.length)rows.push([...row,col.replace(/\r$/,"")]);
@@ -17,7 +17,7 @@
    const id=r[gi]?.trim(),state=r[si]?.trim(),raw=r[ci]?.trim(),value=Number(raw?.replaceAll(",",""));
    if(!id||/^total|^grand total|^الإجمالي/i.test(id)){rejected.summary++;continue}
    if((ei>=0&&r[ei]?.trim()!=="ariha_search")||(vi>=0&&r[vi]?.trim()!==version)){rejected.excluded++;continue}
-   if(!/^(G(?:0[1-9]|1[0-6])|unmapped)$/.test(id)||!["has_results","no_results"].includes(state)||!raw||!/^\d+(?:,\d{3})*$/.test(raw)||!Number.isSafeInteger(value)||value<0){rejected.invalid++;continue}
+   if(!/^(G(?:0[1-9]|1[0-7])|unmapped)$/.test(id)||!["has_results","no_results"].includes(state)||!raw||!/^\d+(?:,\d{3})*$/.test(raw)||!Number.isSafeInteger(value)||value<0){rejected.invalid++;continue}
    const key=[id,state,scope>=0?r[scope]?.trim():""].join("|");
    if(seen.has(key)){rejected.duplicate++;continue}seen.add(key);
    usable++;const v=data.get(id)||{total:0,zero:0};v.total+=value;if(state==="no_results")v.zero+=value;data.set(id,v);

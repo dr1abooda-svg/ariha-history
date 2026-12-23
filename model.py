@@ -55,3 +55,9 @@ version=d['version']='3.2'
 sources={s['id']:s for s in d['sources']}
 claims={c[0]:c for c in d['claims']}
 gaps={g['id']:g for g in d['gaps']}
+from late_ottoman import add_late
+add_late(d)
+version=d['version']='3.3'
+sources={s['id']:s for s in d['sources']}
+claims={c[0]:c for c in d['claims']}
+gaps={g['id']:g for g in d['gaps']}

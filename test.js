@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm'),{search,normalize,match}=require('./search-core'),{parse,merge}=require('./report');
 const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync('catalog-data.js','utf8'),c);vm.runInContext(fs.readFileSync('catalog-index.js','utf8'),c);let {data:d,index}=c.window.ARIHA;const ids=q=>search(q,index).map(r=>r.id).join('|');
-assert.equal(index.length,717);assert.equal(d.candidates.length,500);assert.equal(d.claims.length,50);assert.equal(d.sources.length,36);assert.equal(d.archives.length,13);assert.equal(d.families.length,7);assert.equal(d.gaps.length,16);
+assert.equal(index.length,777);assert.equal(d.candidates.length,500);assert.equal(d.claims.length,59);assert.equal(d.sources.length,42);assert.equal(d.archives.length,20);assert.equal(d.families.length,7);assert.equal(d.gaps.length,17);
 for(const [a,b] of [['1040','١٠٤٠'],['1040','۱۰۴۰'],['عبد الرحيم','عبدالرحيم'],['عَبْد الرَّحِيم','عبد الرحيم'],['آل المفتي','ال المفتي']]){assert.ok(ids(a),a);assert.equal(ids(a),ids(b),a+" = "+b);}
 assert.ok(ids('G01').includes('G01'));assert.ok(ids('آل المفتي').includes('G05'));assert.ok(ids('N017').startsWith('N017'));
 assert.equal(search('يوسف بن حسن',index).filter(r=>r.kind==='names'&&r.title==='يوسف · الأب: حسن').length,54);
@@ -15,7 +15,7 @@ assert.equal(merge(a,b).find(x=>x.id==='G05').current,null);assert.equal(merge(a
 assert.throws(()=>parse('Gap ID,Result state,Event count\nG01,no_results,2\n'),/الإصدار/);
 assert.equal(parse('Gap ID,Result state,Event count\nG01,no_results,2\n',true).total,2);
 assert.ok(fs.readFileSync('operator.html','utf8').includes('noindex'));assert.ok(!fs.readFileSync('operator.html','utf8').match(/metrics\.js|cloudflareinsights|googletagmanager/));
-assert.equal(d.places.length,22);assert.equal(d.places.filter(p=>p.lat!=null).length,14);assert.equal(d.timeline.length,31);
+assert.equal(d.places.length,22);assert.equal(d.places.filter(p=>p.lat!=null).length,14);assert.equal(d.timeline.length,37);
 const idsBy={sources:new Set(d.sources.map(x=>x.id)),claims:new Set(d.claims.map(x=>x[0])),gaps:new Set(d.gaps.map(x=>x.id)),places:new Set(d.places.map(x=>x.id)),archives:new Set(d.archives.map(x=>x.id))};
 for(const r of [...d.places,...d.timeline]){for(const [key,group] of [['refs','sources'],['claims','claims'],['gaps','gaps'],['places','places'],['archive','archives']])for(const id of (r[key]||'').split(' ').filter(Boolean))assert.ok(idsBy[group].has(id),r.id+': '+id)}
 const geo=JSON.parse(fs.readFileSync('places.geojson'));assert.equal(geo.features.length,14);
@@ -26,4 +26,12 @@ const v31=parse(header+'G15,no_results,4,ariha_search,3.1\nG01,has_results,7,ari
 console.log('PASS: atlas coordinates, no fabricated geometry, historical references, timeline cross-links and versioned report');
 console.log('PASS: dataset counts, 5 normalization pairs, gap links, duplicate name records, field disputes, 7 report checks, no trackers on operator page');
 
-assert.equal(d.evidence.length,12);assert.equal(d.villages.length,11);assert.equal(d.farms.length,14);assert.equal(d.villages.reduce((s,r)=>s+r.households,0),397);assert.equal(d.villages.reduce((s,r)=>s+(r.bachelors??0),0),46);assert.equal(d.villages.reduce((s,r)=>s+r.imams,0),13);assert.equal(d.villages.find(r=>r.id==='V04').bachelors,null);assert.ok(d.evidence.every(r=>r.refs.split(' ').every(id=>idsBy.sources.has(id))));assert.equal(d.claims.find(c=>c[0]==='C22')[5],'verified');assert.ok(ids('بسرفوث').includes('F04'));assert.ok(ids('كفرلاتا').includes('V09'));assert.ok(ids('D09').startsWith('D09'));assert.equal(parse(header+'G16,no_results,2,ariha_search,3.2\n').total,2);console.log('PASS: evidence catalog, village and farm extraction, total counts, search, source references and 3.2 measurements');
+assert.equal(d.evidence.length,12);assert.equal(d.villages.length,11);assert.equal(d.farms.length,14);assert.equal(d.villages.reduce((s,r)=>s+r.households,0),397);assert.equal(d.villages.reduce((s,r)=>s+(r.bachelors??0),0),46);assert.equal(d.villages.reduce((s,r)=>s+r.imams,0),13);assert.equal(d.villages.find(r=>r.id==='V04').bachelors,null);assert.ok(d.evidence.every(r=>r.refs.split(' ').every(id=>idsBy.sources.has(id))));assert.equal(d.claims.find(c=>c[0]==='C22')[5],'verified');assert.ok(ids('بسرفوث').includes('F04'));assert.ok(ids('كفرلاتا').includes('V09'));assert.ok(ids('D09').startsWith('D09'));assert.equal(parse(header+'G16,no_results,2,ariha_search,3.2\n',false,'3.2').total,2);console.log('PASS: evidence catalog, village and farm extraction, total counts, search, source references and 3.2 measurements');
+
+assert.equal(d.latePeople.length,21);assert.equal(d.lateRecords.length,10);assert.equal(d.lateRelations.length,4);assert.equal(d.lateStats.length,4);
+assert.ok(d.latePeople.every(p=>d.lateRecords.some(r=>r.id===p.record)&&p.refs.split(' ').every(id=>idsBy.sources.has(id))));
+assert.ok(d.lateRelations.every(rel=>[rel.parent,rel.child].every(id=>d.latePeople.some(p=>p.id===id&&p.record===rel.record))));
+assert.ok(d.latePeople.find(p=>p.id==="P05").scope.includes("غير مثبتة"));assert.ok(d.latePeople.find(p=>p.id==="P21").scope.includes("مرجحة"));
+assert.ok(ids("3724").includes("nfs3724"));assert.ok(ids("محمد نجيب").includes("P11"));assert.ok(ids("أحمد فهمي").includes("P16"));assert.ok(ids("الحكم 191").includes("R01"));
+assert.equal(parse(header+'G17,no_results,2,ariha_search,3.3\n').total,2);
+console.log('PASS: late Ottoman register, mentions vs identity, relationship and source references, archival search, 3.3 report');

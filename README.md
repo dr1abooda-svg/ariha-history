@@ -40,3 +40,10 @@ operator.html أداة محلية بلا Cloudflare أو GA، noindex، لا ت�
 - evidence.html تعرض 12 مادة، منها 4 خرائط تاريخية مرتبطة لدى الحافظ، ومجموعات سالنامات رسمية ونسخة مصورة مرتبطة، ومواضع النص الرسمي والأصول المطلوبة. لا إعادة نشر للصور.
 - evidence.py بيانات قابلة للمراجعة: 11 قرية و14 مزرعة في TD 397 الأصل 573–578؛ 397 خانة. تظل القراءات الاسمية غير محققة؛ الإحداثيات الحديثة لا تثبت حدودًا تاريخية.
 - evidence.csv وbani-alim-1536.csv للتنزيل؛ تشغيل build.py ثم validate.py وnode test.js. قياس 3.2 مع G16 وفئات البحث الجديدة.
+
+## 3.3 — السجلات العثمانية المتأخرة
+- `late_ottoman.py` adds sourced data and explicit limits; `late_ottoman_page.py` generates `late-ottoman.html`, with 21 name mentions, ten records, four explicit parent-child links from one transcribed order, and four contextual statistics rows.
+- `late-people.csv` and `late-records.csv` are generated UTF-8 BOM exports; filter export is also available.
+- NFS.d 3724 (1849) is identified from Yıldırım, p. 148 n. 692; its Ariha pages have not been obtained. HESD 191, MVL 1060/8 and 1060/9, ŞD.2271/34.27 and the 1313 yearbook have source-local citations with limitations. None is presented as an exhaustive register of residents, an original-image verification, or proof of modern descent.
+- Analytics index version 3.3 retains prior consent and topic-only measurement. Rebuild and test: `python3 build.py && python3 validate.py && node test.js`.
+- `late_supplement.py` renders an explicitly separate, sourced appendix: a 1523 judge, candidate 1732–1734 judicial appointment mentions whose geography needs checking, two family-linked libraries in a Maarif-yearbook study with inconsistent year citations, and additional access catalogs. These supplementary leads are not counted in or exported as part of the 21 core mentions.

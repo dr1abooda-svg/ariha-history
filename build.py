@@ -5,7 +5,7 @@ def e(s):return html.escape(str(s if s is not None else ''),quote=True)
 def js(s):return json.dumps(s,ensure_ascii=False,separators=(',',':')).replace('</',r'<\/')
 URL='https://dr1abooda-svg.github.io/ariha-history/'
 GITHUB='https://github.com/dr1abooda-svg/ariha-history'
-nav=[('index.html','الرئيسية'),('sources.html','المصادر'),('evidence.html','الوثائق والخرائط'),('archives.html','الدفاتر'),('names.html','الأسماء'),('families.html','الأسر'),('claims.html','المعلومات'),('map.html','الخريطة'),('timeline.html','الخط الزمني'),('research.html','الفجوات'),('updates.html','التحديثات')]
+nav=[('index.html','الرئيسية'),('sources.html','المصادر'),('evidence.html','الوثائق والخرائط'),('archives.html','الدفاتر'),('late-ottoman.html','السجلات المتأخرة'),('names.html','الأسماء'),('families.html','الأسر'),('claims.html','المعلومات'),('map.html','الخريطة'),('timeline.html','الخط الزمني'),('research.html','الفجوات'),('updates.html','التحديثات')]
 paths=[]
 def link(url,label,cls=''):
  return f'<a href="{e(url)}"'+(f' class="{e(cls)}"' if cls else '')+f'>{e(label)}</a>'
@@ -43,15 +43,15 @@ def page(path,title,desc,body,navkey=None,tracked=True,exclude=False):
  canonical=URL+('' if path=='index.html' else path)
  menu=''.join(f'<a href="{p}"'+(' aria-current="page"' if p==(navkey or path) else '')+f'>{label}</a>' for p,label in nav)
  verification='<meta name="google-site-verification" content="D7kgadDrrdnB3zpKI3mFbXgS_pk0qoxIMCq4gVQQ17U">' if path=='index.html' else ''
- data=('<script defer src="catalog-data.js?v=3.2"></script>'+('<script defer src="catalog-index.js?v=3.2"></script>' if path=='index.html' else '')+'<script defer src="search-core.js?v=3.2"></script><script defer src="site.js?v=3.2"></script>') if tracked else '<script defer src="report.js?v=3.2"></script>'
- data+=('<script defer src="atlas.js?v=3.2"></script>' if path in ['map.html','timeline.html'] else '')
- metrics='<script defer src="metrics.js?v=3.2"></script>' if tracked else ''
+ data=('<script defer src="catalog-data.js?v=3.3"></script>'+('<script defer src="catalog-index.js?v=3.3"></script>' if path=='index.html' else '')+'<script defer src="search-core.js?v=3.3"></script><script defer src="site.js?v=3.3"></script>') if tracked else '<script defer src="report.js?v=3.3"></script>'
+ data+=('<script defer src="atlas.js?v=3.3"></script>' if path in ['map.html','timeline.html'] else '')
+ metrics='<script defer src="metrics.js?v=3.3"></script>' if tracked else ''
  # Cloudflare remains independent per user's request. No beacon or Google tag on report.
  cf="""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0b0995cf94fd4c479b79a5e76665ea95"}'></script>""" if tracked else ''
  consentbar='<div id="consentMount"></div>' if tracked else ''
  pageSearch='<a href="index.html#search" class="top-search">بحث شامل</a>' if tracked else ''
  Path(path).write_text(f'''<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | أرشيف أريحا</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)} | أرشيف أريحا"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}">{verification}{csp}{'<meta name="robots" content="noindex, nofollow">' if exclude else ''}<link rel="stylesheet" href="platform.css?v=3.2"><script type="application/ld+json">{js({'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':canonical,'inLanguage':'ar','dateModified':date,'isPartOf':{'@type':'WebSite','name':'أرشيف أريحا','url':URL}})}</script>{data}{metrics}</head><body data-page="{e(path)}"><a class="skip" href="#main">انتقل للمحتوى</a><header><div class="shell top"><a class="brand" href="index.html"><span class="seal">أ</span><span>أرشيف أريحا<small>الذاكرة التاريخية · إدلب، سوريا</small></span></a>{pageSearch}<nav aria-label="التنقل الرئيسي">{menu}</nav></div></header>{consentbar}<main id="main" class="shell">{body}<p id="actionStatus" role="status" class="sr"></p></main><footer><div class="shell foot"><div><strong>أرشيف أريحا</strong><p>منصة بحثية منشأة بالذكاء الاصطناعي. لا تمثل جهة أرشيفية رسمية، ولا تثبت الأنساب المعاصرة.</p><small>الإصدار {version} · {date}</small></div><div class="footlinks">{link('method.html','المنهج والخصوصية')} {link('contribute.html','المساهمة والتصحيح')} {link('updates.html','سجل التغييرات')} {link(GITHUB,'GitHub')} {'<button type="button" class="quiet" id="privacySettings">خيارات التحليلات</button>' if tracked else ''}</div></div></footer>{cf}</body></html>''',encoding='utf-8')
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | أرشيف أريحا</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)} | أرشيف أريحا"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}">{verification}{csp}{'<meta name="robots" content="noindex, nofollow">' if exclude else ''}<link rel="stylesheet" href="platform.css?v=3.3"><script type="application/ld+json">{js({'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':canonical,'inLanguage':'ar','dateModified':date,'isPartOf':{'@type':'WebSite','name':'أرشيف أريحا','url':URL}})}</script>{data}{metrics}</head><body data-page="{e(path)}"><a class="skip" href="#main">انتقل للمحتوى</a><header><div class="shell top"><a class="brand" href="index.html"><span class="seal">أ</span><span>أرشيف أريحا<small>الذاكرة التاريخية · إدلب، سوريا</small></span></a>{pageSearch}<nav aria-label="التنقل الرئيسي">{menu}</nav></div></header>{consentbar}<main id="main" class="shell">{body}<p id="actionStatus" role="status" class="sr"></p></main><footer><div class="shell foot"><div><strong>أرشيف أريحا</strong><p>منصة بحثية منشأة بالذكاء الاصطناعي. لا تمثل جهة أرشيفية رسمية، ولا تثبت الأنساب المعاصرة.</p><small>الإصدار {version} · {date}</small></div><div class="footlinks">{link('method.html','المنهج والخصوصية')} {link('contribute.html','المساهمة والتصحيح')} {link('updates.html','سجل التغييرات')} {link(GITHUB,'GitHub')} {'<button type="button" class="quiet" id="privacySettings">خيارات التحليلات</button>' if tracked else ''}</div></div></footer>{cf}</body></html>''',encoding='utf-8')
 # Home
 cats=[]
 for t in d['sourceTypes']:
@@ -61,19 +61,20 @@ home=f'''<section class="hero" id="search"><div class="hero-copy"><p class="eyeb
 home+=section('مكتبة المصادر','<div class="categories">'+''.join(cats)+'</div><p class="muted">الأعداد لبطاقات المراجع وقنوات الوصول. قد يرد العمل الواحد في أكثر من بطاقة.</p>', 'library','تصفّح حسب نوع المادة وحالة وصولها.')
 home+=section('استكشف التاريخ عبر المكان والزمن','<div class="explore-grid">'+
  '<a href="map.html" class="explore-card explore-map"><div><span>الأطلس الجغرافي</span><h3>الخريطة التاريخية</h3><p>14 نقطة حديثة و8 مواضع تحتاج تحديدًا تاريخيًا.</p><strong>استكشف الخريطة ←</strong></div><div class="explore-motif" aria-hidden="true">⌖</div></a>'+
- '<a href="timeline.html" class="explore-card explore-time"><div><span>الشواهد عبر العصور</span><h3>الخط الزمني</h3><p>31 سجلًا تاريخيًا وإحالة من العصور القديمة إلى 2011.</p><strong>تصفح الخط الزمني ←</strong></div><div class="explore-motif" aria-hidden="true">↕</div></a></div>','explore')
+ '<a href="timeline.html" class="explore-card explore-time"><div><span>الشواهد عبر العصور</span><h3>الخط الزمني</h3><p>37 سجلًا تاريخيًا وإحالة من العصور القديمة إلى 2011.</p><strong>تصفح الخط الزمني ←</strong></div><div class="explore-motif" aria-hidden="true">↕</div></a></div>','explore')
 home+=section('وثائق وخرائط من الأرشيف',grid([card(link('evidence.html#items','الخرائط والوثائق الأصلية'),'<p>4 خرائط تاريخية مرتبطة بفهرس الحافظ، ونسخ سالنامات، ونقل رسمي للدفاتر.</p>'+link('evidence.html','فتح المكتبة','primary')),card(link('evidence.html#villages','جبل بني عليم في 1536'),'<p>11 قرية و14 مزرعة؛ 397 خانة، مع صفحات القيود ودليل المقارنة.</p>'+link('evidence.html#farms','تصفح الاستخراج','button'))]),'evidence-library')
+home+=section('السجلات المتأخرة والأسماء',grid([card(link('late-ottoman.html#late-names','21 موضع ذكر اسم من 1724 إلى 1895–1896'),'<p>ثلاثة أجيال في أمر سلطاني، أسماء أختام 1867، وكلاء 1877، ومدير وأعضاء ناحية أريحا في سالنامة 1313.</p>'+link('late-ottoman.html','افتح سجل الأسماء والمصادر','primary')),card(link('late-ottoman.html#R02','دفتر النفوس NFS.d 3724 — 1849'),'<p>رقم حفظ محدد بإحالة أكاديمية؛ صورة القسم الاسمي غير متاحة بعد.</p>'+link('late-ottoman.html#late-requests','طلبات المقابلة والاستكمال','button'))]),'late-ottoman')
 home+=section('مسارات البحث' ,grid([
  card(link('td1040.html','دفتر 1040 · 1526م'),'<p>عليم بن صباح وعبد الرحيم: إحالة المحققين والصفحات المطلوبة.</p>'+link('research.html#G01','ما الدليل الناقص؟','ref'),eyebrow='التحرير المبكر'),
  card(link('td397.html','دفتر 397 · 1536م'),'<p>المحلتان والفئات المسجلة والاقتصاد، مع فهرس القراءات وقيود التحقق.</p>'+link('names.html','فهرس الأسماء','ref'),eyebrow='التحرير المفصّل'),
  card(link('family-mufti.html','الأسر في المصادر'),'<p>آل المفتي وست أسر أخرى وردت في الغزي، مع روابط الأدلة والفجوات.</p>'+link('families.html','جميع الأسر','ref'),eyebrow='تاريخ الأسر'),
  card(link('compare.html','المقارنة عبر السنوات'),'<p>قارن نطاقات الدفاتر والمواضع قبل أي استنتاج عن السكان أو الأنساب.</p>'+link('archives.html','سجل الدفاتر','ref'),eyebrow='أدوات الباحث')
 ]),'overview')
-home+=section('ما الجديد؟',notice('الإصدار 3.2 · 23 ديسمبر 2026','مكتبة وثائق وخرائط، واستخراج قرى ومزارع جبل بني عليم من النص الرسمي، ومسار السالنامات المتأخرة. لم تُضاف أسماء محققة من المخطوط. '+link('updates.html','عرض تفاصيل التغيير'))+'<div class="action-row">'+link('research.html','عرض الفجوات وطرق الوصول','primary')+link('contribute.html','ساهم بتصحيح موثق','button')+'</div>','progress')
+home+=section('ما الجديد؟',notice('الإصدار 3.3 · 23 ديسمبر 2026','21 موضع ذكر اسم في النصوص المتأخرة، 10 بطاقات سجلات، وتحديد دفتر نفوس 1849. لا أسماء جديدة مقابلة بصور المخطوطات. '+link('updates.html','عرض تفاصيل التغيير'))+'<div class="action-row">'+link('research.html','عرض الفجوات وطرق الوصول','primary')+link('contribute.html','ساهم بتصحيح موثق','button')+'</div>','progress')
 page('index.html','ذاكرة أريحا','أرشيف تاريخي لأريحا في إدلب، الدفاتر العثمانية والأسماء والأسر والمصادر والفجوات مع بيان درجات التحقق.',home)
 # Sources
 body=heading('مكتبة المصادر','تصنيف المادة والإتاحة وموضع الاستناد، مع ربط كل مرجع بما يستند إليه وما ينقصه.')
-body+=notice('كيف تُقرأ حالة الوصول؟','الحالة تصف آخر فحص مسجل، وليست فحصًا حيًا للرابط. المصادر S27–S36 فُحصت في 3.2 بحسب نوع الإتاحة، وS25–S26 في 3.1؛ بقية الحالات من البحث السابق. تاريخ السجل '+date+'؛ لم تُراجع جميع الأصول. تكرار الرابط أو العمل لا يُعد شاهدًا مستقلًا.')
+body+=notice('كيف تُقرأ حالة الوصول؟','الحالة تصف آخر فحص مسجل، وليست فحصًا حيًا للرابط. المصادر S37–S42 فُحصت في 3.3، والمصادر S27–S36 فُحصت في 3.2 بحسب نوع الإتاحة، وS25–S26 في 3.1؛ بقية الحالات من البحث السابق. تاريخ السجل '+date+'؛ لم تُراجع جميع الأصول. تكرار الرابط أو العمل لا يُعد شاهدًا مستقلًا.')
 body+=controls('sources',select('filterType','نوع المادة',[(t['id'],t['label']) for t in d['sourceTypes']])+select('filterAccess','حالة الإتاحة',list(d['accessLabels'].items())))
 for t in d['sourceTypes']:
  cards=[]
@@ -92,7 +93,7 @@ for t in d['sourceTypes']:
 page('sources.html','مكتبة المصادر','أنواع المراجع التاريخية للأريحا وحالة الوصول إلى كل مرجع ومواضع البحث.',body)
 # Archives
 body=heading('الدفاتر والسجلات','تسلسل تاريخي لقيود أريحا والمواضع المطلوبة. الفهرسة لا تعني أن الصفحات عوينت.')
-body+=f'<div class="action-row">{link("compare.html","مقارنة دفترين","primary")} {link("research.html#requests","خطة طلب الوثائق","button")}</div>'+controls('archives',select('filterLevel','درجة الاستناد',[(k,v[0]) for k,v in d['levels'].items() if k in ['missing','indirect']]))
+body+=f'<div class="action-row">{link("compare.html","مقارنة دفترين","primary")} {link("research.html#requests","خطة طلب الوثائق","button")}</div>'+controls('archives',select('filterLevel','درجة الاستناد',[(k,v[0]) for k,v in d['levels'].items() if k in ['missing','indirect','verified','pending']]))
 cards=[]
 for a in d['archives']:
  target=a['id']+'.html' if a['id'] in ['td1040','td397'] else '#'+a['id']
@@ -114,12 +115,14 @@ page('claims.html','سجل المعلومات ودرجات التوثيق','ال
 def familycard(f):
  return card(e(f['title']),badge('indirect')+f'<p>{e(f["description"])}</p><dl><dt>تسميات أخرى في المصدر</dt><dd>{e(f["aliases"])}</dd><dt>أعلام مذكورون</dt><dd>{e(f["people"])}</dd><dt>الموضع</dt><dd>الغزي، ج1 ص {e(f["page"])}</dd></dl>'+refs(f['refs'])+gaplinks([f['gap']])+'<div class="action-row">'+(link('family-mufti.html','ملف آل المفتي','button') if f['id']=='family0' else '')+copybtn(f['title']+' | نهر الذهب ج1 ص '+f['page']+' | '+URL+'families.html#'+f['id'])+correction(f['id'])+'</div>',f['id'],attrs('families',' '.join(f.values())),f['id'])
 body=heading('الأسر التاريخية','أسماء الأسر كما وردت في نهر الذهب، دون ربط تلقائي بأشخاص معاصرين.')+notice('حدود هذه القائمة','الأسر السبع تعود إلى فصل واحد لكامل الغزي، ج1 ص409–410. الألقاب والروايات المذكورة فيه تحتاج سلاسل مستقلة لإثبات القرابة.')+controls('families')+grid([familycard(f) for f in d['families']])
+body+=section('قرائن نسب جديدة في النصوص المتأخرة',notice('قرينة لا مطابقة',link('late-ottoman.html#relations','أسرة الحاج حسن باشه بن أبي بكر (1724)')+' · '+link('late-ottoman.html#P21','محمود نوري أفندي مفتي زاده (1313هـ)')+'؛ لا تُربط هذه الأسماء آليًا بالأسر السبع أو المعاصرة.'))
 page('families.html','الأسر التاريخية','سبع أسر في نهر الذهب وأسماؤها البديلة والأعلام والإحالات.',body)
 page('family-mufti.html','آل المفتي عبر المصادر','ملف الأسرة: ما أورده الغزي عن أسمائها وأعلامها، وما يحتاج للوصول إلى وثائق تعيين وقرابة.',heading('آل المفتي','الألقاب والروايات التاريخية بحسب مصدرها، مع مسار تحقق مستقل.')+familycard(d['families'][0])+section('السؤال البحثي',gaplinks(['G05','G04'])+notice('الخطوة التالية',e(gaps['G05']['next']))),'families.html')
 # Names: static referral people + browser pagination for 500
 body=heading('فهرس الأسماء','قراءات منقولة من المدونة وليست تفريغًا محققًا من الأصل. كل بند له معرّف ثابت مستقل عن تشابه الأسماء.')
 body+=notice('حالة القائمة','لا اسم محقق من صورة الأصل في قائمة 1536. توجد سبعة حقول للأب تختلف بين مقتطف المالك وبيانات النسخة السابقة. رقم الصفحة لكل بند تقديري بحسب ترتيب القائمة. '+link('updates.html#reading-changes','عرض الاختلافات'),'warning')
 rows=[[e(p[0]),e(p[1]),e(p[2]),e(p[3]),badge(p[4])+refs(p[5])] for p in d['people']]
+body+=notice('سجل الأسماء المتأخرة (من 1724)',link('late-ottoman.html#late-names','21 موضع ذكر اسم في النصوص المتأخرة')+' · '+link('late-ottoman.html#relations','ثلاثة أجيال في حكم 191')+'؛ قائمة منفصلة عن قراءات 1536.')
 body+=section('أسماء وردت بإحالات تاريخية',table(['الاسم','الفترة','المكان','الصفة / حدود الدلالة','الإسناد'],rows,'أسماء وردت بإحالات؛ مستقلة عن قائمة 1536'),'people')
 body+=section('القراءات الاسمية لسنة 1536',controls('names',select('filterQuarter','المحلة',[(x,x) for x in dict.fromkeys(n['quarter'] for n in d['candidates'])])+select('filterFather','حالة الأب',[('disputed','مختلف عليه'),('unknown','غير مقروء'),('tentative','ترجيحي')]))+f'<div id="namesResults" role="region" aria-label="نتائج الأسماء"></div><div id="pager" class="action-row"><button id="prevNames">السابق</button><span id="pageInfo" role="status"></span><button id="nextNames">التالي</button><button id="printNames">طباعة كل المطابقات</button></div><noscript><p>يتطلب البحث تشغيل JavaScript. {link("readings.csv","تنزيل قائمة القراءات كاملة")}</p></noscript>', 'readings')
 page('names.html','فهرس الأسماء','بحث في 500 بند ترجيحي من قائمة 1536 وبيان حالة الاسم والأب والموضع.',body)
@@ -131,7 +134,7 @@ cards=[]
 for g in d['gaps']:
  cards.append(card(e(g['title']),f'<span class="badge {e(g["status"])}">{e(d["gapStatuses"][g["status"]][0])}</span> <span class="badge priority">{e(d["gapPriorities"][g["priority"]])}</span><p><b>المعروف</b> — {e(g["known"])}</p><dl><dt>المطلوب</dt><dd>{e(g["missing"])}</dd><dt>سبب القيد</dt><dd>{e(g["reason"])}</dd><dt>الخطوة التالية</dt><dd>{e(g["next"])}</dd><dt>مسؤول المتابعة</dt><dd>{e(g["owner"])}</dd><dt>موعد المراجعة</dt><dd>{e(g["followUp"])}</dd></dl><details data-gap="{g["id"]}"><summary>شرط الإغلاق والعبارات المرتبطة</summary><p>{e(g["close"])}</p>{claimlinks(g["claims"].split())}</details>'+refs(g['refs'])+'<div class="action-row">'+correction(g['id'])+'</div>',g['id'],attrs('gaps',' '.join(str(v) for v in g.values()),{'status':g['status'],'priority':g['priority'],'topic':g['topic']}),g['id']+' · '+g['period']))
 body+=grid(cards)
-body+=notice('مواد جديدة لإغلاق الفجوات',link('evidence.html','مكتبة الوثائق والخرائط')+' · '+link('evidence.html#villages','قيود قرى جبل بني عليم')+' · '+link('evidence.html#yearbooks','السالنامات'))
+body+=notice('مواد جديدة لإغلاق الفجوات',link('late-ottoman.html','السجلات المتأخرة والأسماء')+' · '+link('evidence.html','مكتبة الوثائق والخرائط')+' · '+link('evidence.html#villages','قيود قرى جبل بني عليم')+' · '+link('evidence.html#yearbooks','السالنامات'))
 body+=section('خطة طلب الوثائق',table(['الدفتر','الموضع المطلوب','عدد الصفحات الأولي'],[[a,b,str(c)] for a,b,c in [('1040','887–892',6),('397','535–537',3),('454','381–384',4),('493','442–446',5),('610','440–444',5)]],'23 صفحة أولية؛ راجع الترقيم والامتداد قبل الطلب')+refs('S02 S03 S04 S08 S19')+'<details><summary>نموذج طلب باللغة التركية</summary><pre id="requestText" dir="ltr">Sayın Yetkili,\nEriha (Riha), Halep Sancağı, tarihî nüfus ve aile araştırması için aşağıdaki sayfaların dijital suretlerini ve yayın/alıntı koşullarını rica ederim:\nTT.d. 1040, s. 887–892\nTT.d. 397, s. 535–537\nTT.d. 454, s. 381–384\nTT.d. 493, s. 442–446\nTT.d. 610, s. 440–444\nSaygılarımla.</pre><button type="button" data-copy-target="requestText">نسخ الطلب</button></details>','requests')
 body+='<div class="action-row">'+link('map.html','الخريطة التاريخية','button')+link('timeline.html','الخط الزمني','button')+'</div>'
 body+=section('التغطية التاريخية',table(['الفترة','المجال','حدود البيانات','السؤال'],[[e(r[0]),e(r[1]),e(r[2]),gaplinks(r[3].split())] for r in d['historicalCoverage']],'تغطية أنواع الشواهد لا منحنى سكان أو نسبًا'),'coverage')
@@ -153,7 +156,7 @@ body+=section('السكان والاقتصاد',table(['البند','آقجة','
 body+=section('بنود اقتصادية في العرض السابق',table(['البند','القيمة (آقجة)','الإحالة'],[[e(label),e(value),link('sources.html#S01','S01')] for label,value in [('الزيت','36,000'),('بدل الحبوب','5,000'),('حمام فوقاني','1,200'),('حمام تحتاني','2,880'),('عشر البساتين','600'),('خراج البساتين / الكروم','1,000'),('الصباغة','1,200'),('باشخانة','3,000'),('القبان مع العرصة','3,000'),('رسوم عرفية ومعز ونحل','8,000'),('بادهوا','3,500')]],'أرقام من العرض السابق للمدونة والنقل الرسمي؛ لا تجمع البنود قبل التحقق من مواقعها')+gaplinks(['G08']))
 body+=notice('ناحية جبل بني عليم في الدفتر نفسه',link('evidence.html#villages','جدول القرى الإحدى عشرة')+' · '+link('evidence.html#farms','جدول المزارع الأربع عشرة')+' · '+refs('S27'))
 page('td397.html','دفتر 397 · 1536م','الطبعة المنشورة والنسخة المصورة وملخص الفئات والاقتصاد وحدود الأسماء.',body,'archives.html')
-body=heading('مقارنة الدفاتر','قارن موضعين وزمنين ونوع المصدر. لا يُحسب تغير عدد السكان أو تُدمج هويات من بيانات ناقصة.')+f'<form class="filters" id="compareForm">{select("compareA","الدفتر الأول",[(a["id"],a["number"]+" · "+a["year"]) for a in d["archives"]],False)}{select("compareB","الدفتر الثاني",[(a["id"],a["number"]+" · "+a["year"]) for a in d["archives"]],False)}<button class="primary" type="submit">مقارنة</button></form><div id="comparison"></div>'+notice('حد المقارنة','لا تتوفر قوائم اسمية مقابلة من الأصول لسنوات متعددة. عند توفرها يجب التحقق من الرسم والأب والمحلة والصفة والسياق؛ لا يثبت التشابه القرابة.')
+body=heading('مقارنة الدفاتر','قارن موضعين وزمنين ونوع المصدر. لا يُحسب تغير عدد السكان أو تُدمج هويات من بيانات ناقصة.')+f'<form class="filters" id="compareForm">{select("compareA","الدفتر الأول",[(a["id"],a["number"]+" · "+a["year"]) for a in d["archives"]],False)}{select("compareB","الدفتر الثاني",[(a["id"],a["number"]+" · "+a["year"]) for a in d["archives"]],False)}<button class="primary" type="submit">مقارنة</button></form><div id="comparison"></div>'+notice('حد المقارنة','لا تتوفر قوائم اسمية مقابلة من الأصول لسنوات متعددة. توجد أسماء في النصوص المتأخرة منفصلة عن قائمة 1536. عند توفرها يجب التحقق من الرسم والأب والمحلة والصفة والسياق؛ لا يثبت التشابه القرابة.')
 page('compare.html','مقارنة الدفاتر','مقارنة سنوات التحرير والمواضع ودرجة الوصول دون دمج هويات أو استنتاج أنساب.',body,'archives.html')
 # Updates
 body=heading('ما الجديد في المنصة؟','سجل إصدارات يميز التغيير التقني عن تغيير الأدلة أو الوصول.')
@@ -173,8 +176,8 @@ body+='<form class="panel contribution" id="contribution"><label>معرّف ال
 page('contribute.html','المساهمة والتصحيح','إعداد مسودة تصحيح مرتبطة بمعرّف المصدر دون إرسال تلقائي أو كشف معلومات خاصة.',body)
 # operator report static no network
 body=heading('تقرير الاهتمامات المحلي','أداة للمشغل. اقرأ تقارير CSV المجمعة لفترات متساوية في متصفحك. لا تُرسل الملفات ولا تخزنها الأداة.')
-body+=notice('صيغة التقرير','استخدم تقرير GA4 بعد اختيار الحدث ariha_search وتحديد إصدار القياس 3.2 أو 3.1 أو 3.0. اختر الإصدار نفسه للفترتين. الأعمدة المطلوبة: Gap ID, Result state, Event count, Event name, Index version. يمكن استيراد CSV مُصفّى دون العمودين الأخيرين فقط مع الإقرار اليدوي. لا يُحتسب غياب صف كصفر.')
-body+='<div class="filters"><label>إصدار القياس<select id="reportVersion"><option value="3.2">3.2</option><option value="3.1">3.1</option><option value="3.0">3.0</option></select></label><label>الفترة الحالية<input type="file" id="currentFile" accept=".csv,text/csv"></label><label>الفترة السابقة<input type="file" id="previousFile" accept=".csv,text/csv"></label><label class="check"><input type="checkbox" id="ack">أؤكد تصفية الملفين إلى ariha_search وإصدار القياس المحدد وأن الفترتين متساويتان إن وُجدتا</label><button type="button" id="runReport" class="primary">تحليل محلي</button></div><p id="reportStatus" role="status"></p><div id="reportResult"></div>'
+body+=notice('صيغة التقرير','استخدم تقرير GA4 بعد اختيار الحدث ariha_search وتحديد إصدار القياس 3.3 أو 3.2 أو 3.1 أو 3.0. اختر الإصدار نفسه للفترتين. الأعمدة المطلوبة: Gap ID, Result state, Event count, Event name, Index version. يمكن استيراد CSV مُصفّى دون العمودين الأخيرين فقط مع الإقرار اليدوي. لا يُحتسب غياب صف كصفر.')
+body+='<div class="filters"><label>إصدار القياس<select id="reportVersion"><option value="3.3">3.3</option><option value="3.2">3.2</option><option value="3.1">3.1</option><option value="3.0">3.0</option></select></label><label>الفترة الحالية<input type="file" id="currentFile" accept=".csv,text/csv"></label><label>الفترة السابقة<input type="file" id="previousFile" accept=".csv,text/csv"></label><label class="check"><input type="checkbox" id="ack">أؤكد تصفية الملفين إلى ariha_search وإصدار القياس المحدد وأن الفترتين متساويتان إن وُجدتا</label><button type="button" id="runReport" class="primary">تحليل محلي</button></div><p id="reportStatus" role="status"></p><div id="reportResult"></div>'
 page('operator.html','تقرير الاهتمامات المحلي','أداة محلية لتحليل تقارير البحث المجمعة، دون متتبعات أو إرسال ملفات.',body,tracked=False,exclude=True)
 # static search records and data for on-page actions. No raw input retained.
 # Historical atlas. A coordinate grid (not a historical basemap); labels are local and no tiles are loaded.
@@ -209,6 +212,8 @@ page('timeline.html','الخط الزمني التاريخي','تسلسل الش
 
 from evidence_page import render_evidence
 render_evidence(globals())
+from late_ottoman_page import render_late
+render_late(globals())
 index=[]
 def rec(kind,id,title,desc,href,terms,extra=None):
  index.append(dict(kind=kind,id=id,title=title,desc=desc,href=href,terms=terms,**(extra or {})))
@@ -219,6 +224,8 @@ for c in d['claims']:rec('claims',c[0],c[3],d['levels'][c[5]][0]+' · '+c[2],'cl
 for g in gaps.values():rec('gaps',g['id'],g['title'],g['missing'],'research.html#'+g['id'],' '.join(str(v) for v in g.values()))
 for p in d['places']:rec('places',p['id'],p['name'],p['period']+' · '+p['coordState'],'map.html#'+p['id'],' '.join(str(v) for v in p.values()))
 for t in d['timeline']:rec('timeline',t['id'],t['title'],t['period']+' · '+d['levels'][t['level']][0],'timeline.html#'+t['id'],' '.join(str(v) for v in t.values()))
+for p in d['latePeople']:rec('latepeople',p['id'],p['name'],p['period']+' · '+p['role']+' · '+p['scope'],'late-ottoman.html#'+p['id'],' '.join(p.values()))
+for r in d['lateRecords']:rec('laterecords',r['id'],r['title'],r['period']+' · '+d['lateStates'][r['state']],'late-ottoman.html#'+r['id'],' '.join(r.values()))
 for r in d['evidence']:rec('evidence',r['id'],r['title'],r['period']+' · '+d['evidenceStates'][r['state']],'evidence.html#'+r['id'],' '.join(r.values()))
 for r in d['villages']+d['farms']:rec('settlements',r['id'],r['name'],r['latin']+' · TD 397 ص'+r['originalPage'],'evidence.html#'+r['id'],' '.join(str(v) for v in r.values()))
 for i,p in enumerate(d['people']):rec('people',f'P{i+1}',p[0],p[3],'names.html#people',' '.join(p))
@@ -236,6 +243,12 @@ Path('places.geojson').write_text(json.dumps(geo,ensure_ascii=False,indent=2)+'\
 with open('timeline.csv','w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,lineterminator='\n');w.writerow(['المعرف','الفترة','العنوان','التفاصيل','نوع التاريخ','درجة الاستناد','المصادر','المعلومات','الفجوات','المواضع','الدفتر','الإصدار'])
  for t in d['timeline']:w.writerow([t['id'],t['period'],t['title'],t['description'],t['dateKind'],d['levels'][t['level']][0],t['refs'],t['claims'],t['gaps'],t['places'],t['archive'],version])
+with open('late-people.csv','w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f,lineterminator='\n');w.writerow(['المعرف','الاسم العربي','الرسم المنشور','الفترة','السجل','الصفة','النطاق','حد الإثبات','المصدر','الموضع','الحالة','النوع','الإصدار'])
+ for p in d['latePeople']:w.writerow([p['id'],p['name'],p['latin'],p['period'],p['record'],p['role'],p['scope'],p['note'],p['refs'],p['locator'],d['lateStates'][p['state']],d['lateKinds'][p['kind']],version])
+with open('late-records.csv','w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f,lineterminator='\n');w.writerow(['المعرف','النوع','الفترة','العنوان','الموضع','المصدر','الحالة','التفاصيل','حدود الاستناد','الرابط','الإصدار'])
+ for r in d['lateRecords']:w.writerow([r['id'],d['lateKinds'][r['kind']],r['period'],r['title'],r['locator'],r['refs'],d['lateStates'][r['state']],r['detail'],r['limit'],r['url'],version])
 with open('evidence.csv','w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,lineterminator='\n');w.writerow(['المعرف','النوع','الفترة','العنوان','التفاصيل','المصادر','موضع الحفظ','الرابط','حالة الوصول','حدود الاستناد','الحقوق','الإصدار'])
  for r in d['evidence']:w.writerow([r['id'],d['evidenceCategories'][r['category']],r['period'],r['title'],r['detail'],r['refs'],r['locator'],r['url'],d['evidenceStates'][r['state']],r['limit'],r['rights'],version])
