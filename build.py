@@ -1,0 +1,190 @@
+"""Static publishing. Run from the repository root with python3 build.py."""
+from model import *
+import html, re, urllib.parse
+def e(s):return html.escape(str(s if s is not None else ''),quote=True)
+def js(s):return json.dumps(s,ensure_ascii=False,separators=(',',':')).replace('</',r'<\/')
+URL='https://dr1abooda-svg.github.io/ariha-history/'
+GITHUB='https://github.com/dr1abooda-svg/ariha-history'
+nav=[('index.html','الرئيسية'),('sources.html','المصادر'),('archives.html','الدفاتر'),('names.html','الأسماء'),('families.html','الأسر'),('claims.html','المعلومات'),('research.html','الفجوات'),('updates.html','التحديثات')]
+paths=[]
+def link(url,label,cls=''):
+ return f'<a href="{e(url)}"'+(f' class="{e(cls)}"' if cls else '')+f'>{e(label)}</a>'
+def ext(url,label):return f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer" data-external="1">{e(label)} ↗</a>'
+def refs(ids):
+ return '<div class="refs">'+''.join(link(f'sources.html#{i}',i+' · '+sources[i]['title'].split(' — ')[0],'ref') for i in ids.split())+'</div>'
+def gaplinks(ids):return '<div class="refs">'+''.join(link('research.html#'+i,i+' · '+gaps[i]['title'],'ref') for i in ids)+'</div>'
+def claimlinks(ids):return '<div class="refs">'+''.join(link('claims.html#'+i,i+' · '+claims[i][3],'ref') for i in ids)+'</div>'
+def badge(level):return f'<span class="badge {e(level)}">{e(d["levels"][level][0])}</span>'
+def access(s):return '<span class="badge '+s['accessCode']+'">'+e(d['accessLabels'][s['accessCode']])+'</span>'
+def copybtn(text):return f'<button type="button" data-copy="{e(text)}" class="quiet">نسخ الاستشهاد</button>'
+def correction(id):return link('contribute.html#'+id,'اقتراح تصحيح','quiet')
+def sourcecite(s):return f'{s["title"]}، {s["detail"]}، {s["direct"] if s.get("direct") else s["url"]} | {URL}sources.html#{s["id"]} | أرشيف أريحا v{version}، {date}'
+def heading(title,desc='',kicker='أرشيف أريحا'):
+ return f'<div class="page-intro"><div class="eyebrow">{e(kicker)}</div><h1>{e(title)}</h1><p>{e(desc)}</p></div>'
+def section(title,body,id='',desc=''):
+ return f'<section class="block"'+(f' id="{e(id)}"' if id else '')+f'><div class="section-head"><div><h2>{e(title)}</h2>'+ (f'<p>{e(desc)}</p>' if desc else '')+'</div></div>'+body+'</section>'
+def notice(title,body,kind='note'):return f'<aside class="callout {kind}"><strong>{e(title)}</strong><p>{body}</p></aside>'
+def card(title,body,id='',attrs='',eyebrow='',cls=''):
+ return f'<article class="card {cls}"'+(f' id="{e(id)}"' if id else '')+f' {attrs}>'+ (f'<div class="eyebrow">{e(eyebrow)}</div>' if eyebrow else '')+f'<h3>{title}</h3>{body}</article>'
+def grid(cards):return '<div class="grid">'+''.join(cards)+'</div>'
+def options(items):return ''.join(f'<option value="{e(v)}">{e(label)}</option>' for v,label in items)
+def select(id,label,items,empty=True):return f'<label>{e(label)}<select id="{id}">'+('<option value="">الكل</option>' if empty else '')+options(items)+'</select></label>'
+def searchbox(id,label,ph='اسم أو رقم أو كلمة'):
+ return f'<label class="search-field">{e(label)}<input id="{id}" type="search" autocomplete="off" placeholder="{e(ph)}"></label>'
+def controls(scope,extra='',desc=''):
+ return f'<form class="filters" id="filterForm" data-scope="{scope}">'+searchbox('filterQ','بحث في هذا القسم')+extra+'<div class="buttons"><button type="submit" class="primary">بحث</button><button type="button" id="resetFilters">مسح الفلاتر</button><button type="button" id="exportFiltered">CSV مطابق للتصفية</button></div></form><p id="filterCount" class="status" role="status"></p>'+ (f'<p class="muted">{e(desc)}</p>' if desc else '')
+def attrs(kind,txt,values={}):
+ return f'data-entry="{kind}" data-search="{e(txt)}" '+' '.join(f'data-{k}="{e(v)}"' for k,v in values.items())
+def table(headers,rows,caption):
+ return f'<div class="table-wrap" tabindex="0" role="region" aria-label="{e(caption)}"><table><caption>{e(caption)}</caption><thead><tr>'+''.join(f'<th scope="col">{e(h)}</th>' for h in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table></div>'
+def page(path,title,desc,body,navkey=None,tracked=True,exclude=False):
+ if not exclude:paths.append(path)
+ csp = '<meta http-equiv="Content-Security-Policy" content="default-src &apos;self&apos;; connect-src &apos;none&apos;; object-src &apos;none&apos;; base-uri &apos;none&apos;; form-action &apos;none&apos;">' if exclude else ''
+ canonical=URL+('' if path=='index.html' else path)
+ menu=''.join(f'<a href="{p}"'+(' aria-current="page"' if p==(navkey or path) else '')+f'>{label}</a>' for p,label in nav)
+ verification='<meta name="google-site-verification" content="D7kgadDrrdnB3zpKI3mFbXgS_pk0qoxIMCq4gVQQ17U">' if path=='index.html' else ''
+ data=('<script defer src="catalog-data.js?v=3.0"></script>'+('<script defer src="catalog-index.js?v=3.0"></script>' if path=='index.html' else '')+'<script defer src="search-core.js?v=3.0"></script><script defer src="site.js?v=3.0"></script>') if tracked else '<script defer src="report.js?v=3.0"></script>'
+ metrics='<script defer src="metrics.js?v=3.0"></script>' if tracked else ''
+ # Cloudflare remains independent per user's request. No beacon or Google tag on report.
+ cf="""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0b0995cf94fd4c479b79a5e76665ea95"}'></script>""" if tracked else ''
+ consentbar='<div id="consentMount"></div>' if tracked else ''
+ pageSearch='<a href="index.html#search" class="top-search">بحث شامل</a>' if tracked else ''
+ Path(path).write_text(f'''<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | أرشيف أريحا</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)} | أرشيف أريحا"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}">{verification}{csp}{'<meta name="robots" content="noindex, nofollow">' if exclude else ''}<link rel="stylesheet" href="platform.css?v=3.0"><script type="application/ld+json">{js({'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':canonical,'inLanguage':'ar','dateModified':date,'isPartOf':{'@type':'WebSite','name':'أرشيف أريحا','url':URL}})}</script>{data}{metrics}</head><body data-page="{e(path)}"><a class="skip" href="#main">انتقل للمحتوى</a><header><div class="shell top"><a class="brand" href="index.html"><span class="seal">أ</span><span>أرشيف أريحا<small>الذاكرة التاريخية · إدلب، سوريا</small></span></a>{pageSearch}<nav aria-label="التنقل الرئيسي">{menu}</nav></div></header>{consentbar}<main id="main" class="shell">{body}<p id="actionStatus" role="status" class="sr"></p></main><footer><div class="shell foot"><div><strong>أرشيف أريحا</strong><p>منصة بحثية منشأة بالذكاء الاصطناعي. لا تمثل جهة أرشيفية رسمية، ولا تثبت الأنساب المعاصرة.</p><small>الإصدار {version} · {date}</small></div><div class="footlinks">{link('method.html','المنهج والخصوصية')} {link('contribute.html','المساهمة والتصحيح')} {link('updates.html','سجل التغييرات')} {link(GITHUB,'GitHub')} {'<button type="button" class="quiet" id="privacySettings">خيارات التحليلات</button>' if tracked else ''}</div></div></footer>{cf}</body></html>''',encoding='utf-8')
+# Home
+cats=[]
+for t in d['sourceTypes']:
+ count=sum(s['type']==t['id'] for s in sources.values())
+ cats.append(f'<a class="category" href="sources.html#type-{t["id"]}"><span class="category-icon" aria-hidden="true">{e(t["icon"])}</span><span><strong>{e(t["label"])}</strong><small>{e(t["desc"])}</small></span><b>{count}</b></a>')
+home=f'''<section class="hero" id="search"><div class="hero-copy"><p class="eyebrow">المكتبة التاريخية لأريحا السورية</p><h1>ذاكرة أريحا<br><em>من الوثيقة إلى المعرفة</em></h1><p>استكشف الدفاتر العثمانية والأسماء والأسر والمصادر التي تروي تاريخ المدينة، مع بيان ما ثبت وما يحتاج إلى تحقق.</p><form id="globalForm" class="global-form" role="search"><label class="sr" for="globalQ">البحث الشامل</label><input type="search" id="globalQ" autocomplete="off" placeholder="ابحث عن اسم أو رقم دفتر أو مصدر…"><button class="primary" type="submit">بحث</button></form><div class="examples"><span>جرّب</span><button data-query="1040">دفتر 1040</button><button data-query="عبد الرحيم">عبد الرحيم</button><button data-query="آل المفتي">آل المفتي</button></div><div class="hero-disclosure">منشأة بالذكاء الاصطناعي · <a href="method.html">منهج التحقق وحدود الدلالة</a></div></div><div class="hero-side"><p class="eyebrow">حالة الأرشيف اليوم</p><div class="kpis"><a href="sources.html"><strong>{len(sources)}</strong><span>بطاقة مرجع ووصول</span></a><a href="archives.html"><strong>{len(d['archives'])}</strong><span>دفترًا وسجلًا</span></a><a href="names.html"><strong>{len(d['candidates'])}</strong><span>بندًا ترجيحيًا</span></a><a href="research.html"><strong>{len(gaps)}</strong><span>سؤالًا مفتوحًا</span></a></div><p class="hero-limit"><b>0 أسماء محققة من الأصل في قائمة 1536.</b><br>وجود اسم في الفهرس لا يثبت نسبًا.</p></div></section><section class="block" id="searchResults" hidden><div class="section-head"><h2>نتائج البحث</h2><button id="closeSearch">إغلاق</button></div><p role="status" id="searchCount"></p><div id="searchGroups"></div></section>'''
+home+=section('مكتبة المصادر','<div class="categories">'+''.join(cats)+'</div><p class="muted">الأعداد لبطاقات المراجع وقنوات الوصول. قد يرد العمل الواحد في أكثر من بطاقة.</p>', 'library','تصفّح حسب نوع المادة وحالة وصولها.')
+home+=section('مسارات البحث',grid([
+ card(link('td1040.html','دفتر 1040 · 1526م'),'<p>عليم بن صباح وعبد الرحيم: إحالة المحققين والصفحات المطلوبة.</p>'+link('research.html#G01','ما الدليل الناقص؟','ref'),eyebrow='التحرير المبكر'),
+ card(link('td397.html','دفتر 397 · 1536م'),'<p>المحلتان والفئات المسجلة والاقتصاد، مع فهرس القراءات وقيود التحقق.</p>'+link('names.html','فهرس الأسماء','ref'),eyebrow='التحرير المفصّل'),
+ card(link('family-mufti.html','الأسر في المصادر'),'<p>آل المفتي وست أسر أخرى وردت في الغزي، مع روابط الأدلة والفجوات.</p>'+link('families.html','جميع الأسر','ref'),eyebrow='تاريخ الأسر'),
+ card(link('compare.html','المقارنة عبر السنوات'),'<p>قارن نطاقات الدفاتر والمواضع قبل أي استنتاج عن السكان أو الأنساب.</p>'+link('archives.html','سجل الدفاتر','ref'),eyebrow='أدوات الباحث')
+]),'overview')
+home+=section('ما الجديد؟',notice('الإصدار 3.0 · 23 ديسمبر 2026','بحث موحد وصفحات مستقلة، و7 حقول أب مختلفة تحتاج مراجعة. لم تُضاف أسماء محققة من المخطوط. '+link('updates.html','عرض تفاصيل التغيير'))+'<div class="action-row">'+link('research.html','عرض الفجوات وطرق الوصول','primary')+link('contribute.html','ساهم بتصحيح موثق','button')+'</div>','progress')
+page('index.html','ذاكرة أريحا','أرشيف تاريخي لأريحا في إدلب، الدفاتر العثمانية والأسماء والأسر والمصادر والفجوات مع بيان درجات التحقق.',home)
+# Sources
+body=heading('مكتبة المصادر','تصنيف المادة والإتاحة وموضع الاستناد، مع ربط كل مرجع بما يستند إليه وما ينقصه.')
+body+=notice('كيف تُقرأ حالة الوصول؟','الحالة تصف المعرفة المسجلة في النسخة السابقة، وليست فحصًا حيًا للرابط. تاريخ السجل '+date+'؛ لم تُراجع جميع الأصول. تكرار الرابط أو العمل لا يُعد شاهدًا مستقلًا.')
+body+=controls('sources',select('filterType','نوع المادة',[(t['id'],t['label']) for t in d['sourceTypes']])+select('filterAccess','حالة الإتاحة',list(d['accessLabels'].items())))
+for t in d['sourceTypes']:
+ cards=[]
+ for s in sources.values():
+  if s['type']!=t['id']:continue
+  shared=f'<p class="muted">صلة ببطاقة أخرى / مسار الوصول نفسه: {link("sources.html#"+s["sharedAccess"],s["sharedAccess"])}. لا يُعامل كشاهد مستقل تلقائيًا.</p>' if s['sharedAccess'] else ''
+  meta=f'<p>{access(s)}</p><p>{e(s["detail"])}</p><dl><dt>المتاح في السجل</dt><dd>{e(s["available"])}</dd><dt>حالة الوصول المسجلة</dt><dd>{e(s["access"])} · {date}</dd><dt>إذن إعادة عرض الصور</dt><dd>لم يوثق؛ الروابط فقط.</dd></dl>'
+  meta+=shared+'<div class="action-row">'+ext(s['url'],'فتح الرابط المسجل')+(ext(s['direct'],'موضع / رابط إضافي') if s.get('direct') else '')+'</div>'
+  meta+=('<details><summary>العبارات المرتبطة ('+str(len(s['relatedClaims']))+')</summary>'+claimlinks(s['relatedClaims'])+'</details>' if s['relatedClaims'] else '')
+  meta+=('<details><summary>الأسئلة التي تحتاج متابعة ('+str(len(s['relatedGaps']))+')</summary>'+gaplinks(s['relatedGaps'])+'</details>' if s['relatedGaps'] else '')
+  meta+='<div class="action-row">'+copybtn(sourcecite(s))+correction(s['id'])+'</div>'
+  cards.append(card(e(s['title']),meta,s['id'],attrs('sources',' '.join(str(v) for v in s.values()),{'type':s['type'],'access':s['accessCode']}),s['id']+' · '+s['kind']))
+ body+=section(t['label'],grid(cards),'type-'+t['id'],t['desc'])
+page('sources.html','مكتبة المصادر','أنواع المراجع التاريخية للأريحا وحالة الوصول إلى كل مرجع ومواضع البحث.',body)
+# Archives
+body=heading('الدفاتر والسجلات','تسلسل تاريخي لقيود أريحا والمواضع المطلوبة. الفهرسة لا تعني أن الصفحات عوينت.')
+body+=f'<div class="action-row">{link("compare.html","مقارنة دفترين","primary")} {link("research.html#requests","خطة طلب الوثائق","button")}</div>'+controls('archives',select('filterLevel','درجة الاستناد',[(k,v[0]) for k,v in d['levels'].items() if k in ['missing','indirect']]))
+cards=[]
+for a in d['archives']:
+ target=a['id']+'.html' if a['id'] in ['td1040','td397'] else '#'+a['id']
+ cards.append(card(link(target,a['number']+' · '+a['year']),badge(a['level'])+f'<p>{e(a["description"])}</p><dl><dt>السنة الهجرية</dt><dd>{e(a["hijri"])}</dd><dt>الموضع المسجل</dt><dd>{e(a["page"])}</dd><dt>الأصل</dt><dd>لم يعاين ضمن هذا الفهرس</dd></dl>'+refs(a['refs'])+gaplinks([a['gap']]),a['id'],attrs('archives',' '.join(map(str,a.values())),{'level':a['level']}),a['id'].upper()))
+body+=grid(cards)
+page('archives.html','الدفاتر والسجلات العثمانية','فهرس الدفاتر والسجلات ومواضعها وحالات التحقق عبر السنوات.',body)
+# Claims
+body=heading('سجل المعلومات','معلومات مسندة إلى مصادرها، مع فصل نص المؤلف عن الاستنتاج أو التقدير أو الإحالة.')
+body+=notice('معنى مثبت في نص متاح','يعني أن العبارة مسندة إلى نص أو فهرس متاح بحسب البحث السابق. لا يعني أن كل أصل مصور قوبل أو أن استنتاج النسب ثبت.')
+body+=controls('claims',select('filterLevel','درجة التوثيق',[(k,v[0]) for k,v in d['levels'].items()])+select('filterTopic','الموضوع',[(t,t) for t in dict.fromkeys(c[1] for c in d['claims'])]))
+cards=[]
+for c in d['claims']:
+ gg=[g['id'] for g in d['gaps'] if c[0] in g['claims'].split()]
+ support=''.join(f'<li>{link("sources.html#"+i,i)} — {e(sources[i]["detail"])}</li>' for i in c[6].split())
+ cards.append(card(e(c[3]),badge(c[5])+f'<p>{e(c[4])}</p>'+refs(c[6])+f'<details><summary>مواضع الإحالات وحدودها</summary><ul>{support}</ul><p>هذه مواضع المرجع المسجلة؛ يلزم مقابلة الشاهد عند غياب الصفحة أو السطر.</p></details>'+gaplinks(gg)+'<div class="action-row">'+copybtn(c[3]+' | '+c[4]+' | '+c[6]+' | '+URL+'claims.html#'+c[0]+' | v'+version)+correction(c[0])+'</div>',c[0],attrs('claims',' '.join(c),{'level':c[5],'topic':c[1]}),f'{c[0]} · {c[1]} · {c[2]}'))
+body+=grid(cards)
+page('claims.html','سجل المعلومات ودرجات التوثيق','العبارات التاريخية ودرجات الإثبات وروابط المصادر والأسئلة البحثية.',body)
+# families
+def familycard(f):
+ return card(e(f['title']),badge('indirect')+f'<p>{e(f["description"])}</p><dl><dt>تسميات أخرى في المصدر</dt><dd>{e(f["aliases"])}</dd><dt>أعلام مذكورون</dt><dd>{e(f["people"])}</dd><dt>الموضع</dt><dd>الغزي، ج1 ص {e(f["page"])}</dd></dl>'+refs(f['refs'])+gaplinks([f['gap']])+'<div class="action-row">'+(link('family-mufti.html','ملف آل المفتي','button') if f['id']=='family0' else '')+copybtn(f['title']+' | نهر الذهب ج1 ص '+f['page']+' | '+URL+'families.html#'+f['id'])+correction(f['id'])+'</div>',f['id'],attrs('families',' '.join(f.values())),f['id'])
+body=heading('الأسر التاريخية','أسماء الأسر كما وردت في نهر الذهب، دون ربط تلقائي بأشخاص معاصرين.')+notice('حدود هذه القائمة','الأسر السبع تعود إلى فصل واحد لكامل الغزي، ج1 ص409–410. الألقاب والروايات المذكورة فيه تحتاج سلاسل مستقلة لإثبات القرابة.')+controls('families')+grid([familycard(f) for f in d['families']])
+page('families.html','الأسر التاريخية','سبع أسر في نهر الذهب وأسماؤها البديلة والأعلام والإحالات.',body)
+page('family-mufti.html','آل المفتي عبر المصادر','ملف الأسرة: ما أورده الغزي عن أسمائها وأعلامها، وما يحتاج للوصول إلى وثائق تعيين وقرابة.',heading('آل المفتي','الألقاب والروايات التاريخية بحسب مصدرها، مع مسار تحقق مستقل.')+familycard(d['families'][0])+section('السؤال البحثي',gaplinks(['G05','G04'])+notice('الخطوة التالية',e(gaps['G05']['next']))),'families.html')
+# Names: static referral people + browser pagination for 500
+body=heading('فهرس الأسماء','قراءات منقولة من المدونة وليست تفريغًا محققًا من الأصل. كل بند له معرّف ثابت مستقل عن تشابه الأسماء.')
+body+=notice('حالة القائمة','لا اسم محقق من صورة الأصل في قائمة 1536. توجد سبعة حقول للأب تختلف بين مقتطف المالك وبيانات النسخة السابقة. رقم الصفحة لكل بند تقديري بحسب ترتيب القائمة. '+link('updates.html#reading-changes','عرض الاختلافات'),'warning')
+rows=[[e(p[0]),e(p[1]),e(p[2]),e(p[3]),badge(p[4])+refs(p[5])] for p in d['people']]
+body+=section('أسماء وردت بإحالات تاريخية',table(['الاسم','الفترة','المكان','الصفة / حدود الدلالة','الإسناد'],rows,'أسماء وردت بإحالات؛ مستقلة عن قائمة 1536'),'people')
+body+=section('القراءات الاسمية لسنة 1536',controls('names',select('filterQuarter','المحلة',[(x,x) for x in dict.fromkeys(n['quarter'] for n in d['candidates'])])+select('filterFather','حالة الأب',[('disputed','مختلف عليه'),('unknown','غير مقروء'),('tentative','ترجيحي')]))+f'<div id="namesResults" role="region" aria-label="نتائج الأسماء"></div><div id="pager" class="action-row"><button id="prevNames">السابق</button><span id="pageInfo" role="status"></span><button id="nextNames">التالي</button><button id="printNames">طباعة كل المطابقات</button></div><noscript><p>يتطلب البحث تشغيل JavaScript. {link("readings.csv","تنزيل قائمة القراءات كاملة")}</p></noscript>', 'readings')
+page('names.html','فهرس الأسماء','بحث في 500 بند ترجيحي من قائمة 1536 وبيان حالة الاسم والأب والموضع.',body)
+# Research
+body=heading('الفجوات والتساؤلات البحثية','تابع ما لم يُحسم بعد، وما هو معروف، وأسباب تعذر الوصول وخطوات إغلاق كل سؤال.')
+body+='<div class="metrics">'+''.join(f'<a href="#filterForm" data-gap-status="{k}"><strong>{sum(g["status"]==k for g in gaps.values())}</strong><span>{e(v[0])}</span></a>' for k,v in d['gapStatuses'].items())+'</div>'
+body+=controls('gaps',select('filterStatus','الحالة',[(k,v[0]) for k,v in d['gapStatuses'].items()])+select('filterPriority','الأولوية',list(d['gapPriorities'].items()))+select('filterTopic','الموضوع',[(t,t) for t in dict.fromkeys(g['topic'] for g in gaps.values())]))
+cards=[]
+for g in d['gaps']:
+ cards.append(card(e(g['title']),f'<span class="badge {e(g["status"])}">{e(d["gapStatuses"][g["status"]][0])}</span> <span class="badge priority">{e(d["gapPriorities"][g["priority"]])}</span><p><b>المعروف</b> — {e(g["known"])}</p><dl><dt>المطلوب</dt><dd>{e(g["missing"])}</dd><dt>سبب القيد</dt><dd>{e(g["reason"])}</dd><dt>الخطوة التالية</dt><dd>{e(g["next"])}</dd><dt>مسؤول المتابعة</dt><dd>{e(g["owner"])}</dd><dt>موعد المراجعة</dt><dd>{e(g["followUp"])}</dd></dl><details data-gap="{g["id"]}"><summary>شرط الإغلاق والعبارات المرتبطة</summary><p>{e(g["close"])}</p>{claimlinks(g["claims"].split())}</details>'+refs(g['refs'])+'<div class="action-row">'+correction(g['id'])+'</div>',g['id'],attrs('gaps',' '.join(str(v) for v in g.values()),{'status':g['status'],'priority':g['priority'],'topic':g['topic']}),g['id']+' · '+g['period']))
+body+=grid(cards)
+body+=section('خطة طلب الوثائق',table(['الدفتر','الموضع المطلوب','عدد الصفحات الأولي'],[[a,b,str(c)] for a,b,c in [('1040','887–892',6),('397','535–537',3),('454','381–384',4),('493','442–446',5),('610','440–444',5)]],'23 صفحة أولية؛ راجع الترقيم والامتداد قبل الطلب')+refs('S02 S03 S04 S08 S19')+'<details><summary>نموذج طلب باللغة التركية</summary><pre id="requestText" dir="ltr">Sayın Yetkili,\nEriha (Riha), Halep Sancağı, tarihî nüfus ve aile araştırması için aşağıdaki sayfaların dijital suretlerini ve yayın/alıntı koşullarını rica ederim:\nTT.d. 1040, s. 887–892\nTT.d. 397, s. 535–537\nTT.d. 454, s. 381–384\nTT.d. 493, s. 442–446\nTT.d. 610, s. 440–444\nSaygılarımla.</pre><button type="button" data-copy-target="requestText">نسخ الطلب</button></details>','requests')
+body+=section('التغطية التاريخية',table(['الفترة','المجال','حدود البيانات','السؤال'],[[e(r[0]),e(r[1]),e(r[2]),gaplinks(r[3].split())] for r in d['historicalCoverage']],'تغطية أنواع الشواهد لا منحنى سكان أو نسبًا'),'coverage')
+body+=section('اهتمامات القراء','<p>يمكنك تحديد موضوع تاريخي عام لتحسين أولويات التطوير. يُسجّل في القياس الاختياري فقط إذا سمحت به. ليس طلبًا بحثيًا شخصيًا.</p><form id="topicForm" class="filters">'+select('interestTopic','موضوع اهتمامك',[(g['id'],g['title']) for g in gaps.values()]+[('unmapped','موضوع آخر')],True)+'<button class="primary" type="submit">تسجيل الاهتمام</button></form><p id="topicStatus" role="status"></p><p>للتصحيح أو تقديم مصدر استخدم '+link('contribute.html','مسار المساهمة')+'.</p>','interests')
+body+=section('سجل الإصدارات','<p>أُفردت للتغيرات ومؤشرات كل نسخة صفحة مستقلة.</p>'+link('updates.html','انتقل إلى سجل التغييرات','button'),'releases')
+page('research.html','الفجوات والتساؤلات البحثية','تساؤلات مفتوحة، الأولويات، قيود الوصول وخطة طلب الوثائق.',body)
+# detail pages static
+a=d['archives'][1]
+body=heading('دفتر 1040 · 933هـ / 1526م','رئيسا المحلة في نقل محققي دفتر 397؛ لم تُقابل الصورة الأصلية للدفتر.')
+body+=notice('عليم بن صباح وعبد الرحيم',e(claims['C01'][4])+' '+e(claims['C02'][4])+' '+link('claims.html#C04','ما الذي تغيّر في عنوان المحلة؟'))
+body+=grid([card('وصف الدفتر',f'<dl><dt>رقم الحفظ</dt><dd>BOA TD 1040 (قديم 264)</dd><dt>الموضع</dt><dd>{e(a["page"])}</dd><dt>الفهرس</dt><dd>{e(claims["C03"][4])}</dd></dl>'+refs('S01 S02 S04')),card('عارض الوثيقة','<div class="unavailable"><strong>صورة الأصل غير متاحة هنا</strong><p>لم تُعاين الصفحة 888. لا توجد صورة قصاصة يمكن عرضها بإذن موثق.</p>'+ext(sources['S02']['url'],'بوابة الأرشيف')+'</div><p>النقل النصي: '+e(claims['C01'][3])+'</p>'+refs('S01')+gaplinks(['G01','G03']))])
+body+=section('الحدود التاريخية',claimlinks(['C01','C02','C03','C04','C05'])+link('research.html#requests','نطاق طلب النسخة','button'))
+page('td1040.html','دفتر 1040 · 1526م','عليم بن صباح وعبد الرحيم، الإحالة إلى الصفحة 888 وحدود الإثبات.',body,'archives.html')
+body=heading('دفتر 397 · 943هـ / 1536م','ملخص تحرير لواء حلب، صفحات الأصل 535–537. المتاح نص الطبعة الأولى؛ قائمة الأسماء غير محققة من الأصل.')
+body+=grid([card('الطبعة المنشورة',e(sources['S01']['detail'])+'<p>'+ext(sources['S01']['direct'],'فتح موضع النص المطبوع')+'</p>'+refs('S01 S04')),card('الجزء المصور','<div class="unavailable"><strong>صور القيود تحتاج الوصول</strong><p>'+e(sources['S03']['detail'])+'</p>'+ext(sources['S03']['url'],'محاولة الوصول إلى الجزء المصور')+'</div>'+refs('S03 S08')+gaplinks(['G02','G03']))])
+body+=section('الفئات المسجلة',table(['المحلة','خانات','مجردون','أئمة'],[['عليم','168','40','3'],['الثانية','225','59','5'],['الإجمالي','393','99','8']],'نقل من النص المنشور؛ مجموع الفئات لا يعني عدد الأشخاص المختلفين')+refs('S01')+'<p>التقدير الشرطي 2,072 نسمة إذا افترضنا خمسة أفراد لكل خانة واستقلال الفئتين الأخريين. '+link('claims.html#C10','الافتراض والحدود')+'</p>'+link('names.html','فهرس 500 بند ترجيحي','primary'))
+body+=section('السكان والاقتصاد',table(['البند','آقجة','المصدر'],[['الحاصل','46,680',link('claims.html#C13','C13')],['مقاطعات ورسوم السلطان','15,200',link('claims.html#C14','C14')],['البادهوا','3,500',link('claims.html#C14','C14')]],'أرقام منفصلة كما وردت في العرض السابق؛ يجب فحص التداخل قبل الجمع')+notice('تحويل العملة','القيمة الذهبية غير محققة. '+link('claims.html#C15','راجع حدود التحويل'))+refs('S01 S05')+gaplinks(['G08','G07'])+table(['السنة','العدد المذكور','الدلالة'],[['1536','2,072',link('claims.html#C10','تقدير مشروط')],['القرن 19','3,000 تقريبًا',link('claims.html#C25','يحتاج تحقق')],['أواخر العهد العثماني','4,106',link('claims.html#C26','ورد في الغزي')],['2004','39,501',link('claims.html#C27','رقم منقول يحتاج تحقق')]],'القيم تختلف في منهج العد ولا يصلح حساب نمو متجانس منها'),'economy')
+body+=section('بنود اقتصادية في العرض السابق',table(['البند','القيمة (آقجة)','الإحالة'],[[e(label),e(value),link('sources.html#S01','S01')] for label,value in [('الزيت','36,000'),('بدل الحبوب','5,000'),('حمام فوقاني','1,200'),('حمام تحتاني','2,880'),('عشر البساتين','600'),('خراج البساتين / الكروم','1,000'),('الصباغة','1,200'),('باشخانة','3,000'),('القبان مع العرصة','3,000'),('رسوم عرفية ومعز ونحل','8,000'),('بادهوا','3,500')]],'أرقام من العرض السابق للمدونة والنقل الرسمي؛ لا تجمع البنود قبل التحقق من مواقعها')+gaplinks(['G08']))
+page('td397.html','دفتر 397 · 1536م','الطبعة المنشورة والنسخة المصورة وملخص الفئات والاقتصاد وحدود الأسماء.',body,'archives.html')
+body=heading('مقارنة الدفاتر','قارن موضعين وزمنين ونوع المصدر. لا يُحسب تغير عدد السكان أو تُدمج هويات من بيانات ناقصة.')+f'<form class="filters" id="compareForm">{select("compareA","الدفتر الأول",[(a["id"],a["number"]+" · "+a["year"]) for a in d["archives"]],False)}{select("compareB","الدفتر الثاني",[(a["id"],a["number"]+" · "+a["year"]) for a in d["archives"]],False)}<button class="primary" type="submit">مقارنة</button></form><div id="comparison"></div>'+notice('حد المقارنة','لا تتوفر قوائم اسمية مقابلة من الأصول لسنوات متعددة. عند توفرها يجب التحقق من الرسم والأب والمحلة والصفة والسياق؛ لا يثبت التشابه القرابة.')
+page('compare.html','مقارنة الدفاتر','مقارنة سنوات التحرير والمواضع ودرجة الوصول دون دمج هويات أو استنتاج أنساب.',body,'archives.html')
+# Updates
+body=heading('ما الجديد في المنصة؟','سجل إصدارات يميز التغيير التقني عن تغيير الأدلة أو الوصول.')
+body+=section('المؤشرات بين إصدارين',f'<div class="filters">{select("releaseA","قبل",[(r["version"],r["version"]+" · "+r["date"]) for r in d["releases"]],False)}{select("releaseB","بعد",[(r["version"],r["version"]+" · "+r["date"]) for r in d["releases"]],False)}</div><div id="releaseComparison"></div>'+notice('المؤشرات','0 قراءة محققة من صورة الأصل في القائمة الحالية. 7 حقول مختلف عليها ظهرت في المراجعة الحالية؛ لا تتوفر قياسات سابقة مماثلة. لا نحسب الإصلاح التقني دليلًا تاريخيًا.'))
+body+=section('اختلافات تحتاج مراجعة',table(['البند','الاسم','الأب في إصدار 2.2','الأب في المقتطف','الحالة'],[[link('names.html#'+n['key'],n['key']),e(n['name']),e(n['father']),e(n['alternativeFather']),e(n['fatherState'])] for n in d['candidates'] if 'alternativeFather' in n],'حارة عليم، مقتطف أول 25 بندًا مقابل بيانات الموقع؛ لا ترجيح لأحدهما دون الأصل')+refs('S05')+'<p>تاريخ تسجيل الاختلاف: '+date+'. قد تكون هناك نسخ متعددة من التفريغ؛ لم تُثبت القراءة من صورة الدفتر.</p>','reading-changes')
+body+=section('تاريخ الإصدارات',''.join(card('v'+r['version'],f'<p class="muted">{e(r["date"])}</p><ul>'+''.join('<li>'+e(c)+'</li>' for c in r['changes'])+'</ul>') for r in reversed(d['releases'])),'history')
+page('updates.html','التحديثات ومؤشرات التغيّر','سجل نسخ المنصة، المقارنة بين الإصدارات، اختلافات القراءات وحدود التقدم.',body)
+# Method and contribution
+body=heading('المنهج والخصوصية','كيف نصنف المصادر ونقرأ الأسماء ونحمي بيانات المستخدم.')
+body+=section('ثلاثة أبعاد مستقلة',grid([card('نوع المادة','<p>وثيقة أصلية، مخطوطة، طبعة، فهرس، كتاب، دراسة، إحصاء أو مدونة. النوع يصف طبيعة المصدر.</p>'),card('الوصول','<p>ما يمكن فتحه من المصدر وما تعذر ولماذا، مع توثيق آخر حالة معروفة.</p>'),card('قوة الاستناد','<p>ما الذي تؤيده العبارة تحديدًا، وهل تعتمد على نص أصلي أم نقل أم استنتاج. لا إثبات قرابة من اسم متشابه.</p>')]))
+body+=section('دورة مراجعة القراءة','<ol><li>تعريف رقم حفظ الصفحة والسطر والإذن.</li><li>تفريغ مستقل بواسطة قارئين من الأصل.</li><li>تسجيل الاختلافات والتحكيم مع حفظ النسختين.</li><li>مراجعة الصفة والمحلة والتاريخ قبل مقارنة الهوية.</li><li>نشر القراءة وحالتها بعد مراجعة بشرية وإذن مناسب.</li></ol>'+notice('حالة المراجعة الحالية','توجد مواد منظمة ومراجعة آليًا، لم تُعتمد القائمة الاسمية بتحقيق بشري مستقل. لا نملأ حقولًا غائبة أو نرفع درجة أي قراءة تلقائيًا.'))
+body+=section('الخصوصية','<p>تُستخدم Cloudflare Web Analytics للإحصاءات العامة بصورة مستقلة عن خيار Google. قياس Google Analytics اختياري، يبدأ عند السماح به. ترسل الشفرة المخصصة معرّفات موضوعات عامة وحالات نتائج مجمعة فقط؛ لا ترسل نص بحث حر. لا تضع الواجهة عبارة البحث في رابط الصفحة. في إعدادات حساب Google يجب إيقاف القياسات التلقائية للبحث والنماذج والروابط الخارجية والإعلانات. حالة إعدادات الحساب لم تُتحقق بعد.</p><p>يمكن تعديل الاختيار من تذييل كل صفحة. لا تُرفع ملفات التقرير الإداري إلى خدمة خارجية؛ تستخدم أداته المحلية دون متتبعات. لا ترسل وثائق شخصية إلى مستودع GitHub العام.</p><p>'+ext('https://www.cloudflare.com/privacypolicy/','خصوصية Cloudflare')+' · '+ext('https://support.google.com/analytics/answer/9216061','إعدادات قياس Google')+'</p>','privacy')
+page('method.html','المنهج والخصوصية','منهج تصنيف الأدلة ومراجعة القراءات وبيان خصوصية التحليلات.',body)
+body=heading('ساهم بتصحيح موثق','اقترح تصحيح اسم أو إحالة أو موضع، أو حدّد مصدرًا متاحًا يحتاج إضافة.')
+body+=notice('تنبيه بشأن خصوصية المساهمة','قناة GitHub علنية. لا تضف اسمًا أو عنوانًا لشخص حي أو رقم هوية أو شجرة عائلة خاصة أو صورًا مقيدة الحقوق. لا توجد قناة إرسال خاصة على المنصة حاليًا. يمكنك إعداد مسودة وحفظها محليًا لحين توفير قناة آمنة.','warning')
+body+='<form class="panel contribution" id="contribution"><label>معرّف المادة<input id="contributionId" maxlength="70" placeholder="مثال G01 أو N017 أو S01"></label><label>نوع المساهمة<select id="contributionType"><option>تصحيح قراءة</option><option>إحالة أو مصدر جديد</option><option>رابط أو مشكلة استخدام</option></select></label><label>التصحيح وموضع الدليل<textarea id="contributionText" rows="5" maxlength="2000" placeholder="الصفحة، السطر إن أمكن، وسبب التصحيح."></textarea></label><label>الرابط العام / شروط الاستخدام<input id="contributionSource" maxlength="300" placeholder="رابط عام أو بيان مصدر وإذن"></label><button type="submit" class="primary">إنشاء مسودة محلية</button></form><div id="draft" hidden><pre id="draftText"></pre><div class="action-row"><button data-copy-target="draftText">نسخ المسودة</button>'+link(GITHUB+'/issues/new','فتح صفحة GitHub العامة','button')+'</div><p>لا تُرسل المسودة تلقائيًا. راجعها قبل نشرها.</p></div>'
+page('contribute.html','المساهمة والتصحيح','إعداد مسودة تصحيح مرتبطة بمعرّف المصدر دون إرسال تلقائي أو كشف معلومات خاصة.',body)
+# operator report static no network
+body=heading('تقرير الاهتمامات المحلي','أداة للمشغل. اقرأ تقارير CSV المجمعة لفترات متساوية في متصفحك. لا تُرسل الملفات ولا تخزنها الأداة.')
+body+=notice('صيغة التقرير','استخدم تقرير GA4 بعد اختيار الحدث ariha_search وتحديد إصدار القياس 3.0. الأعمدة المطلوبة: Gap ID, Result state, Event count, Event name, Index version. يمكن استيراد CSV مُصفّى دون العمودين الأخيرين فقط مع الإقرار اليدوي. لا يُحتسب غياب صف كصفر.')
+body+='<div class="filters"><label>الفترة الحالية<input type="file" id="currentFile" accept=".csv,text/csv"></label><label>الفترة السابقة<input type="file" id="previousFile" accept=".csv,text/csv"></label><label class="check"><input type="checkbox" id="ack">أؤكد تصفية الملفين إلى ariha_search وإصدار 3.0 وأن الفترتين متساويتان إن وُجدتا</label><button type="button" id="runReport" class="primary">تحليل محلي</button></div><p id="reportStatus" role="status"></p><div id="reportResult"></div>'
+page('operator.html','تقرير الاهتمامات المحلي','أداة محلية لتحليل تقارير البحث المجمعة، دون متتبعات أو إرسال ملفات.',body,tracked=False,exclude=True)
+# static search records and data for on-page actions. No raw input retained.
+index=[]
+def rec(kind,id,title,desc,href,terms,extra=None):
+ index.append(dict(kind=kind,id=id,title=title,desc=desc,href=href,terms=terms,**(extra or {})))
+for s in sources.values():rec('sources',s['id'],s['title'],s['available'],'sources.html#'+s['id'],str(s))
+for a in d['archives']:rec('archives',a['id'],a['number']+' · '+a['year'],a['description'],a['id']+'.html' if a['id'] in ['td1040','td397'] else 'archives.html#'+a['id'],' '.join(map(str,a.values())))
+for f in d['families']:rec('families',f['id'],f['title'],f['aliases']+' | رواية مصدر واحد','families.html#'+f['id'],' '.join(f.values())+' '+f['gap'])
+for c in d['claims']:rec('claims',c[0],c[3],d['levels'][c[5]][0]+' · '+c[2],'claims.html#'+c[0],' '.join(c))
+for g in gaps.values():rec('gaps',g['id'],g['title'],g['missing'],'research.html#'+g['id'],' '.join(str(v) for v in g.values()))
+for i,p in enumerate(d['people']):rec('people',f'P{i+1}',p[0],p[3],'names.html#people',' '.join(p))
+for n in d['candidates']:
+ father=n['father'] or 'غير مقروء'
+ rec('names',n['key'],n['name']+' · الأب: '+father,n['quarter']+' · '+n['fatherState'],'names.html#'+n['key'],f'{n["key"]} {n["name"]} {n["father"]} {n["name"]} بن {n["father"]} {n["quarter"]} {n.get("alternativeFather","")}')
+# exports
+import csv
+with open('readings.csv','w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f,lineterminator='\n');w.writerow(['المعرّف','رقم البند','رقم في المحلة','المحلة','الاسم','حالة الاسم','الأب (منقول)','حالة الأب','بديل الأب','الصفحة التقديرية','دقة الموضع','المصدر','إصدار'])
+ for n in d['candidates']:w.writerow([n['key'],n['id'],n['n'],n['quarter'],n['name'],n['nameState'],n['father'],n['fatherState'],n.get('alternativeFather',''),n['page'],n['pageState'],n['source'],version])
+Path('catalog-data.js').write_text('window.ARIHA={data:'+js(d)+'};\n',encoding='utf-8')
+Path('catalog-index.js').write_text('window.ARIHA.index='+js(index)+';\n',encoding='utf-8')
+Path('sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+URL+('' if p=='index.html' else p)+'</loc><lastmod>'+date+'</lastmod></url>\n' for p in paths)+'</urlset>\n')
+Path('.nojekyll').write_text('')
+print('Built',len(paths),'indexable pages and local operator page;',len(index),'search records')

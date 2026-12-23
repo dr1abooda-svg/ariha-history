@@ -1,0 +1,43 @@
+"""Build normalized data from the preserved 2.2 snapshot. No new historical claims."""
+import json
+from pathlib import Path
+d=json.loads(Path('baseline.json').read_text())
+version='3.0'
+date='2026-12-23'
+sources={s['id']:s for s in d['sources']}
+claims={c[0]:c for c in d['claims']}
+gaps={g['id']:g for g in d['gaps']}
+for s in sources.values():
+ t,a,detail=d['sourceMetadata'][s['id']]
+ s.update(type=t,accessCode=a,available=detail,statusDate=date,checkScope='حالة الوصول المسجلة في البحث السابق؛ لا تضمن الإتاحة اليوم')
+ s['relatedClaims']=[c[0] for c in d['claims'] if s['id'] in c[6].split()]
+ s['relatedGaps']=[g['id'] for g in d['gaps'] if s['id'] in g['refs'].split()]
+ # Separate work relations and access portals; never count these as corroboration.
+ s['workKey']={'S04':'S01','S20':'S17'}.get(s['id'],s['id'])
+ s['sharedAccess']={'S04':'S01','S20':'S17','S10':'S05','S18':'S05','S19':'S02','S07':'S04'}.get(s['id'])
+d['levels']['verified'][0]='مثبت في نص متاح'
+d['levels']['indirect'][0]='نقل بإحالة'
+d['levels']['missing'][0]='تعذر تحقق الأصل'
+disputed={17:'علي',18:'محمد',19:'يوسف',21:'حسن',22:'عمر',24:'علي',25:'محمد'}
+for n in d['candidates']:
+ n['key']=f"N{n['id']:03}"
+ n['nameState']='غير مقروء' if 'غير مقروء' in n['name'] or not n['name'] else 'ترجيحي؛ لم يقابل الأصل'
+ n['fatherState']='غير مقروء' if not n['father'] or 'غير مقروء' in n['father'] else 'ترجيحي؛ لم يقابل الأصل'
+ if n['id'] in disputed:
+  assert n['father']==disputed[n['id']]
+  n['fatherState']='مختلف عليه بين نسختين'
+  n['alternativeFather']='غير مقروء'
+  n['differenceEvidence']='مقتطف أول 25 بندًا من حارة عليم أرسله مالك المنصة مقابل بيانات الإصدار 2.2. لم تُقابل صورة الأصل أو نسخة المدونة الكاملة.'
+ n['pageState']='موضع تقديري بحسب ترتيب القائمة؛ لم يثبت بالسطر'
+ n['line']=None
+ n['originalReviewed']=False
+for i,a in enumerate(d['archives']):
+ key=['td93','td1040','td397','tk-kka3','td454','tk-kka556','td280','td493','td610','mad3400','mad678','td963','population-records'][i]
+ d['archives'][i]=dict(id=key,year=a[0],hijri=a[1],number=a[2],page=a[3],description=a[4],level=a[5],refs=a[6],gap=['G03','G01','G02','G02','G03','G07','G08','G03','G03','G14','G14','G07','G04'][i],originalReviewed=False)
+for i,f in enumerate(d['families']):
+ d['families'][i]=dict(id=f'family{i}',title=f[0],aliases=f[1],people=f[2],description=f[3],page=f[4],refs='S20',gap='G05' if i==0 else 'G04')
+for g in d['gaps']:
+ g.update(owner='باحث / محرر — التعيين الفعلي مطلوب',lastUpdate=date,followUp='غير مجدول؛ يحتاج تعيين مسؤول',closureEvidence=None)
+d['releases'].append(dict(version=version,date=date,sources=len(sources),claims=len(claims),archives=len(d['archives']),names=len(d['candidates']),families=len(d['families']),gaps=len(gaps),verifiedNames=sum(n['originalReviewed'] for n in d['candidates']),disputedFields=len(disputed),changes=['إعادة تنظيم المنصة في صفحات مستقلة مع روابط ثابتة وبحث عربي موحد.','إظهار 7 اختلافات في حقول الأب بين المقتطف المشارك وبيانات الإصدار 2.2، ووسم مواضع الاسم بالتقديري.','ربط المصادر والعبارات والفجوات وتحسين المقارنة والتصدير وإدارة التحليلات.','لا إضافات اسمية محققة من الأصول، ولا تغيير في حجم مجموعات البيانات.']))
+d['version']=version
+d['date']=date
