@@ -47,3 +47,7 @@ operator.html أداة محلية بلا Cloudflare أو GA، noindex، لا ت�
 - NFS.d 3724 (1849) is identified from Yıldırım, p. 148 n. 692; its Ariha pages have not been obtained. HESD 191, MVL 1060/8 and 1060/9, ŞD.2271/34.27 and the 1313 yearbook have source-local citations with limitations. None is presented as an exhaustive register of residents, an original-image verification, or proof of modern descent.
 - Analytics index version 3.3 retains prior consent and topic-only measurement. Rebuild and test: `python3 build.py && python3 validate.py && node test.js`.
 - `late_supplement.py` renders an explicitly separate, sourced appendix: a 1523 judge, candidate 1732–1734 judicial appointment mentions whose geography needs checking, two family-linked libraries in a Maarif-yearbook study with inconsistent year citations, and additional access catalogs. These supplementary leads are not counted in or exported as part of the 21 core mentions.
+
+## ملحق دليل الوصول — 23 ديسمبر 2026
+- `access_guide.py` ينظم 14 بطاقة لمسارات الوصول بمراجع مباشرة وأرقام حفظ ومواضع وحدود، وسبع بطاقات جهات وفهارس، وجدول سالنامات حلب والمعارف، ونماذج طلب بالعربية والتركية والإنجليزية. ينتج `archive-access.html` و`archive-access.csv`؛ التصفية من `archive-access.js` محلية بلا إرسال نص البحث.
+- هذا ملحق وصول مستقل عن إحصاءات الشواهد التاريخية؛ يبقى فهرس التحليلات 3.3. لا صور جديدة محققة ولا اتصالات أرسلت. راجع الإتاحة والترخيص قبل النشر. الوصول عبر التنقل الرئيسي والمصادر والفجوات وصفحات الدفاتر.
