@@ -1,7 +1,7 @@
 const sources = [
 {id:"S01",kind:"إصدار أرشيفي رسمي",title:"دفتر تحرير لواء حلب رقم 397 — الجزء الأول",detail:"أنقرة، 2010، ص 334 المطبوعة (PDF ص 342)؛ الأصول 535–537؛ الحواشي 995–998. نقل تحريري وفهرس، لا يتضمن كامل أسماء المكلفين.",url:"https://www.devletarsivleri.gov.tr/cdn?fileId=135",direct:"https://www.devletarsivleri.gov.tr/varliklar/dosyalar/eskisiteden/yayinlar/osmanli-arsivi-yayinlar/397_NUMARALI_HALEB_LIVASI_MUFASSAL_TAHRIR_DEFTERI%28943-1536%29-1.pdf#page=342",access:"متاح نصيًا"},
 {id:"S02",kind:"مخطوط / فهرس رسمي",title:"دفتر 1040 (933هـ / 1526م)",detail:"BOA TD 1040، الرقم القديم 264، ص 888–889. إحالة في S01، ص 334، حواشي 995–997؛ لم تُقرأ صور الأصل.",url:"https://katalog.devletarsivleri.gov.tr/",access:"يتطلب حساب باحث"},
-{id:"S03",kind:"إصدار أرشيفي رسمي",title:"دفتر 397 — الجزء الثاني المصور",detail:"Tıpkıbasım، أنقرة 2010؛ الصفحات الأصلية 535–537. سجل مكتبة التاريخ التركي B.I/5890-2، ISBN 9789751948137.",url:"https://www.devletarsivleri.gov.tr/cdn/file/download?fileId=136",direct:"https://kutuphane.ttk.gov.tr/details?id=573000",access:"تعذر فتح رابط التحميل خلال البحث"},
+{id:"S03",kind:"إصدار أرشيفي رسمي",title:"دفتر 397 — الجزء الثاني المصور",detail:"Tıpkıbasım، أنقرة 2010؛ الصفحات الأصلية 535–537. سجل مكتبة التاريخ التركي B.I/5890-2، ISBN 9789751948137. يذكر الفهرس أن الاستخدام داخل المكتبة ولا يُعار خارجيًا.",url:"https://www.devletarsivleri.gov.tr/cdn/file/download?fileId=136",direct:"https://kutuphane.ttk.gov.tr/details?id=573000",access:"تعذر فتح رابط التحميل خلال البحث"},
 {id:"S04",kind:"فهرس رسمي",title:"فهارس دفاتر لواء حلب",detail:"مقدمة S01، ص 61–65، الفهارس والجداول؛ معلومات الدفاتر 93 و1040 و397 و454 و493 و610 وMAD 678.",url:"https://www.devletarsivleri.gov.tr/varliklar/dosyalar/eskisiteden/yayinlar/osmanli-arsivi-yayinlar/397_NUMARALI_HALEB_LIVASI_MUFASSAL_TAHRIR_DEFTERI%28943-1536%29-1.pdf#page=69",access:"متاح"},
 {id:"S05",kind:"مصدر محلي ثانوي",title:"محمد أحمد لاطة — أريحا قبل 490 عامًا",detail:"مدونة محلية، ديسمبر 2026. قائمة 500 بند بقراءات ترجيحية؛ لا ينبغي معاملتها باعتبارها تفريغًا محققًا. مصدر الأسماء المرشحة والنقول المحلية.",url:"https://muhammedlata1984.blogspot.com/2026/12/490_0278580672.html",access:"متاح نص المقال"},
 {id:"S06",kind:"دراسة أكاديمية محكمة",title:"Mustafa Öztürk — 1616 Tarihli Halep Avarız-Hane Defteri",detail:"OTAM، العدد 8، 1997، ص 249–293، خاصة 254 و279–280؛ MAD 3400، ص 102–103.",url:"https://dergipark.org.tr/tr/download/article-file/114283",access:"متاح PDF"},
@@ -140,3 +140,15 @@ claims.push(
  ["C40","الجغرافيا","مطلع القرن 20","الغزي يربط جبل الزاوية بجبل بني عليم وجبل الأربعين","نص ج1 ص404 يذكر التسميات؛ هذا وصف تاريخي، لا دليل على استمرارية النسب.","verified","S17"],
  ["C41","الجغرافيا","1998م","الموسوعة العربية تعرف أريحا بأنها مدينة سورية تتبع إدلب","المجلد الأول ص981؛ ينقل المدخل وصف ياقوت، ولا يغني عن مقابلة معجم البلدان.","verified","S21"]
 );
+
+// v2.2 — newly identified research routes, not extracted historical data.
+sources.push(
+ {id:"S22",kind:"سالنامات عثمانية رسمية",title:"سالنامات ولاية حلب — مجموعة ISAM الرقمية",detail:"Haleb Vilayeti Salnâmesi، مجموعة D02458. يضم الفهرس أعدادًا من القرن التاسع عشر إلى 1908، منها 1873 و1897 و1908. لم تُستخرج بعد صفحات ريحا ولا بياناتها.",url:"https://isamveri.org/salname/sayilar.php?sidno=D02458",direct:"https://dijital-kutuphane.mkutup.gov.tr/tr/periodicals/catalog/details/273",access:"فهرس أعداد رقمية متاح؛ صفحات أريحا غير محددة"},
+ {id:"S23",kind:"كتاب بحثي أكاديمي",title:"Enver Çakar — XVI. Yüzyılda Haleb Sancağı (1516–1566)، طبعة 2003",detail:"طبعة جامعة فرات، 2003، منفصلة عن الأطروحة المغلقة لعام 1998 (S13). عُثر على نسخة رقمية لدى ISAM؛ بحث النص المفهرس عن Riha/Rîha لم يعطِ تطابقًا. يلزم فحص الفهرس والصور يدويًا.",url:"https://isamveri.org/pdfdkm/08/DKM080291.pdf",direct:"https://kutuphane.ttk.gov.tr/search?field=author&isOriginal=false&query=%C3%87akar%2C+Enver.",access:"نسخة رقمية مفهرسة؛ لم تُستخرج بيانات أريحا"},
+ {id:"S24",kind:"دليل جغرافي تاريخي",title:"Karl Baedeker — Palestine and Syria (1906)",detail:"طبعة 1906 الرابعة، دليل سفر تاريخي مرتبط باسم ألبرت سوسين. عُثر على سجل الكتاب؛ لم تُحدد صفحة أريحا ولم يُتحقق من رقم 3000 أو تاريخ التقدير.",url:"https://openlibrary.org/books/OL29656M/Palestine_and_Syria_with_the_chief_routes_through_Mesopotamia_and_Babylonia",direct:"https://ndl.iitkgp.ac.in/ch_document/internet_archive/ia_books/palestineandsyr00petegoog",access:"سجل ببليوغرافي متاح؛ النص المتعلق بأريحا غير مستخرج"}
+);
+Object.assign(sourceMetadata,{
+ S22:["edition","partial","فهرس سالنامات رقمية؛ قيد ريحا لم يُستخرج"],
+ S23:["study","partial","نسخة كتاب رقمية؛ فهرس وصفحات ريحا بحاجة فحص"],
+ S24:["book","partial","سجل طبعة؛ الصفحة والرقم لم يتحققا"]
+});
