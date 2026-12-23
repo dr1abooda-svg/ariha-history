@@ -26,3 +26,13 @@
 أضيف مقتطف Cloudflare Web Analytics إلى صفحتي index.html وresearch.html قبل وسم إغلاق body، وحُدّث بيان الخصوصية فيهما. تعرض لوحة Cloudflare إحصاءات الزيارات والأداء بعد بدء جمع البيانات. يمكن تصفية المسار /ariha-history/ في لوحة التحليل. لا تتوفر قياسات ما قبل التفعيل. GitHub Insights → Traffic يقيس المستودع نفسه، لا الموقع المنشور.
 
 [وثائق Cloudflare](https://developers.cloudflare.com/web-analytics/get-started/) · [سياسة الخصوصية](https://www.cloudflare.com/privacypolicy/)
+
+### تحليل الاهتمامات والفجوات البحثية
+- Google Analytics 4: G-MDC8KJC06R، ربط مباشر اختياري بعد موافقة الزائر. لا تستخدم GTM في الوقت نفسه لتجنب تكرار قياس الصفحة. Cloudflare مستقل.
+- لا تُرسل عبارة بحث حرة: تُطابق قائمة ثابتة من الموضوعات التاريخية العامة وتُربط بمعرفات الفجوات G01–G14؛ الباقي "unmapped". لا بيانات شخصية أو نصوص اقتراحات. لا يشمل القياس زيارات غير الموافقين.
+- أحداث: ariha_search (search_term, research_topic, gap_id, search_scope, result_state, result_count)، ariha_topic_request (gap_id, research_topic)، ariha_gap_interest (gap_id)، ariha_resource_click وariha_reference_open وariha_download (resource_id)، ariha_result_open وariha_compare (search_scope).
+- يجب تعطيل Enhanced measurement: Site search وForm interactions وOutbound clicks في Web stream لتجنب تسجيل عبارات/روابط غير مصنفة؛ القياس المخصص موجود مسبقًا. لا تفعّل Google Signals أو الإعلانات.
+- GA4 Admin → Custom definitions → Create custom dimension: Event scope؛ أسماء/معلمات: Gap ID=gap_id، Result state=result_state، Research topic=research_topic، Search scope=search_scope، Resource ID=resource_id. Search term بعد التحقق من المتاح مسبقًا؛ Result count مقياس مخصص اختياري.
+- Explore → Free form؛ استورد Gap ID, Result state, Event name, Event count. Rows: Gap ID, Result state; Values: Event count; Filter: Event name exactly matches ariha_search. اختر الفترة وصدّر CSV. التقارير المخصصة تتأخر، ويبدأ جمع الأبعاد بعد تعريفها. استخدم فترتين متساويتين ولا تفسّر الصفوف غير المتاحة كصفر.
+- صفحة research.html#interests: اقتراح موضوع ثابت، استيراد ملفين من التقارير المجمعة محليًا لحساب حجم البحث ونسبة عدم النتائج والتغير وربط الأولويات بالفجوات. لا ترسل الأداة الملفات ولا تحفظها. لا توجد بيانات فعلية معبأة مسبقًا.
+- Google Search Console ينتظر رمز التحقق. GTM-P8QK2FFP لم يثبّت؛ يمكن الانتقال إليه بدل الربط المباشر إذا ضُبطت الحاوية لاحقًا.
