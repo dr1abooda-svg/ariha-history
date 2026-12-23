@@ -1,20 +1,17 @@
 "use strict";
 const $=id=>document.getElementById(id), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=v=>String(v??"").normalize("NFKC").toLowerCase().replace(/[\u064b-\u065f\u0670ـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").trim();
-const match=(q,v)=>norm(v).includes(norm(q)); const ref=ids=>ids.split(" ").map(id=>'<a class="reference" href="#'+esc(id)+'" title="'+esc(sources.find(s=>s.id===id)?.title||id)+'">'+esc(id)+'</a>').join("");
+const match=(q,v)=>norm(v).includes(norm(q)); const ref=ids=>ids.split(" ").map(id=>'<a class="reference" href="#'+esc(id)+'" title="'+esc(sources.find(s=>s.id===id)?.title||id)+'">'+esc(id)+' · '+esc(({manuscript:'مخطوط',edition:'إصدار رسمي',catalog:'فهرس',book:'كتاب',study:'دراسة',collection:'مجموعة وثائق',reference:'مرجع',blog:'مدونة'})[sourceMetadata[id]?.[0]]||'مرجع')+'</a>').join("");
 const badge=code=>'<span class="badge '+levels[code][1]+'">'+levels[code][0]+'</span>';
 const td=v=>"<td>"+esc(v)+"</td>";const noRows=n=>'<tr><td colspan="'+n+'" class="empty">لا توجد نتائج مطابقة.</td></tr>';
 document.querySelectorAll("[data-refs]").forEach(e=>e.innerHTML=ref(e.dataset.refs));
-$("sourceCount").textContent=sources.length;
+
 $("legend").innerHTML=Object.keys(levels).map(badge).join("");
 $("claimCat").innerHTML+=Array.from(new Set(claims.map(c=>c[1]))).map(c=>'<option>'+esc(c)+'</option>').join("");
 $("claimStatus").innerHTML+=Object.entries(levels).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join("");
 let filteredClaims=[];
 function renderClaims(){const q=$("claimSearch").value,cat=$("claimCat").value,st=$("claimStatus").value;filteredClaims=claims.filter(c=>match(q,c.join(" "))&&(!cat||c[1]===cat)&&(!st||c[5]===st));$("claimCount").textContent=filteredClaims.length+" من "+claims.length+" معلومة";$("claimGrid").innerHTML=filteredClaims.map(c=>'<article class="claim" id="'+esc(c[0])+'"><div class="claim-head"><span>'+esc(c[0])+' · '+esc(c[1])+' · '+esc(c[2])+'</span>'+badge(c[5])+'</div><h3>'+esc(c[3])+'</h3><p>'+esc(c[4])+'</p><div class="refs">'+ref(c[6])+'</div></article>').join("")||'<div class="empty">لا توجد معلومات مطابقة.</div>'}
 ["claimSearch","claimCat","claimStatus"].forEach(x=>$(x).addEventListener("input",renderClaims));renderClaims();
-function renderSources(){const q=$("sourceSearch").value;$("sourceGrid").innerHTML=sources.filter(s=>match(q,Object.values(s).join(" "))).map(s=>'<article class="source" id="'+s.id+'"><div class="source-top"><span>'+esc(s.id)+' · '+esc(s.kind)+'</span><span class="access">'+esc(s.access)+'</span></div><h3>'+esc(s.title)+'</h3><p>'+esc(s.detail)+'</p><a href="'+esc(s.url)+'" target="_blank" rel="noopener">فتح المصدر ↗</a>'+(s.direct?'<a href="'+esc(s.direct)+'" target="_blank" rel="noopener">رابط تفصيلي ↗</a>':'')+'</article>').join("")||'<div class="empty">لا توجد مصادر مطابقة.</div>'}
-$("sourceSearch").addEventListener("input",renderSources);renderSources();
-document.addEventListener("click",e=>{let a=e.target.closest('a[href^="#S"]');if(a&&/^#S\d+$/.test(a.getAttribute("href"))){if($("sourceSearch").value){$("sourceSearch").value="";renderSources()}}});
 let filteredArchives=[];
 function renderArchives(){let q=$("archiveSearch").value,st=$("archiveStatus").value;filteredArchives=archives.filter(a=>match(q,a.join(" "))&&(!st||a[5]===st));$("archivesBody").innerHTML=filteredArchives.map(a=>'<tr>'+td(a[0])+td(a[1])+'<td class="refcode">'+esc(a[2])+'</td>'+td(a[3])+td(a[4])+'<td>'+badge(a[5])+'</td><td>'+ref(a[6])+'</td></tr>').join("")||noRows(7);$("archiveCount").textContent=filteredArchives.length+" مصدرًا من "+archives.length}
 ["archiveSearch","archiveStatus"].forEach(x=>$(x).addEventListener("input",renderArchives));renderArchives();
