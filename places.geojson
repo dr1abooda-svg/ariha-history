@@ -1,0 +1,355 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.61008,
+          35.81264
+        ]
+      },
+      "properties": {
+        "id": "L01",
+        "name": "أريحا (ريحا)",
+        "kind": "town",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/12691666",
+        "period": "1526–1536م",
+        "description": "البلدة في دفتر 397؛ المحلتان موثقتان في النص المنشور، دون تحديد موضعهما داخل المدينة.",
+        "refs": "S01 S02 S09 S25",
+        "claims": "C06 C17",
+        "gaps": "G01 G02 G15",
+        "aliases": "Riha Rīḥā Ariha Eriha",
+        "state": "verified",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.6353,
+          35.9302
+        ]
+      },
+      "properties": {
+        "id": "L02",
+        "name": "إدلب",
+        "kind": "context",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/Idlib",
+        "period": "1536م؛ سياق مكاني",
+        "description": "موضع المدينة الحديثة للمقارنة الجغرافية؛ لا يحدد موضع إدلب الصغرى والكبرى أو حدودهما في التحرير.",
+        "refs": "S05 S25",
+        "claims": "C11",
+        "gaps": "G15",
+        "aliases": "Idlib إدلب الصغرى الكبرى",
+        "state": "pending",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.62817,
+          35.79433
+        ]
+      },
+      "properties": {
+        "id": "L03",
+        "name": "كفرلاتا",
+        "kind": "candidate",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/12683012",
+        "period": "1536م (إحالة ثانوية)",
+        "description": "اسم مذكور في قائمة القرى المنقولة عن المقال المحلي. مطابقة الاسم الحديث بالقيد العثماني وموقعه تحتاج مقابلة صفحات الأصل 573–578.",
+        "refs": "S04 S05 S25",
+        "claims": "C21 C22",
+        "gaps": "G15",
+        "aliases": "كفرلاثا Kafr Latah",
+        "state": "pending",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.66248,
+          35.80754
+        ]
+      },
+      "properties": {
+        "id": "L04",
+        "name": "معربليت",
+        "kind": "candidate",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/N571193144",
+        "period": "1536م (إحالة ثانوية)",
+        "description": "اسم مذكور في قائمة القرى المنقولة عن المقال المحلي. مطابقة الاسم الحديث بالقيد العثماني وموقعه تحتاج مقابلة صفحات الأصل 573–578.",
+        "refs": "S04 S05 S25",
+        "claims": "C21 C22",
+        "gaps": "G15",
+        "aliases": "Maarbalit",
+        "state": "pending",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.65142,
+          35.78877
+        ]
+      },
+      "properties": {
+        "id": "L05",
+        "name": "معرزاف",
+        "kind": "candidate",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/ar/N571193095",
+        "period": "1536م (إحالة ثانوية)",
+        "description": "اسم مذكور في قائمة القرى المنقولة عن المقال المحلي. مطابقة الاسم الحديث بالقيد العثماني وموقعه تحتاج مقابلة صفحات الأصل 573–578.",
+        "refs": "S04 S05 S25",
+        "claims": "C21 C22",
+        "gaps": "G15",
+        "aliases": "Maarzaf",
+        "state": "pending",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.65104,
+          35.77803
+        ]
+      },
+      "properties": {
+        "id": "L06",
+        "name": "منطف",
+        "kind": "candidate",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/N571192892",
+        "period": "1536م (إحالة ثانوية)",
+        "description": "اسم مذكور في قائمة القرى المنقولة عن المقال المحلي. مطابقة الاسم الحديث بالقيد العثماني وموقعه تحتاج مقابلة صفحات الأصل 573–578.",
+        "refs": "S04 S05 S25",
+        "claims": "C21 C22",
+        "gaps": "G15",
+        "aliases": "Muntaf Mantaf",
+        "state": "pending",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.6275,
+          35.7568
+        ]
+      },
+      "properties": {
+        "id": "L07",
+        "name": "سرجة",
+        "kind": "candidate",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/12675270",
+        "period": "1536م (إحالة ثانوية)",
+        "description": "اسم مذكور في قائمة القرى المنقولة عن المقال المحلي. مطابقة الاسم الحديث بالقيد العثماني وموقعه تحتاج مقابلة صفحات الأصل 573–578.",
+        "refs": "S04 S05 S25",
+        "claims": "C21 C22",
+        "gaps": "G15",
+        "aliases": "Sarja Sarjah",
+        "state": "pending",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.68117,
+          35.83097
+        ]
+      },
+      "properties": {
+        "id": "L08",
+        "name": "مجدليا",
+        "kind": "candidate",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/12680570",
+        "period": "1536م (إحالة ثانوية)",
+        "description": "اسم مذكور في قائمة القرى المنقولة عن المقال المحلي. مطابقة الاسم الحديث بالقيد العثماني وموقعه تحتاج مقابلة صفحات الأصل 573–578.",
+        "refs": "S04 S05 S25",
+        "claims": "C21 C22",
+        "gaps": "G15",
+        "aliases": "Majdaliya",
+        "state": "pending",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.54239,
+          35.68599
+        ]
+      },
+      "properties": {
+        "id": "L09",
+        "name": "البارة",
+        "kind": "context",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/12693676",
+        "period": "سياق جغرافي حديث",
+        "description": "نقطة حديثة لقرية مجاورة في المنطقة. لا يثبت هذا التصنيف تبعيتها لناحية عثمانية بعينها.",
+        "refs": "S25",
+        "claims": "",
+        "gaps": "G15",
+        "aliases": "Bara al-Bara",
+        "state": "unproven",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.50812,
+          35.69553
+        ]
+      },
+      "properties": {
+        "id": "L10",
+        "name": "بليون",
+        "kind": "context",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/12689392",
+        "period": "سياق جغرافي حديث",
+        "description": "نقطة حديثة لقرية مجاورة في المنطقة. لا يثبت هذا التصنيف تبعيتها لناحية عثمانية بعينها.",
+        "refs": "S25",
+        "claims": "",
+        "gaps": "G15",
+        "aliases": "Balyun",
+        "state": "unproven",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.55589,
+          35.72059
+        ]
+      },
+      "properties": {
+        "id": "L11",
+        "name": "إحسم",
+        "kind": "context",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/12693966",
+        "period": "سياق جغرافي حديث",
+        "description": "نقطة حديثة لقرية مجاورة في المنطقة. لا يثبت هذا التصنيف تبعيتها لناحية عثمانية بعينها.",
+        "refs": "S25",
+        "claims": "",
+        "gaps": "G15",
+        "aliases": "Ihsim Ehsem",
+        "state": "unproven",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.48463,
+          35.70144
+        ]
+      },
+      "properties": {
+        "id": "L12",
+        "name": "جبل الزاوية",
+        "kind": "context",
+        "coordSource": "S25",
+        "coordURL": "https://mapcarta.com/12670678",
+        "period": "مطلع القرن 20؛ سياق حديث",
+        "description": "نقطة لمعْلم تضاريسي حديث؛ الغزي يذكر التسميات التاريخية. لا تمثل النقطة امتداد الجبل أو ناحية بني عليم.",
+        "refs": "S17 S25",
+        "claims": "C40",
+        "gaps": "G09 G15",
+        "aliases": "جبل الأربعين Jabal az Zawiyah",
+        "state": "verified",
+        "coordState": "نقطة حديثة تقريبية؛ ليست موقعًا تاريخيًا محققًا"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.56861111111112,
+          35.66972222222222
+        ]
+      },
+      "properties": {
+        "id": "L13",
+        "name": "جبل الزاوية 1 (Ba’uda)",
+        "kind": "heritage",
+        "coordSource": "S26",
+        "coordURL": "https://whc.unesco.org/en/list/1348/maps/",
+        "period": "2011م (الإدراج)",
+        "description": "مكوّن التراث العالمي 1348-004؛ نقطة مرجعية للمكوّن، لا مضلع الموقع الأثري.",
+        "refs": "S26",
+        "claims": "C42 C43",
+        "gaps": "G15",
+        "aliases": "بعودا Bauda",
+        "state": "verified",
+        "coordState": "نقطة مرجعية للمكوّن حسب اليونسكو"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.695277777777775,
+          35.73833333333334
+        ]
+      },
+      "properties": {
+        "id": "L14",
+        "name": "جبل الزاوية 2 (Rouweiha)",
+        "kind": "heritage",
+        "coordSource": "S26",
+        "coordURL": "https://whc.unesco.org/en/list/1348/maps/",
+        "period": "2011م (الإدراج)",
+        "description": "مكوّن التراث العالمي 1348-005؛ نقطة مرجعية للمكوّن. لا تعادل تحقيق قيد قرية الرويحة العثماني.",
+        "refs": "S26",
+        "claims": "C42 C43",
+        "gaps": "G15",
+        "aliases": "الرويحة Ruweiha Rouweiha",
+        "state": "verified",
+        "coordState": "نقطة مرجعية للمكوّن حسب اليونسكو"
+      }
+    }
+  ]
+}

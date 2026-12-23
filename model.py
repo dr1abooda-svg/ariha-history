@@ -41,3 +41,10 @@ for g in d['gaps']:
 d['releases'].append(dict(version=version,date=date,sources=len(sources),claims=len(claims),archives=len(d['archives']),names=len(d['candidates']),families=len(d['families']),gaps=len(gaps),verifiedNames=sum(n['originalReviewed'] for n in d['candidates']),disputedFields=len(disputed),changes=['إعادة تنظيم المنصة في صفحات مستقلة مع روابط ثابتة وبحث عربي موحد.','إظهار 7 اختلافات في حقول الأب بين المقتطف المشارك وبيانات الإصدار 2.2، ووسم مواضع الاسم بالتقديري.','ربط المصادر والعبارات والفجوات وتحسين المقارنة والتصدير وإدارة التحليلات.','لا إضافات اسمية محققة من الأصول، ولا تغيير في حجم مجموعات البيانات.']))
 d['version']=version
 d['date']=date
+# Version 3.1: use the preserved 3.0 release, then enrich the index.
+from history import add_history
+add_history(d)
+version=d['version']='3.1'
+sources={s['id']:s for s in d['sources']}
+claims={c[0]:c for c in d['claims']}
+gaps={g['id']:g for g in d['gaps']}

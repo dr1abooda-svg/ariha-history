@@ -30,7 +30,7 @@
  function announce(s){const a=$("actionStatus");if(a){a.textContent=s;a.classList.remove("sr");a.classList.add("status");a.style.position="fixed";a.style.bottom="12px";a.style.left="12px";a.style.zIndex="5";a.style.background="#fff";a.style.padding="8px 12px";setTimeout(()=>a.classList.add("sr"),2600)}}
  async function copy(text){try{await navigator.clipboard.writeText(text);announce("تم نسخ النص")}catch{const x=document.createElement("textarea");x.value=text;document.body.append(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch{};x.remove();announce(ok?"تم نسخ النص":"تعذر النسخ التلقائي؛ يمكنك تحديد النص ونسخه.")}}
  document.addEventListener("click",e=>{let x=e.target.closest("[data-copy], [data-copy-target]");if(x)copy(x.dataset.copy??$(x.dataset.copyTarget)?.textContent??"")});
- const labels={sources:"المصادر",archives:"الدفاتر",claims:"المعلومات",families:"الأسر",gaps:"الفجوات والتساؤلات",people:"أعلام في الإحالات",names:"قراءات اسمية غير محققة"};
+ const labels={sources:"المصادر",archives:"الدفاتر",claims:"المعلومات",families:"الأسر",gaps:"الفجوات والتساؤلات",people:"أعلام في الإحالات",names:"قراءات اسمية غير محققة",places:"المواضع الجغرافية",timeline:"الخط الزمني"};
  const global=$("globalForm");
  if(global){
    let activeQuery="",activeCount=0,opened=false,serial=0;
@@ -132,10 +132,10 @@
    $("compareForm").addEventListener("submit",e=>{e.preventDefault();compare();signal("compare",{})});compare()
  }
  if($("releaseA")){
-   cf("releaseA","2.2");cf("releaseB","3.0");
+   cf("releaseA","3.0");cf("releaseB","3.1");
    function compareReleases(){
     const a=D.releases.find(x=>x.version===$("releaseA").value),b=D.releases.find(x=>x.version===$("releaseB").value);
-    const labels={sources:"بطاقات المراجع",claims:"العبارات",archives:"الدفاتر",names:"البنود الترجيحية",families:"الأسر",gaps:"الفجوات المسجلة",verifiedNames:"أسماء محققة من الأصل",disputedFields:"حقول أب مختلفة مسجلة"};
+    const labels={sources:"بطاقات المراجع",claims:"العبارات",archives:"الدفاتر",names:"البنود الترجيحية",families:"الأسر",gaps:"الفجوات المسجلة",verifiedNames:"أسماء محققة من الأصل",disputedFields:"حقول أب مختلفة مسجلة",places:"المواضع في الأطلس",mappedPlaces:"النقاط ذات إحداثيات مرجعية",timelineEvents:"سجلات الخط الزمني"};
     $("releaseComparison").innerHTML=table(["المؤشر",a.version,b.version,"التغير"],Object.entries(labels).map(([k,label])=>{const x=a[k],y=b[k];return [label,esc(x??"لم يُقَس"),esc(y??"لم يُقَس"),x==null||y==null?"غير قابل للمقارنة":y-x===0?"دون تغير":(y-x>0?"+":"")+(y-x)]}),"المقارنة بين إصدارات منشورة");
    }
    $("releaseA").addEventListener("change",compareReleases);$("releaseB").addEventListener("change",compareReleases);compareReleases()
