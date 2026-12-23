@@ -48,3 +48,10 @@ version=d['version']='3.1'
 sources={s['id']:s for s in d['sources']}
 claims={c[0]:c for c in d['claims']}
 gaps={g['id']:g for g in d['gaps']}
+# 3.2: archived maps, published transcription and late Ottoman yearbooks.
+from evidence import add_evidence
+add_evidence(d)
+version=d['version']='3.2'
+sources={s['id']:s for s in d['sources']}
+claims={c[0]:c for c in d['claims']}
+gaps={g['id']:g for g in d['gaps']}
