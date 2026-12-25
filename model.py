@@ -958,3 +958,28 @@ d["releases"].append(dict(
         "إضافة ذكر مقبولة حلبي في جدول تعليم الإناث سنة ١٩٣٧ وتقرير معاينة فسيفساء البارة سنة ٢٠١٧.",
     ],
 ))
+
+from comparative_editions_and_local_records import add_comparative_editions_and_local_records
+
+add_comparative_editions_and_local_records(d, date)
+version = d["version"] = "3.9.34"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "تعيين اتجاهَي مدفني كفرلاتا في طبعة النقوش ومقابلة خبر عبس بن عيسى وسرجة في الدرر الكامنة.",
+        "إضافة قيدي تيمار جبل بني عليم من إجمال ١٢٥، وتعيين ص١٨٠ لعريضة أهالي أريحا في دفتر أحكام حلب الأول.",
+        "تعيين سالنامة ١٣١٦هـ سندًا لقيد موسى فهمي ومقابلة قيدَي إفتاء إدلب في ١٣٠٣ و١٣١٦هـ.",
+        "إضافة بطاقة صورة الرويحة من ١٩٤٠ وتوثيق ذكر دائرة أريحا العقارية في بيان ٢٠٢٦.",
+    ],
+))

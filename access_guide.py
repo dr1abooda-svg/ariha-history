@@ -3,6 +3,7 @@ from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT
 from archival_dates_and_ariha_administration import DECREE_386, KKA, KKA_CODE, REGISTER_PERIOD
 from ariha_yearbooks_and_landmarks import CANBAZ_ARIHA, CANBAZ_RECORD, NUR_YEK
 from comparative_plates_and_registers import SUYUTI
+from comparative_editions_and_local_records import COURT, COURT_CODE, COURT_PERIOD, SAL1316, TD125
 from court_and_place_research import AHKAM, AHKAM_TEXT, GUIDE
 from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
 from late_ottoman import TDBB as TDBB_PDF
@@ -84,6 +85,25 @@ records.append(record(
     [(GAZETTE_CATALOG, 'فهرس الأرشيف العسكري الفرنسي، ص٣٨'), (SCHOOL, 'جدول الأسماء في إعادة النشر')],
     'S309 S307', ['G15'], [('evidence.html#D72', 'شاهد مدرسة الإناث'), ('timeline.html#T243', 'بطاقة ١٩٣٧')],
 ))
+records.append(record(
+    'A33', 'دفتر أحكام حلب ١ · عريضة أهالي أريحا', COURT_PERIOD, 'court', 'text', '2',
+    'الأرشيف العثماني، إسطنبول', COURT_CODE + '، ص١٨٠',
+    'ينقل نظيف جيقاي فقرة من العريضة وفيها اسم محمد زيتون أوغلو. يعيّن دليل الأرشيف نطاق الدفتر.',
+    'تاريخ الحكم ومنطوقه الكامل قيد البحث.',
+    'اطلب صورة ص١٨٠ وما يجاورها مع رأس الحكم وخاتمته وأي هامش يثبت تاريخ النظر أو نتيجته.',
+    [(COURT+'#page=13','المقتطف المنشور'),(GUIDE,'فهرس دفاتر الأحكام'),(BOA,'طلب صورة الصفحة')],
+    'S313 S153', ['G04','G06'], [('archives.html#halep-ahkam-1','بطاقة الدفتر'),('late-ottoman.html#R50','بطاقة العريضة')],
+))
+yearbook_access = next(entry for entry in records if entry["id"] == "A10")
+yearbook_access["known"] += " تطابق صفحات قضاء إدلب في ملف ١٣١٢هـ المفهرس ملف ١٣١٦هـ. اعتمد قيد أريحا على ملف ١٣١٦هـ، ص٢٤٢–٢٤٤."
+yearbook_access["links"].append((SAL1316 + "#page=213", "١٣١٦هـ · إدارة أريحا"))
+yearbook_access["related"].append(("witnesses.html#W54", "مقابلة رابطَي العدد"))
+yearbook_access["refs"] += " S314 S319"
+tahrir_access = next(entry for entry in records if entry["id"] == "A14")
+tahrir_access["known"] += " يعيّن تفريغ إجمال حلب ١٢٥ ص١٠٢–١٠٣ لقيدي تيمار جبل بني عليم."
+tahrir_access["links"].append((TD125 + "#page=126", "إجمال حلب ١٢٥ · التفريغ"))
+tahrir_access["related"].append(("archives.html#td125", "بطاقة إجمال ١٢٥"))
+tahrir_access["refs"] += " S312"
 records[0]["links"].append((YILDIRIM_CATALOG, "رقم الرسالة وفهرسها 460618"))
 records[0]["known"] += " وتحيل الأطروحة إلى ص١٢٦ من سجل عينتاب الشرعي ١٤٤ لأمر بدء تعداد حلب وتوابعها."
 records[0]["known"] += " ويقابل نقل قازجي ص١٠٧ و١٠٨ من دفتر ٣٧٢٤ في قسم عينتاب؛ صفحات أريحا تحتاج تعيينًا."
@@ -166,4 +186,4 @@ def export():
  with open('archive-access.csv','w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f,lineterminator='\n')
   w.writerow(['معرف','العنوان','الفترة','نوع المادة','حالة الوصول','الأولوية','الحافظ / المسار','رقم الحفظ','المعروف','القيد','الطلب','الروابط','المصادر','الفجوات','تاريخ التحديث'])
-  for r in records:w.writerow([r['id'],r['title'],r['period'],types[r['kind']],states[r['state']],priorities[r['priority']],r['holder'],r['code'],r['known'],r['limit'],r['request'],' | '.join(l+': '+u for u,l in r['links']),r['refs'],' '.join(r['gaps']),'2026-12-25' if r['id'] in ('A01','A02','A04','A05','A08','A10','A11','A12','A14','A15','A16','A17','A18','A19','A20','A21','A22','A23','A24','A30','A31','A32') else '2026-12-23'])
+  for r in records:w.writerow([r['id'],r['title'],r['period'],types[r['kind']],states[r['state']],priorities[r['priority']],r['holder'],r['code'],r['known'],r['limit'],r['request'],' | '.join(l+': '+u for u,l in r['links']),r['refs'],' '.join(r['gaps']),'2026-12-25' if r['id'] in ('A01','A02','A04','A05','A08','A10','A11','A12','A14','A15','A16','A17','A18','A19','A20','A21','A22','A23','A24','A30','A31','A32','A33') else '2026-12-23'])
