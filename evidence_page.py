@@ -3,7 +3,9 @@ def render_evidence(ctx):
  # Pass the build module's helpers to avoid duplicate rendering conventions.
  globals().update({k:v for k,v in ctx.items() if k in ['d','e','page','heading','notice','section','grid','card','attrs','refs','ext','link','copybtn','correction','controls','select','table','URL','version','gaplinks','claimlinks','sources']})
  body=heading('الوثائق والخرائط التاريخية','مكتبة شواهد أريحا وجبل بني عليم: افتح النسخة لدى الحافظ، واقرأ استخراج النصوص، وميّز بين الأصل والفهرس وإعادة البناء.')
- body+= '<div class="metrics evidence-metrics">'+''.join(f'<a href="#{anchor}"><strong>{n}</strong><span>{label}</span></a>' for n,label,anchor in [(4,'خرائط من الحقبة','items'),(12,'مواد موثقة','items'),(11,'قرية في TD 397','villages'),(14,'مزرعة في TD 397','farms')])+'</div>'
+ historical_map_count=sum(record['category']=='original-map' for record in d['evidence'])
+ metrics=[(historical_map_count,'خرائط من الحقبة','items'),(len(d['evidence']),'مواد موثقة','items'),(len(d['villages']),'قرية في TD 397','villages'),(len(d['farms']),'مزرعة في TD 397','farms')]
+ body+= '<div class="metrics evidence-metrics">'+''.join(f'<a href="#{anchor}"><strong>{n}</strong><span>{label}</span></a>' for n,label,anchor in metrics)+'</div>'
  body+=notice('معيار الإثبات','الصورة مرتبطة بموقع الحافظ الخارجي، لا تعني معاينتها أو تفريغها. النص الرسمي المفحوص يثبت ما نُقل فيه فقط؛ لا نعرض صورًا بديلة مولّدة، ولا ننسب حدودًا أو أسماء أشخاص إلى أصل لم يُقرأ. جميع روابط الصور الخارجية تبقى لدى أصحاب المجموعات.')
  body+='<div class="action-row">'+link('map.html','الأطلس الجغرافي','button')+link('evidence.csv','تنزيل فهرس المواد CSV','button')+link('bani-alim-1536.csv','تنزيل بيانات القرى والمزارع CSV','button')+link('#toponyms','مقابلة أسماء المواضع','button')+link('#yearbooks','شواهد السالنامات','button')+'</div>'
  body+=section('المواد الأرشيفية والخرائط',controls('evidence',select('filterCategory','نوع المادة',list(d['evidenceCategories'].items()))+select('filterState','حالة الوصول',list(d['evidenceStates'].items())))+grid([

@@ -351,3 +351,25 @@ d["releases"].append(dict(
         "مقابلة رقم سكان ريحا بفهرس طبعة موراي الأولى سنة ١٨٥٨، وتوثيق ذكر أريحا في تقرير استجابة الزلزال.",
     ],
 ))
+
+from map_and_inscription_research import add_map_and_inscription_research
+
+add_map_and_inscription_research(d, date)
+version = d["version"] = "3.9.7"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    evidenceRecords=len(d["evidence"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "مقابلة صورة نقش أريحا في نشر بوكوك وصورة المدخل ٩١٥٠ في مجموعة النقوش اليونانية.",
+        "توثيق بصرفوت وكفرلاثا في حوادث ٥٤٢هـ وصيغ أريحا في معجم الأرشيف العثماني، وتعيين مقتطفات وثيقة وقف المؤيد.",
+        "تعيين ثمانية مواضع حول أريحا في خريطة اللاذقية–حماة المطبوعة سنة ١٩٤٣.",
+        "إضافة إعلانَي مجلس أريحا عن المياه وربط تعداد المنطقة والتقرير الإغاثي ببطاقة المنطقة.",
+    ],
+))
