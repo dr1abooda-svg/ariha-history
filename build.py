@@ -300,6 +300,9 @@ for t in d['timeline']:rec('timeline',t['id'],t['title'],t['period']+' · '+d['l
 for p in d['latePeople']:rec('latepeople',p['id'],p['name'],p['period']+' · '+p['role']+' · '+p['scope'],'late-ottoman.html#'+p['id'],' '.join(p.values()))
 for r in d['lateRecords']:rec('laterecords',r['id'],r['title'],r['period']+' · '+d['lateStates'][r['state']],'late-ottoman.html#'+r['id'],' '.join(r.values()))
 for r in d['evidence']:rec('evidence',r['id'],r['title'],r['period']+' · '+d['evidenceStates'][r['state']],'evidence.html#'+r['id'],' '.join(r.values()))
+for r in d['urbanSurvey']:
+ rec('evidence',r['id'],r['name'],'معالم البلدة القديمة · مسح ٢٠٢٢','evidence.html#'+r['id'],
+     ' '.join((r['name'],r['kind'],r['note'],'أريحا S142')))
 for r in d['villages']+d['farms']:rec('settlements',r['id'],r['name'],r['latin']+' · TD 397 ص'+r['originalPage'],'evidence.html#'+r['id'],' '.join(str(v) for v in r.values()))
 for r in d['placeCollations']:
  rec('settlements',r['id'],r['name'],'مقابلة الشواهد · ١٥٣٦م، ١٦١٦م، ١٣٢٦هـ','evidence.html#'+r['id'],

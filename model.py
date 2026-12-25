@@ -459,3 +459,25 @@ d["releases"].append(dict(
         "توثيق ذكر تين أريحا وجبل الزاوية في معرض دمشق وإجراء بلدي لتنظيم سوق أريحا سنة ٢٠٢٥.",
     ],
 ))
+
+from urban_heritage import add_urban_heritage
+
+add_urban_heritage(d, date)
+version = d["version"] = "3.9.12"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    evidenceRecords=len(d["evidence"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "إتاحة فهرس ٢١ معلمًا ومثالًا من مسح البلدة القديمة، مربوطًا بخريطة المعالم وجدول الدراسة.",
+        "مقابلة أسماء الخانات وذكر قسطل السوق، وتوثيق نصوص تجديد الجامع الكبير واختلاف نسبة المئذنة.",
+        "توثيق توزيع الماء في سرجيلا ومراحل التنقيب في البارة، وإضافة جداول قضاء أريحا ومواضع مقارنة في دفتر النفوس.",
+        "إضافة رواية أدهم آل الجندي عن جبل الأربعين، وتوثيق إعلان خطة محطة أرشفة عقارية في أريحا.",
+    ],
+))

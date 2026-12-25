@@ -23,7 +23,7 @@ assert.equal(merge(a,b).find(x=>x.id==='G05').current,null);assert.equal(merge(a
 assert.throws(()=>parse('Gap ID,Result state,Event count\nG01,no_results,2\n'),/الإصدار/);
 assert.equal(parse('Gap ID,Result state,Event count\nG01,no_results,2\n',true).total,2);
 assert.ok(fs.readFileSync('operator.html','utf8').includes('noindex'));assert.ok(!fs.readFileSync('operator.html','utf8').match(/metrics\.js|cloudflareinsights|googletagmanager/));
-assert.equal(d.places.length,30);assert.equal(d.places.filter(p=>p.lat!=null).length,14);
+assert.equal(d.places.length,32);assert.equal(d.places.filter(p=>p.lat!=null).length,14);
 for(let i=1;i<=37;i++)assert.ok(d.timeline.some(t=>t.id==="T"+String(i).padStart(2,"0")));
 const idsBy={sources:new Set(d.sources.map(x=>x.id)),claims:new Set(d.claims.map(x=>x[0])),gaps:new Set(d.gaps.map(x=>x.id)),places:new Set(d.places.map(x=>x.id)),archives:new Set(d.archives.map(x=>x.id))};
 for(const r of [...d.places,...d.timeline]){for(const [key,group] of [['refs','sources'],['claims','claims'],['gaps','gaps'],['places','places'],['archive','archives']])for(const id of (r[key]||'').split(' ').filter(Boolean))assert.ok(idsBy[group].has(id),r.id+': '+id)}
@@ -35,7 +35,7 @@ const v31=parse(header+'G15,no_results,4,ariha_search,3.1\nG01,has_results,7,ari
 console.log('PASS: atlas coordinates, no fabricated geometry, historical references, timeline cross-links and versioned report');
 console.log('PASS: dataset counts, 5 normalization pairs, gap links, duplicate name records, field disputes, 7 report checks, no trackers on operator page');
 
-assert.equal(d.evidence.length,15);assert.equal(d.villages.length,11);assert.equal(d.farms.length,14);assert.equal(d.villages.reduce((s,r)=>s+r.households,0),397);assert.equal(d.villages.reduce((s,r)=>s+(r.bachelors??0),0),46);assert.equal(d.villages.reduce((s,r)=>s+r.imams,0),13);assert.equal(d.villages.find(r=>r.id==='V04').bachelors,null);assert.ok(d.evidence.every(r=>r.refs.split(' ').every(id=>idsBy.sources.has(id))));assert.equal(d.claims.find(c=>c[0]==='C22')[5],'verified');assert.ok(ids('بسرفوث').includes('F04'));assert.ok(ids('كفرلاتا').includes('V09'));assert.ok(ids('D09').startsWith('D09'));assert.equal(parse(header+'G16,no_results,2,ariha_search,3.2\n',false,'3.2').total,2);console.log('PASS: evidence catalog, village and farm extraction, total counts, search, source references and 3.2 measurements');
+assert.equal(d.evidence.length,16);assert.equal(d.villages.length,11);assert.equal(d.farms.length,14);assert.equal(d.villages.reduce((s,r)=>s+r.households,0),397);assert.equal(d.villages.reduce((s,r)=>s+(r.bachelors??0),0),46);assert.equal(d.villages.reduce((s,r)=>s+r.imams,0),13);assert.equal(d.villages.find(r=>r.id==='V04').bachelors,null);assert.ok(d.evidence.every(r=>r.refs.split(' ').every(id=>idsBy.sources.has(id))));assert.equal(d.claims.find(c=>c[0]==='C22')[5],'verified');assert.ok(ids('بسرفوث').includes('F04'));assert.ok(ids('كفرلاتا').includes('V09'));assert.ok(ids('D09').startsWith('D09'));assert.equal(parse(header+'G16,no_results,2,ariha_search,3.2\n',false,'3.2').total,2);console.log('PASS: evidence catalog, village and farm extraction, total counts, search, source references and 3.2 measurements');
 
 assert.equal(d.latePeople.length,27);assert.equal(d.lateRecords.length,17);assert.equal(d.lateRelations.length,4);assert.equal(d.lateStats.length,10);
 assert.ok(d.latePeople.every(p=>d.lateRecords.some(r=>r.id===p.record)&&p.refs.split(' ').every(id=>idsBy.sources.has(id))));
@@ -101,9 +101,9 @@ assert.equal(d.relationships.find(r=>r.id==="K06").level,"pending");
 console.log("PASS: filtered Arabic search, separate suggestions and evidence-linked relationships");
 
 const witnesses=fs.readFileSync("witnesses.html","utf8");
-assert.equal(d.comparisons.length,17);
+assert.equal(d.comparisons.length,19);
 for(const comparison of d.comparisons){
- assert.equal(comparison.sides.length,({W09:3,W10:4,W11:5,W13:3,W14:4,W15:5,W16:4,W17:3})[comparison.id]??2);
+ assert.equal(comparison.sides.length,({W09:3,W10:4,W11:5,W13:3,W14:4,W15:5,W16:4,W17:3,W18:4,W19:3})[comparison.id]??2);
  assert.ok(comparison.sides.every(([id,locator,status])=>idsBy.sources.has(id)&&locator&&status));
  assert.equal(search(comparison.id,index)[0].href,"witnesses.html#"+comparison.id);
  assert.ok(witnesses.includes('id="'+comparison.id+'"'));
@@ -151,7 +151,7 @@ assert.equal(d.timeline.find(item=>item.id==="T48").places,"L14");
 assert.equal(d.timeline.find(item=>item.id==="T51").places,"L01");
 assert.ok(d.comparisons.find(c=>c.id==="W02").sides.every(([id])=>["S62","S63"].includes(id)));
 assert.deepEqual(Object.fromEntries(d.articles.map(a=>[a.id,a.refs.split(" ").filter(id=>Number(id.slice(1))>=59)])),{
- ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113","S123","S129","S81","S136"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114","S124","S128","S134","S137","S131"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118","S122","S126","S127","S130","S135","S138"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119","S133","S139"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120","S125","S131","S132","S140","S137","S141"]
+ ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113","S123","S129","S81","S136","S144"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114","S124","S128","S134","S137","S131","S143","S151"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118","S122","S126","S127","S130","S135","S138","S146","S147","S142","S143","S150"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119","S133","S139","S148","S142"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120","S125","S131","S132","S140","S137","S141","S145","S149"]
 });
 assert.equal(d.gaps.find(gap=>gap.id==="G02").status,"partial");
 assert.equal(d.gaps.find(gap=>gap.id==="G16").status,"resolved");
@@ -170,7 +170,7 @@ assert.deepEqual(Array.from(d.lateStats.filter(record=>record.record==="R10"),re
  "7 محلات؛ 862 خانة؛ 4,868 نسمة","6 محلات","59 قرية"
 ]);
 assert.equal(d.candidates.filter(record=>record.originalReviewed).length,0);
-assert.equal(d.timeline.find(record=>record.id==="T53").places,"");
+assert.equal(d.timeline.find(record=>record.id==="T53").places,"L32");
 assert.equal(d.timeline.find(record=>record.id==="T56").period,"٣١ آب ١٨٤٦");
 assert.match(d.claims.find(record=>record[0]==="C28")[4],/٢٧.*١٧.*١٩/);
 assert.match(d.evidence.find(record=>record.id==="D05").url, /fileId=135#page=153$/);
@@ -224,3 +224,15 @@ assert.match(memoryPage,/<figure class="memory-photo" id="M07">.*?kafr-lata-1940
 console.log("PASS: recent education and judiciary reports retain their geographic scope");
 console.log("PASS: 2004 census is sourced by administrative scope and the 1906 guide is dated by publication");
 console.log("PASS: all five period articles link to the collated source records and retain the geographic scope");
+
+const urbanPage=fs.readFileSync("evidence.html","utf8");
+assert.deepEqual(Array.from(d.urbanSurvey,item=>item.number),Array.from({length:21},(_,i)=>i+1));
+for(const entry of d.urbanSurvey){
+ assert.ok(urbanPage.includes('id="'+entry.id+'"'));
+ assert.equal(search(entry.id,index)[0].href,"evidence.html#"+entry.id);
+}
+assert.match(d.urbanSurvey[12].name,/خان السوق/);
+assert.equal(d.claims.find(item=>item[0]==="C136")[5],"inferred");
+assert.equal(d.gaps.find(item=>item.id==="G10").status,"partial");
+assert.equal(d.timeline.find(item=>item.id==="T106").places,"L01");
+console.log("PASS: numbered urban survey, cautious attribution of the minaret, and scoped archival station announcement");
