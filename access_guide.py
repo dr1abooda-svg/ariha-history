@@ -2,6 +2,7 @@
 from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT, TABAN
 from archival_dates_and_ariha_administration import DECREE_386, KKA, KKA_CODE, REGISTER_PERIOD
 from ariha_yearbooks_and_landmarks import CANBAZ_ARIHA, CANBAZ_RECORD, NUR_YEK
+from comparative_plates_and_registers import SUYUTI
 from court_and_place_research import AHKAM, AHKAM_TEXT, GUIDE
 from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
 from late_ottoman import TDBB as TDBB_PDF
@@ -79,6 +80,8 @@ records[0]["links"].append((KAZCI, "إحالتا ص١٠٧ و١٠٨ لقسم عي
 waqf_access = next(entry for entry in records if entry["id"] == "A15")
 waqf_access["refs"] += " S258"
 waqf_access["related"].append(("archive-access.html#A26", "رقم دفتر الأوقاف لدى الحافظ"))
+waqf_access["refs"] += " S289"
+waqf_access["links"].append((SUYUTI, "شرط فائض الوقف في سؤال السيوطي"))
 nur_access=next(entry for entry in records if entry["id"]=="A22")
 nur_access["known"] += " وتقيد مكتبة الملّة نسختَي علي أميري عربي ١١٥٢ و١١٦٠ من طبعة ١٣٠٦هـ."
 nur_access["links"].append((NUR_YEK, "فهرس نسختَي مكتبة الملّة"))

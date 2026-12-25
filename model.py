@@ -891,3 +891,27 @@ d["releases"].append(dict(
         "توثيق نطاق الإيقاف المعلن للأحوال المدنية في إدلب وريفها واستئناف الخدمة في أريحا عام ٢٠٢٥.",
     ],
 ))
+
+from comparative_plates_and_registers import add_comparative_plates_and_registers
+
+add_comparative_plates_and_registers(d, date)
+version = d["version"] = "3.9.31"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "مقابلة طوران في مفتاح خريطة الأديرة وإضافة رسم نقش خرابات عنكور وصورة عين كفرلاتا من لوحات تشالنكو.",
+        "ربط وقف المؤيد بنص السيوطي عن الاستحقاق، وإضافة قيد نصيبين للمقابلة في حساب الزيت.",
+        "إضافة قيد مختار أفندي وأعداد قصبة أريحا من سالنامة ١٣٠٧هـ.",
+        "توثيق اختلاف نطاق تقديرات سكان أريحا والنزوح في تقرير نيسان ٢٠١٥.",
+    ],
+))
