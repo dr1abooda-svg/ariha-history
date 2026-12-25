@@ -394,3 +394,23 @@ d["releases"].append(dict(
         "إضافة وصف كرد علي لقضاء إدلب وإعلان مجلس أريحا عن مشروع طريق معترم.",
     ],
 ))
+
+from page_and_table_research import add_page_and_table_research
+
+add_page_and_table_research(d, date)
+version = d["version"] = "3.9.9"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "مقابلة صورة ص٦١٦ من دليل موراي ١٨٥٨ وتوثيق أقدم نشر متاح لتقدير سكان ريحا ضمن الأدلة المقابلة.",
+        "تعيين مواضع جداول تشاكار عبر إحالات أونال وتوثيق نطاق الوصول إلى كتابه وأطروحته.",
+        "مقابلة صورة نبع كفرلاتا في تقرير بتلر وإضافة نقش كفرلاتا الثاني وخبر جبلَي السماق وبني عليم عند ابن العديم.",
+        "إضافة رصد تشغيل محطات المياه في منطقة أريحا للربع الثاني من ٢٠٢٤.",
+    ],
+))

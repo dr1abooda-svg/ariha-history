@@ -101,7 +101,7 @@ assert.equal(d.relationships.find(r=>r.id==="K06").level,"pending");
 console.log("PASS: filtered Arabic search, separate suggestions and evidence-linked relationships");
 
 const witnesses=fs.readFileSync("witnesses.html","utf8");
-assert.equal(d.comparisons.length,11);
+assert.equal(d.comparisons.length,12);
 for(const comparison of d.comparisons){
  assert.equal(comparison.sides.length,({W09:3,W10:4,W11:5})[comparison.id]??2);
  assert.ok(comparison.sides.every(([id,locator,status])=>idsBy.sources.has(id)&&locator&&status));
@@ -139,7 +139,8 @@ assert.equal(censusFact[5],"verified");
 assert.equal(censusFact[6],"S54 S55 S56");
 assert.equal(d.gaps.find(gap=>gap.id==="G12").status,"resolved");
 assert.ok(d.gaps.find(gap=>gap.id==="G12").closureEvidence.includes("TAB07-24"));
-assert.equal(d.gaps.find(gap=>gap.id==="G11").status,"partial");
+assert.equal(d.gaps.find(gap=>gap.id==="G11").status,"resolved");
+assert.match(d.gaps.find(gap=>gap.id==="G11").closureEvidence,/ص٦١٦/);
 assert.ok(d.sources.find(source=>source.id==="S24").direct.endsWith("#page=566"));
 assert.equal(d.timeline.find(item=>item.id==="T45").dateKind,"سنة نشر الدليل");
 assert.ok(d.articles.find(article=>article.id==="modern").refs.includes("S54"));
@@ -150,11 +151,13 @@ assert.equal(d.timeline.find(item=>item.id==="T48").places,"L14");
 assert.equal(d.timeline.find(item=>item.id==="T51").places,"L01");
 assert.ok(d.comparisons.find(c=>c.id==="W02").sides.every(([id])=>["S62","S63"].includes(id)));
 assert.deepEqual(Object.fromEntries(d.articles.map(a=>[a.id,a.refs.split(" ").filter(id=>Number(id.slice(1))>=59)])),{
- ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120"]
+ ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113","S123"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114","S124"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118","S122"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120","S125"]
 });
 assert.equal(d.gaps.find(gap=>gap.id==="G02").status,"partial");
 assert.equal(d.gaps.find(gap=>gap.id==="G16").status,"resolved");
-assert.equal(d.gaps.filter(gap=>gap.status!=="resolved").length,15);
+assert.equal(d.gaps.find(gap=>gap.id==="G13").status,"resolved");
+assert.match(d.gaps.find(gap=>gap.id==="G13").missing,/صفحات مدينة ريحا/);
+assert.equal(d.gaps.filter(gap=>gap.status!=="resolved").length,13);
 assert.equal(d.sources.find(source=>source.id==="S03").direct,"https://www.devletarsivleri.gov.tr/cdn?fileId=136#page=151");
 assert.equal(d.evidence.find(record=>record.id==="D09").state,"linked-scan");
 assert.deepEqual(Array.from(d.lateStats.filter(record=>record.record==="R10"),record=>record.value),[
@@ -198,6 +201,10 @@ assert.deepEqual(Array.from(d.comparisons.find(record=>record.id==="W11").sides,
 assert.equal(d.timeline.find(record=>record.id==="T57").refs,"S74 S116 S117 S118 S75");
 assert.match(d.sources.find(record=>record.id==="S121").direct,/#page=348$/);
 assert.equal(d.timeline.find(record=>record.id==="T85").places,"L01 L27");
+assert.equal(new URL(d.sources.find(record=>record.id==="S102").direct).searchParams.get("pg"),"PA616");
+assert.match(d.sources.find(record=>record.id==="S23").direct,/#page=119$/);
+assert.deepEqual(Array.from(d.comparisons.find(record=>record.id==="W12").sides,side=>side[0]),["S76","S122"]);
+assert.equal(d.timeline.find(record=>record.id==="T87").places,"L26");
 console.log("PASS: recent education and judiciary reports retain their geographic scope");
 console.log("PASS: 2004 census is sourced by administrative scope and the 1906 guide is dated by publication");
 console.log("PASS: all five period articles link to the collated source records and retain the geographic scope");
