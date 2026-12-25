@@ -373,3 +373,24 @@ d["releases"].append(dict(
         "إضافة إعلانَي مجلس أريحا عن المياه وربط تعداد المنطقة والتقرير الإغاثي ببطاقة المنطقة.",
     ],
 ))
+
+from library_and_place_research import add_library_and_place_research
+
+add_library_and_place_research(d, date)
+version = d["version"] = "3.9.8"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "قراءة موضع أريحا في أربع خرائط بين ١٧٥٤ و١٩١٣ ومقابلتها بلوحة ١٩٤٣.",
+        "مقابلة نقش كفرلاتا رقم ٦٨٤، وتوثيق وصف سبط ابن العجمي لماء الكرساني والجامع والآبار.",
+        "إضافة قيد عين لازور لسنة ١٥٣٦ ومقابلة ثلاثة أعداد من المعارف لإكمال شواهد المكتبتين.",
+        "إضافة وصف كرد علي لقضاء إدلب وإعلان مجلس أريحا عن مشروع طريق معترم.",
+    ],
+))
