@@ -968,7 +968,7 @@ claims = {item[0]: item for item in d["claims"]}
 d["releases"].append(dict(
     d["releases"][-1],
     version=version,
-    sources=len(sources),
+    sources=319,
     claims=len(claims),
     archives=len(d["archives"]),
     timelineEvents=len(d["timeline"]),
@@ -979,7 +979,31 @@ d["releases"].append(dict(
     changes=[
         "تعيين اتجاهَي مدفني كفرلاتا في طبعة النقوش ومقابلة خبر عبس بن عيسى وسرجة في الدرر الكامنة.",
         "إضافة قيدي تيمار جبل بني عليم من إجمال ١٢٥، وتعيين ص١٨٠ لعريضة أهالي أريحا في دفتر أحكام حلب الأول.",
-        "تعيين سالنامة ١٣١٦هـ سندًا لقيد موسى فهمي ومقابلة قيدَي إفتاء إدلب في ١٣٠٣ و١٣١٦هـ.",
+        "نشر قيد موسى فهمي ومقابلة قيود إفتاء إدلب. صُححت إحالة العدد إلى ١٣١٧هـ في الإصدار ٣.٩.٣٥.",
         "إضافة بطاقة صورة الرويحة من ١٩٤٠ وتوثيق ذكر دائرة أريحا العقارية في بيان ٢٠٢٦.",
+    ],
+))
+
+from title_pages_and_historical_places import add_title_pages_and_historical_places
+
+add_title_pages_and_historical_places(d, date)
+version = d["version"] = "3.9.35"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "تصحيح سنة قيد موسى فهمي أفندي إلى ١٣١٧هـ من صفحة عنوان العدد ٢٧، وإضافة ذكر عز الدين أفندي مديرًا في ١٣١٨هـ.",
+        "تعيين موضعَي المدفنين ٦٩١ و٦٩٢ في طبعة النقوش وإضافة تسمية سرجة بني عليم من معجم البلدان.",
+        "تمييز إحالتَي بسرفوث وانتاف في هوامش تحرير ٣٩٧ وتعيين صيغة عين لاروز المنقولة عن خريطة ١٩٣٤.",
+        "توثيق ورود دائرة أريحا في خطة إنشاء محطات الأرشفة العقارية في كانون الأول ٢٠٢٦.",
     ],
 ))

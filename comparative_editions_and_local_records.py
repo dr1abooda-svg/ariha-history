@@ -22,8 +22,10 @@ COURT_CODE = "BOA A.DVNS.AHK.HL.d 1"
 COURT_PERIOD = "١٧٤٢–١٧٥١م، نطاق الدفتر"
 SAL1316 = SAL_BASE + "131600000026"
 SAL1312_COPY = SAL_BASE + "131200000022"
+SAL1317 = SAL_BASE + "131700000027"
+SAL1318 = SAL_BASE + "131800000028"
 SAL1303 = SAL_BASE + "130300000015"
-SAL1316_PERIOD = "١٣١٦هـ / ١٨٩٨–١٨٩٩م"
+SAL1317_PERIOD = "١٣١٧هـ / ١٨٩٩–١٩٠٠م"
 SAL1303_PERIOD = "١٣٠٣هـ / ١٨٨٥–١٨٨٦م"
 AIR = "https://hal.science/hal-03197850v1"
 LAND = "https://sana.sy/locals/2400883/"
@@ -51,22 +53,22 @@ PETITION = (
     "المقتطف يثبت ورود الاسم ومضمون الشكوى. تاريخ الحكم ونتيجة النظر فيه يحتاجان إلى أصل ص١٨٠."
 )
 ADMINISTRATION = (
-    "تسمّي سالنامة حلب ١٣١٦هـ موسى فهمي أفندي مديرًا لناحية أريحا، ومصطفى أفندي مأمورًا للتلقيح في قيد الناحية. "
+    "تسمّي سالنامة حلب ١٣١٧هـ موسى فهمي أفندي مديرًا لناحية أريحا، ومصطفى أفندي مأمورًا للتلقيح في قيد الناحية. "
     "ويصف متن القضاء قصبة أريحا في صفحة مستقلة بـ٦٥٠ خانة و٤٬٦٧٠ نسمة، وهو العدد المذكور أيضًا في سالنامة ١٣١٥هـ."
 )
 EDITION = (
-    "تتطابق صفحات قضاء إدلب ص٢٤٠–٢٤٥ في رابط إسام المفهرس على ١٣١٢هـ مع رابطها المفهرس على ١٣١٦هـ. "
-    "وتتضمن النسخة تواريخ ١٣١٦هـ في جدول أركان الولاية ص١١٧. تُحال الصفحات هنا إلى سنة ١٣١٦هـ، "
-    "ويُعامل الرابطان كنسختين من العدد نفسه عند المقارنة."
+    "تؤرخ صفحة عنوان النسخة الكاملة العدد السابع والعشرين بسنة ١٣١٧هـ. "
+    "تطابق صفحات قضاء إدلب المطبوعة ٢٤٠–٢٤٥ فيها الصفحات المقابلة في ملفين مفهرسين على ١٣١٢ و١٣١٦هـ. "
+    "وردت تواريخ ١٣١٦هـ داخل جداول النشرة. صحّح الأرشيف سنة الإحالة بعد مقابلة الصفحات بصفحة العنوان."
 )
 RANK = (
-    "تضع سالنامة ١٣١٦هـ محمد نوري أفندي مفتي زاده المنسوب إلى أريحا ضمن أصحاب الرتب غير المستخدمين في قضاء إدلب، "
+    "تضع سالنامة ١٣١٧هـ محمد نوري أفندي مفتي زاده المنسوب إلى أريحا ضمن أصحاب الرتب غير المستخدمين في قضاء إدلب، "
     "وتسجّل له رتبة أدرنة. وفي صدر قيد القضاء تسمّي محمد طاهر أفندي في وظيفة الإفتاء. "
     "يساعد اختلاف عنوانَي القيد على الفصل بين الرتبة والوظيفة في هذه النشرة."
 )
 TAHIR = (
     "يرد طاهر أفندي بصفة مفتي قضاء إدلب في سالنامة ١٣٠٣هـ. "
-    "وتورد سالنامتا ١٣٠٦ و١٣١٦هـ الصيغة الأطول محمد طاهر أفندي في القيد الوظيفي للقضاء. "
+    "وتورد سالنامتا ١٣٠٦ و١٣١٧هـ الصيغة الأطول محمد طاهر أفندي في القيد الوظيفي للقضاء. "
     "تدعم النشرات مقارنة الاسم والصفة، وتحتاج مدة التولية ومطابقة صاحب الاسم المختصر إلى دفتر التعيينات."
 )
 PHOTO = (
@@ -96,13 +98,13 @@ def add_comparative_editions_and_local_records(data, date):
          "عريضة أهالي قضاء أريحا واسم محمد زيتون أوغلو", PETITION, COURT, COURT + "#page=13", "study",
          f"نظيف جيقاي، Mecmua، العدد ١٢، ص٢٨٤، الملف ص١٣؛ {COURT_CODE}، ص١٨٠",
          "S313", "S153", "L01", "G04 G06", "halep-ahkam-1", "نطاق الدفتر"),
-        ("S314", "C309", "T249", "late", "الإدارة والسكان", SAL1316_PERIOD, (1898, 1899),
-         "إدارة أريحا وسكان قصبتها في سالنامة ١٣١٦هـ", ADMINISTRATION, SAL1316, SAL1316 + "#page=213", "salname",
-         "إسام D02458، العدد ٢٦، ص٢٤٢ و٢٤٤ المطبوعة، الملف ص٢١٣ و٢١٥",
+        ("S314", "C309", "T249", "late", "الإدارة والسكان", SAL1317_PERIOD, (1899, 1900),
+         "إدارة أريحا وسكان قصبتها في سالنامة ١٣١٧هـ", ADMINISTRATION, SAL1317, SAL1317 + "#page=245", "salname",
+         "إسام D02458، العدد ٢٧، ص٢٤٢ و٢٤٤ المطبوعة، الملف ص٢٤٥ و٢٤٧",
          "S314", "S63", "L01 L02", "G04 G06 G15", "", "سنة النشرة"),
-        ("S315", "C310", "T250", "late", "الإفتاء والرتب", SAL1316_PERIOD, (1898, 1899),
-         "رتبة محمد نوري ومفتي قضاء إدلب في سالنامة ١٣١٦هـ", RANK, SAL1316, SAL1316 + "#page=214", "salname",
-         "إسام D02458، العدد ٢٦، ص٢٤٠ و٢٤٣ المطبوعة، الملف ص٢١١ و٢١٤",
+        ("S315", "C310", "T250", "late", "الإفتاء والرتب", SAL1317_PERIOD, (1899, 1900),
+         "رتبة محمد نوري ومفتي قضاء إدلب في سالنامة ١٣١٧هـ", RANK, SAL1317, SAL1317 + "#page=246", "salname",
+         "إسام D02458، العدد ٢٧، ص٢٤٠ و٢٤٣ المطبوعة، الملف ص٢٤٣ و٢٤٦",
          "S314", "S314 S190 S306", "L01 L02", "G05 G06", "", "سنة النشرة"),
         ("S316", "C311", "T251", "late", "الإفتاء", SAL1303_PERIOD, (1885, 1886),
          "طاهر أفندي في قيد إفتاء إدلب سنة ١٣٠٣هـ", TAHIR, SAL1303, SAL1303 + "#page=147", "salname",
@@ -117,14 +119,35 @@ def add_comparative_editions_and_local_records(data, date):
          "سانا، ١٢ شباط ٢٠٢٦، نقلًا عن المديرية العامة للمصالح العقارية",
          "S318", "", "L01 L02", "G15", "", "تاريخ النشر"),
     ]
+    add_cited_entries(data, date, entries)
+    for source, year, url in [("S319", "١٣١٢", SAL1312_COPY), ("S320", "١٣١٦", SAL1316)]:
+        data["sources"].append(dict(
+            id=source, title=f"إسام، ملف موسوم {year}هـ يطابق صفحات من عدد ١٣١٧هـ",
+            url=url, direct=url + "#page=213", type="salname", kind="نسخة رقمية موازية",
+            detail="إسام D02458، المقابلة ص٢٤٠–٢٤٥ المطبوعة، الملف ص٢١١–٢١٦",
+            access="نسخة رقمية في فهرس إسام", available=EDITION, accessCode="read", statusDate=date,
+            checkScope="قوبلت صفحات قضاء إدلب بالنسخة المؤرخة في عنوانها بسنة ١٣١٧هـ.",
+            workKey="S314", sharedAccess=None, relatedClaims=["C309", "C310"],
+            relatedPlaces=["L01", "L02"], relatedGaps=["G05", "G06"], relatedEvents=["T249", "T250"],
+        ))
+    sort_timeline(data)
+    add_ottoman_records(data)
+    add_comparisons_and_documents(data)
+    apply_gap_reviews(data, Path("comparative-editions-and-local-records-reviews.json"))
+
+
+def add_cited_entries(data, date, entries):
     places = {row["id"]: row for row in data["places"]}
     gaps = {row["id"]: row for row in data["gaps"]}
     for (source, claim, event, era, topic, period, years, title, finding, url, direct, kind, locator,
-         work, earlier_refs, place_ids, gap_ids, archive, date_kind) in entries:
+         work, earlier_refs, place_ids, gap_ids, archive, date_kind, *review) in entries:
         refs = " ".join(filter(None, (source, earlier_refs)))
         scope = "قُرئ الموضع المشار إليه في المرجع."
         if source == "S312":
             scope = "قُرئ الموضع في التفريغ الأكاديمي. صور صفحات الأصل قيد البحث."
+        level = "indirect" if source in ("S312", "S313") else "verified"
+        if review:
+            level, scope = review
         data["sources"].append(dict(
             id=source, title=title, url=url, direct=direct, type=kind, kind="شاهد موثّق",
             detail=locator, access="رابط الحافظ أو الناشر", available=scope,
@@ -132,7 +155,6 @@ def add_comparative_editions_and_local_records(data, date):
             checkScope=scope, workKey=work, sharedAccess=None, relatedClaims=[claim],
             relatedGaps=gap_ids.split(), relatedPlaces=place_ids.split(), relatedEvents=[event],
         ))
-        level = "indirect" if source in ("S312", "S313") else "verified"
         data["claims"].append((claim, topic, period, title, finding, level, refs))
         data["timeline"].append(dict(
             id=event, era=era, topic=topic, title=title, description=finding, period=period,
@@ -144,19 +166,6 @@ def add_comparative_editions_and_local_records(data, date):
             places[key]["claims"] += " " + claim
         for key in gap_ids.split():
             gaps[key]["claims"] += " " + claim
-    data["sources"].append(dict(
-        id="S319", title="إسام، نسخة سالنامة تحمل إحالة ١٣١٢هـ وتطابق عدد ١٣١٦هـ",
-        url=SAL1312_COPY, direct=SAL1312_COPY + "#page=213", type="salname", kind="نسخة رقمية موازية",
-        detail="إسام D02458، الرابط المفهرس للعدد ٢٢؛ المقابلة ص٢٤٠–٢٤٥، الملف ص٢١١–٢١٦",
-        access="نسخة رقمية في فهرس إسام", available=EDITION, accessCode="read", statusDate=date,
-        checkScope="قوبل النص وترقيم الصفحات مع ملف ١٣١٦هـ.", workKey="S314", sharedAccess=None,
-        relatedClaims=["C309", "C310"], relatedPlaces=["L01", "L02"], relatedGaps=["G05", "G06"],
-        relatedEvents=["T249", "T250"],
-    ))
-    sort_timeline(data)
-    add_ottoman_records(data)
-    add_comparisons_and_documents(data)
-    apply_gap_reviews(data, Path("comparative-editions-and-local-records-reviews.json"))
 
 
 def add_ottoman_records(data):
@@ -172,11 +181,11 @@ def add_ottoman_records(data):
         ("R50", "petition", "عريضة أهالي أريحا في دفتر أحكام حلب الأول", COURT_PERIOD,
          "الأصل ص١٨٠؛ نقل جيقاي ص٢٨٤، الملف ص١٣", COURT + "#page=13", PETITION,
          "الاسم وتهمة الشاكين من مقتطف منشور. نتيجة النظر في الشكوى تحتاج إلى نص الحكم.", "S313 S153", "text"),
-        ("R51", "salname", "موظفا ناحية أريحا وسكان القصبة في ١٣١٦هـ", SAL1316_PERIOD,
-         "ص٢٤٢ و٢٤٤ المطبوعة، الملف ص٢١٣ و٢١٥", SAL1316 + "#page=213", ADMINISTRATION,
+        ("R51", "salname", "موظفا ناحية أريحا وسكان القصبة في ١٣١٧هـ", SAL1317_PERIOD,
+         "ص٢٤٢ و٢٤٤ المطبوعة، الملف ص٢٤٥ و٢٤٧", SAL1317 + "#page=245", ADMINISTRATION,
          "قيدا الوظائف والسكان في صفحتين مستقلتين؛ لا تاريخ للتعيين أو الحصر.", "S314", "facsimile"),
-        ("R52", "salname", "رتبة محمد نوري وإفتاء محمد طاهر في ١٣١٦هـ", SAL1316_PERIOD,
-         "ص٢٤٠ و٢٤٣ المطبوعة، الملف ص٢١١ و٢١٤", SAL1316 + "#page=214", RANK,
+        ("R52", "salname", "رتبة محمد نوري وإفتاء محمد طاهر في ١٣١٧هـ", SAL1317_PERIOD,
+         "ص٢٤٠ و٢٤٣ المطبوعة، الملف ص٢٤٣ و٢٤٦", SAL1317 + "#page=246", RANK,
          "قائمة الرتب منفصلة عن قيد وظيفة مفتي القضاء.", "S315 S314", "facsimile"),
         ("R53", "salname", "طاهر أفندي، مفتي إدلب في ١٣٠٣هـ", SAL1303_PERIOD,
          "ص١٤٧، ذيل الصفحة", SAL1303 + "#page=147", TAHIR,
@@ -189,7 +198,7 @@ def add_ottoman_records(data):
         ("P80", "R50", "محمد زيتون أوغلو", "Zeytunoğlu Muhammed", "اسم في عريضة جباية",
          "قضاء أريحا", "يرد بين سكان القضاء بحسب المقتطف المنشور."),
         ("P81", "R51", "موسى فهمي أفندي", "Musa Fehmi Efendi", "مدير الناحية",
-         "ناحية أريحا", "موضع مستقل لذكر الوظيفة في سالنامة ١٣١٦هـ."),
+         "ناحية أريحا", "موضع مستقل لذكر الوظيفة في سالنامة ١٣١٧هـ."),
         ("P82", "R51", "مصطفى أفندي", "Mustafa Efendi", "مأمور التلقيح",
          "ناحية أريحا", "تحت عنوان الناحية في السطر التالي لاسم المدير."),
         ("P83", "R52", "محمد نوري أفندي (مفتي زاده)", "Erihalı Müftizade Mehmed Nuri Efendi",
@@ -206,32 +215,38 @@ def add_ottoman_records(data):
             kind=parent["kind"], state=parent["state"],
         ))
     data["lateStats"].append(dict(
-        period=SAL1316_PERIOD, scope="بلدة أريحا", value="650 خانة؛ 4,670 نسمة", record="R51",
-        note="وصف قصبة أريحا في ص٢٤٤، الملف ص٢١٥.",
+        period=SAL1317_PERIOD, scope="بلدة أريحا", value="650 خانة؛ 4,670 نسمة", record="R51",
+        note="وصف قصبة أريحا في ص٢٤٤، الملف ص٢٤٧.",
     ))
 
 
 def add_comparisons_and_documents(data):
     compare = {row["id"]: row for row in data["comparisons"]}
     census = compare["W50"]
-    census["question"] = "ما نطاق أعداد أريحا في سالنامات ١٣٠٥–١٣٠٧ و١٣٠٩ و١٣١٠ و١٣١٦هـ؟"
+    census["question"] = "ما نطاق أعداد أريحا في سالنامات ١٣٠٥–١٣٠٧ و١٣٠٩ و١٣١٠ و١٣١٧هـ؟"
+    census.setdefault("direct", {})["S314"] = SAL1317 + "#page=247"
     census["sides"].append((
-        "S314", "سالنامة ١٣١٦هـ، ص٢٤٤", "وصف القصبة",
+        "S314", "سالنامة ١٣١٧هـ، ص٢٤٤", "وصف القصبة",
         "٦٥٠ خانة و٤٬٦٧٠ نسمة.", "يتكرر الرقمان في وصف القصبة من سالنامة ١٣١٥هـ.",
     ))
-    census["links"].append(("late-ottoman.html#R51", "وصف القصبة في ١٣١٦هـ"))
+    census["links"].append(("late-ottoman.html#R51", "وصف القصبة في ١٣١٧هـ"))
     data["comparisons"].extend([
         dict(id="W54", title="تاريخ طبعة السالنامة التي تذكر موسى فهمي أفندي",
-             question="كيف تعيّنت سنة النشرة رغم اختلاف رابطَي الفهرس؟", finding=EDITION,
-             direct={"S314": SAL1316 + "#page=213", "S319": SAL1312_COPY + "#page=213"},
-             links=[("late-ottoman.html#R51", "قيد مدير أريحا"), ("evidence.html#D79", "صورة قائمة الرتب")],
+             question="ما سنة العدد الذي نشر قيد موسى فهمي أفندي؟", finding=EDITION,
+             direct={"S314": SAL1317 + "#page=245", "S319": SAL1312_COPY + "#page=213",
+                     "S320": SAL1316 + "#page=213"},
+             links=[("evidence.html#D81", "صفحة عنوان العدد ٢٧"), ("late-ottoman.html#R51", "قيد مدير أريحا"),
+                    ("evidence.html#D79", "صورة قائمة الرتب")],
              sides=[
-                 ("S314", "إسام، رابط ١٣١٦هـ، ص٢٤٢", "العدد المفهرس في ١٣١٦هـ",
-                  "موسى فهمي أفندي مدير أريحا. ترد تواريخ ١٣١٦هـ في جدول أركان الولاية ص١١٧.",
-                  "يُعتمد هذا الرابط في فهرسة القيد."),
+                 ("S314", "العدد ٢٧، ١٣١٧هـ، ص٢٤٢", "نسخة كاملة مؤرخة في صفحة عنوانها",
+                  "موسى فهمي أفندي مدير أريحا في ص٢٤٢ المطبوعة. يظهر تاريخ العدد في أول الملف.",
+                  "تعتمد بطاقة القيد صورة هذه النسخة."),
                  ("S319", "إسام، رابط ١٣١٢هـ، الملف ص٢١٣", "نسخة أخرى من الصفحات نفسها",
-                  "تتطابق الصفحة وترقيمها ونصها مع ص٢٤٢ في رابط ١٣١٦هـ.",
-                  "السنة في رابط الفهرس تحتاج إلى مراجعة الحافظ."),
+                  "تتطابق الصفحة وترقيمها ونصها مع ص٢٤٢ من عدد ١٣١٧هـ.",
+                  "المطابقة محصورة في الصفحات المقروءة من قسم إدلب."),
+                 ("S320", "إسام، رابط ١٣١٦هـ، الملف ص٢١٣", "نسخة أخرى من الصفحات نفسها",
+                  "تتطابق الصفحة وترقيمها ونصها مع ص٢٤٢ من عدد ١٣١٧هـ.",
+                  "المطابقة محصورة في الصفحات المقروءة من قسم إدلب."),
              ]),
         dict(id="W55", title="قيود جبل بني عليم في إجمال ١٢٥ وتحرير ٣٩٧",
              question="ما وجه المقابلة بين رسمَي المزرعة والحاصل في القيدين؟", finding=TIMARS,
@@ -258,12 +273,12 @@ def add_comparisons_and_documents(data):
         ("D77", "transcription", "مقتطف عريضة في دفتر أحكام حلب الأول", COURT_PERIOD,
          PETITION, "S313 S153", "الأصل ص١٨٠؛ النقل ص٢٨٤، الملف ص١٣", COURT + "#page=13", "text-only",
          "المقتطف لا يورد تاريخ الحكم أو منطوقه الكامل."),
-        ("D78", "salname", "موظفا ناحية أريحا في سالنامة ١٣١٦هـ", SAL1316_PERIOD,
-         ADMINISTRATION, "S314", "ص٢٤٢، الملف ص٢١٣", SAL1316 + "#page=213", "linked-scan",
-         "يُقرأ قيد السكان في ص٢٤٤، الملف ص٢١٥."),
-        ("D79", "salname", "قائمة الرتب في قضاء إدلب سنة ١٣١٦هـ", SAL1316_PERIOD,
-         RANK + " " + EDITION, "S315 S314 S319", "ص٢٤٣، الملف ص٢١٤", SAL1316 + "#page=214", "linked-scan",
-         "يُقرأ قيد مفتي القضاء في ص٢٤٠، الملف ص٢١١."),
+        ("D78", "salname", "موظفا ناحية أريحا في سالنامة ١٣١٧هـ", SAL1317_PERIOD,
+         ADMINISTRATION, "S314", "ص٢٤٢، الملف ص٢٤٥", SAL1317 + "#page=245", "linked-scan",
+         "يُقرأ قيد السكان في ص٢٤٤، الملف ص٢٤٧."),
+        ("D79", "salname", "قائمة الرتب في قضاء إدلب سنة ١٣١٧هـ", SAL1317_PERIOD,
+         RANK + " " + EDITION, "S315 S314 S319 S320", "ص٢٤٣، الملف ص٢٤٦", SAL1317 + "#page=246", "linked-scan",
+         "يُقرأ قيد مفتي القضاء في ص٢٤٠، الملف ص٢٤٣."),
         ("D80", "aerial-photo", "بطاقة لقطة الرويحة الجوية IFPO 25333", "١٩٤٠م",
          PHOTO, "S317", "IFPO 25333، HAL hal-03197850", AIR, "catalog-only",
          "الموضع في بطاقة الحافظ تقريبي."),
@@ -277,7 +292,7 @@ def add_comparisons_and_documents(data):
         ("medieval", SARJA, "S311 S303", "evidence.html#D75", "سرجة في الدرر الكامنة"),
         ("ottoman", TIMARS, "S312 S27", "witnesses.html#W55", "جبل بني عليم في إجمال ١٢٥"),
         ("ottoman", PETITION, "S313 S153", "late-ottoman.html#R50", "عريضة قضاء أريحا في دفتر الأحكام"),
-        ("ottoman", ADMINISTRATION + " " + RANK, "S314 S315 S319 S63", "witnesses.html#W54", "تحقيق سالنامة ١٣١٦هـ"),
+        ("ottoman", ADMINISTRATION + " " + RANK, "S314 S315 S319 S320 S63", "witnesses.html#W54", "تحقيق سالنامة ١٣١٧هـ"),
         ("ottoman", TAHIR, "S316 S306 S315", "late-ottoman.html#R53", "شواهد مفتي إدلب"),
         ("modern", PHOTO, "S317 S154", "evidence.html#D80", "اللقطة الجوية ٢٥٣٣٣"),
         ("contemporary", PROPERTY, "S318", "timeline.html#T253", "دائرة السجل العقاري في أريحا"),

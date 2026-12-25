@@ -3,7 +3,7 @@ from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT
 from archival_dates_and_ariha_administration import DECREE_386, KKA, KKA_CODE, REGISTER_PERIOD
 from ariha_yearbooks_and_landmarks import CANBAZ_ARIHA, CANBAZ_RECORD, NUR_YEK
 from comparative_plates_and_registers import SUYUTI
-from comparative_editions_and_local_records import COURT, COURT_CODE, COURT_PERIOD, SAL1316, TD125
+from comparative_editions_and_local_records import COURT, COURT_CODE, COURT_PERIOD, SAL1317, SAL1318, TD125, TD397
 from court_and_place_research import AHKAM, AHKAM_TEXT, GUIDE
 from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
 from late_ottoman import TDBB as TDBB_PDF
@@ -95,15 +95,26 @@ records.append(record(
     'S313 S153', ['G04','G06'], [('archives.html#halep-ahkam-1','بطاقة الدفتر'),('late-ottoman.html#R50','بطاقة العريضة')],
 ))
 yearbook_access = next(entry for entry in records if entry["id"] == "A10")
-yearbook_access["known"] += " تطابق صفحات قضاء إدلب في ملف ١٣١٢هـ المفهرس ملف ١٣١٦هـ. اعتمد قيد أريحا على ملف ١٣١٦هـ، ص٢٤٢–٢٤٤."
-yearbook_access["links"].append((SAL1316 + "#page=213", "١٣١٦هـ · إدارة أريحا"))
-yearbook_access["related"].append(("witnesses.html#W54", "مقابلة رابطَي العدد"))
-yearbook_access["refs"] += " S314 S319"
+yearbook_access["known"] += " تثبت صفحة العنوان أن ذكر موسى فهمي أفندي في العدد ٢٧ سنة ١٣١٧هـ. تطابق صفحاته المقروءة في قسم إدلب الصفحات المقابلة في ملفين موسومين ١٣١٢ و١٣١٦هـ. وفي العدد ٢٨ سنة ١٣١٨هـ يرد عز الدين أفندي مديرًا للناحية."
+yearbook_access["links"].extend([
+    (SAL1317 + "#page=1", "١٣١٧هـ · صفحة العنوان"),
+    (SAL1317 + "#page=245", "١٣١٧هـ · قيد الناحية"),
+    (SAL1318 + "#page=270", "١٣١٨هـ · قيد الناحية"),
+])
+yearbook_access["related"].extend([
+    ("witnesses.html#W54", "مقابلة صور العدد ٢٧"),
+    ("late-ottoman.html#R54", "قيد الناحية في العدد ٢٨"),
+])
+yearbook_access["refs"] += " S314 S319 S320 S321"
 tahrir_access = next(entry for entry in records if entry["id"] == "A14")
 tahrir_access["known"] += " يعيّن تفريغ إجمال حلب ١٢٥ ص١٠٢–١٠٣ لقيدي تيمار جبل بني عليم."
-tahrir_access["links"].append((TD125 + "#page=126", "إجمال حلب ١٢٥ · التفريغ"))
+tahrir_access["known"] += " تحيل حاشية بسرفوث إلى ص٨٧٥ من ١٠٤٠، وتحيل حاشية انتاف إلى ص٤١١ من ٤٥٤ وص٤٧٧ من ٤٩٣."
+tahrir_access["links"].extend([
+    (TD125 + "#page=126", "إجمال حلب ١٢٥ · التفريغ"),
+    (TD397 + "#page=352", "تحرير ٣٩٧ · حاشيتا بسرفوث وانتاف"),
+])
 tahrir_access["related"].append(("archives.html#td125", "بطاقة إجمال ١٢٥"))
-tahrir_access["refs"] += " S312"
+tahrir_access["refs"] += " S312 S324"
 records[0]["links"].append((YILDIRIM_CATALOG, "رقم الرسالة وفهرسها 460618"))
 records[0]["known"] += " وتحيل الأطروحة إلى ص١٢٦ من سجل عينتاب الشرعي ١٤٤ لأمر بدء تعداد حلب وتوابعها."
 records[0]["known"] += " ويقابل نقل قازجي ص١٠٧ و١٠٨ من دفتر ٣٧٢٤ في قسم عينتاب؛ صفحات أريحا تحتاج تعيينًا."
@@ -169,7 +180,7 @@ def render(ctx):
  body+=section('أماكن الحفظ وطرق التواصل',grid([card(e(t),f'<dl><dt>الموقع</dt><dd><bdi>{e(addr)}</bdi></dd>'+ (f'<dt>الهاتف</dt><dd><bdi>{e(tel)}</bdi></dd>' if tel else '')+(f'<dt>بريد الاستعلام</dt><dd><bdi>{e(mail)}</bdi> <button type="button" data-copy="{e(mail)}" class="quiet">نسخ</button></dd>' if mail else '')+f'<dt>طريقة الوصول</dt><dd>{e(how)}</dd></dl><div class="action-row">'+''.join(ext(u,l) for u,l in links)+'</div><div class="refs">'+''.join(link('#'+id,id+' · '+next(r['title'] for r in records if r['id']==id),'ref') for id in ids)+'</div>',i) for i,t,addr,tel,mail,how,links,ids in institutions]),'repositories','بيانات اتصال من الصفحات المؤسسية؛ تحقق من دوامها وشروطها قبل المراسلة أو الزيارة. لا رسوم ثابتة مؤكدة.')
  rows=[]
  for h,m,n,size in years:
-  tip={'1313':'قوبلت ص٢١٤–٢١٦ من صورة الطبعة','1314':'قوبلت ص٢٢١–٢٢٣ من صورة الطبعة','1315':'قوبلت ص٢٢٥–٢٢٧ من صورة الطبعة','1326':'قوبلت ص٣٠٦ و٣٠٩ و٣١٠'}.get(h,'مقارنة السنوات')
+  tip={'1312':'تطابق صفحات إدلب المقروءة ملف ١٣١٧هـ','1313':'قوبلت ص٢١٤–٢١٦ من صورة الطبعة','1314':'قوبلت ص٢٢١–٢٢٣ من صورة الطبعة','1315':'قوبلت ص٢٢٥–٢٢٧ من صورة الطبعة','1316':'تطابق صفحات إدلب المقروءة ملف ١٣١٧هـ','1317':'صفحة العنوان وقيد الناحية، ص٢٤٢','1318':'صفحة العنوان وقيد الناحية، ص٢٦٣','1326':'قوبلت ص٣٠٦ و٣٠٩ و٣١٠'}.get(h,'مقارنة السنوات')
   rows.append([e(h),e(m),e(n),e(size),e(tip),ext(ISAM,'الفهرس')])
  body+=section('جدول سنوات سالنامة حلب',notice('مفتاح الاستخدام','الأحجام بالميغابايت كما وردت في الفهرس؛ الرابط يفتح قائمة الأعداد وليس رابط ملف مستقل. السنوات الميلادية تسمية تقريبية من الفهرس؛ غلاف العدد هو المرجع. القائمة المختارة ليست كل الأعداد الصادرة؛ لا تعني أن الصفحات فُحصت.')+table(['هجري','ميلادي تقريبي','العدد','الحجم MB / ملاحظة','هدف الفحص','الإتاحة'],rows,'D02458 — الأعداد المسجلة في بحث الوصول')+table(['سالنامة المعارف (هـ)','الحجم MB','أولوية البحث','الرابط'],[[e(h),e(s),e('قارن جدول المكتبتين' if h in ('1316','1321') else 'استكمال') ,ext(MAARIF,'الفهرس')] for h,s in [('1316','57.21'),('1317','49.86'),('1318','41.69'),('1319','57.32'),('1321','27.69')]],'D02473 — سالنامات المعارف؛ 1320 لم يعثر عليه في الفهرس'),'yearbooks')
  body+=section('خطوات الحصول على الوثائق', '<ol><li>ابدأ بالرقم أو العنوان كما في البطاقة. جرّب Eriha / Riha / Ariha / Erîha / İdlib / Halep وريحا / أريحا / إدلب / حلب؛ تحقق أن المقصود أريحا السورية لا أريحا فلسطين.</li><li>احفظ رقم الحفظ كما يظهر في الفهرس، وتاريخ القيد والصفحة/الورقة وعنوان الوحدة الإدارية. اسأل عن فهرس الدفتر إن لم تعرف الصفحات.</li><li>اطلب صورة عالية الدقة مع الغلاف والصفحات الملاصقة والأختام، ثم استفسر عن الرسوم والترخيص؛ لا تنشر صورة دون التحقق من الإذن.</li><li>وثّق نتيجة الطلب: تم العثور، رابط/فهرس فقط، لم يوجد، تعذر فتح، أو رد الجهة بموعد/رسوم. لا تخلط عدم العثور بعدم الوجود.</li><li>فرّغ الاسمين والأب والموضع والصفة كما في الأصل بمراجعتين مستقلتين؛ اربط القيود زمنيًا بأدلة صريحة لا بمجرد تشابه الاسم.</li></ol>'+link('contribute.html','اقتراح مصدر أو تصحيح موثق','button'),'procedure')
