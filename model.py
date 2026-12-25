@@ -844,3 +844,27 @@ d["releases"].append(dict(
         "إضافة صورة Tur’an من ١٩٤٠ ورصد حالة دللوزة والبارة وسرجيلا في تقارير ٢٠٢٣ و٢٠٢٦.",
     ],
 ))
+
+from dated_local_sources import add_dated_local_sources
+
+add_dated_local_sources(d, date)
+version = d["version"] = "3.9.29"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "توثيق مسح كنيسة البارة E.5 ومقابلة خبر حصن البارة وكفر لاتا عند ابن الوردي بتأريخ فوردران.",
+        "ربط موعد أداء الديموس بالنشر الرسمي لقانون حلب، وفصل خانات أريحا وسكانها مع القرى عن مجموع قضاء إدلب في سالنامة ١٣٠٩هـ.",
+        "إضافة مواضع ذكر جديدة لمسؤولي أريحا وصورتَي إفريز البارة سنة ١٩٠٥ وسرجيلا الجوية سنة ١٩٣٨.",
+        "إضافة رصد البارة وسرجيلا في تقرير حالة الصون لعام ٢٠١٣.",
+    ],
+))
