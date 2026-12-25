@@ -161,6 +161,15 @@ body+=section('قرائن نسب جديدة في النصوص المتأخرة',
 page('families.html','الأسر التاريخية','سبع أسر في نهر الذهب وأسماؤها البديلة والأعلام والإحالات.',body)
 body=heading('آل المفتي','الألقاب والروايات التاريخية بحسب مصدرها، مع مسار تحقق مستقل.')+familycard(d['families'][0])
 body+=section('محمد نوري أفندي في السالنامة والتقريظ',f'<p>{e(claims["C120"][4])}</p>'+refs('S130 S62 S66 S63')+claimlinks(['C56','C120']),'mufti-nuri')
+appointment_rows=[[link('late-ottoman.html#'+row['person'],row['name']),e(row['date']),e(row['note'])] for row in d['muftiAppointments']]
+body+=section('تعيينات الإفتاء في أريحا',
+ table(['المفتي','تاريخ التعيين في الجدول','سبب انتهاء الولاية أو ملاحظة'],appointment_rows,'خمسة تعيينات في جدول المشيخة المنشور')+
+ refs('S189 S191')+'<div class="action-row">'+link('witnesses.html#W29','مقارنة تعيينات أريحا وإدلب','button')+
+ link('archive-access.html#A20','مواضع الصور المطلوبة','button')+'</div>','mufti-appointments')
+body+=section('ملف محمد نوري ورتبته وتعيينه في إدلب',
+ f'<p>{e(claims["C186"][4])}</p>'+refs('S189 S190 S192')+claimlinks(['C187','C188','C189'])+
+ '<div class="action-row">'+link('witnesses.html#W30','قارن صفة الإفتاء والرتبة','button')+
+ link('relationships.html#K08','مصطفى وأحمد ومحمد نوري','button')+'</div>','mufti-career')
 body+=section('شواهد على الإفتاء في أريحا',
  f'<p>{e(claims["C167"][4])}</p><p>{e(claims["C171"][4])}</p><p>{e(claims["C176"][4])}</p>'+refs('S172 S174 S175 S180')+
  '<div class="action-row">'+link('witnesses.html#W25','قارن الأمر السلطاني والترجمة ورواية الأسرة','button')+'</div>','mufti-witnesses')

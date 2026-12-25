@@ -593,3 +593,27 @@ d["releases"].append(dict(
         "ربط قرار إنهاء المجالس المحلية في أريحا سنة ٢٠١٧ ببيان الرد عليه وتوثيق التاريخين في فهرس الأمر وتفريغه.",
     ],
 ))
+
+from mufti_register_and_water_research import add_mufti_register_and_water_research
+
+add_mufti_register_and_water_research(d, date)
+version = d["version"] = "3.9.18"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    evidenceRecords=len(d["evidence"]),
+    timelineEvents=len(d["timeline"]),
+    latePeople=len(d["latePeople"]),
+    lateRecords=len(d["lateRecords"]),
+    changes=[
+        "إضافة خمسة تعيينات لمفتي أريحا مع تواريخها وإحالاتها في دفترَي المشيخة، وإتاحة دليل طلب الصور.",
+        "تعيين ملف أحوال محمد نوري، وقراءة رتبته في تذكرة ١٨٩٥ المصوّرة، وتوثيق تعيينه في إفتاء إدلب سنة ١٩٠٦ بحسب الجدول.",
+        "إضافة ترجمة متحف كونكورديا للشاهد، ومقابلة وصفَي الهروي والقزويني لماء كفر نجد وتعيين موضع القرية على لوحة ١٩٤٣.",
+        "ربط الخط الزمني بتصريح عن ضخ مياه أريحا سنة ٢٠١٩ وإعلان مزاد صهريج المياه سنة ٢٠٢٢.",
+    ],
+))
