@@ -5,6 +5,7 @@ from record_relationships import render_relationships
 from search_facets import search_metadata
 from witness_comparison import render_witnesses
 from local_memory import render_memory
+from register_positions import render_register_positions
 from access_guide import records as access_records
 import html, re, urllib.parse
 def e(s):return html.escape(str(s if s is not None else ''),quote=True)
@@ -161,9 +162,9 @@ page('families.html','الأسر التاريخية','سبع أسر في نهر 
 page('family-mufti.html','آل المفتي عبر المصادر','ملف الأسرة: ما أورده الغزي عن أسمائها وأعلامها، وما يحتاج للوصول إلى وثائق تعيين وقرابة.',heading('آل المفتي','الألقاب والروايات التاريخية بحسب مصدرها، مع مسار تحقق مستقل.')+familycard(d['families'][0])+section('السؤال البحثي',gaplinks(['G05','G04'])+notice('الخطوة التالية',e(gaps['G05']['next']))),'families.html')
 # Names: static referral people + browser pagination for 500
 body=heading('فهرس الأسماء','قراءات منقولة من المدونة وليست تفريغًا محققًا من الأصل. كل بند له معرّف ثابت مستقل عن تشابه الأسماء.')
-body+=notice('حالة القائمة','أُتيح أصل دفتر ١٥٣٦. تنتظر الأسماء مقابلة السطر بقراءتين مستقلتين. توجد سبعة حقول للأب تختلف بين مقتطف المالك وبيانات النسخة السابقة. رقم الصفحة لكل بند تقديري بحسب ترتيب القائمة. '+link('td397.html','فتح الأصل المصور')+' · '+link('updates.html#reading-changes','عرض الاختلافات'),'warning')
+body+=notice('حالة القائمة','أُتيح أصل دفتر ١٥٣٦. تنتظر الأسماء مقابلة السطر بقراءتين مستقلتين. توجد سبعة حقول للأب تختلف بين مقتطف المالك وبيانات النسخة السابقة. رقم الصفحة لكل بند تقديري بحسب ترتيب القائمة. '+link('td397.html#register-rows','دليل الأسطر وأربعة أمثلة أولية')+' · '+link('updates.html#reading-changes','عرض الاختلافات'),'warning')
 rows=[[e(p[0]),e(p[1]),e(p[2]),e(p[3]),badge(p[4])+refs(p[5])] for p in d['people']]
-body+=notice('سجل الأسماء المتأخرة (من 1724)',link('late-ottoman.html#late-names','21 موضع ذكر اسم في النصوص المتأخرة')+' · '+link('late-ottoman.html#relations','ثلاثة أجيال في حكم 191')+'؛ قائمة منفصلة عن قراءات 1536.')
+body+=notice('سجل الأسماء المتأخرة (من 1724)',link('late-ottoman.html#late-names',f'{len(d["latePeople"])} موضع ذكر اسم في النصوص المتأخرة')+' · '+link('late-ottoman.html#relations','ثلاثة أجيال في حكم 191'))
 body+=section('أسماء وردت بإحالات تاريخية',table(['الاسم','الفترة','المكان','الصفة / حدود الدلالة','الإسناد'],rows,'أسماء وردت بإحالات؛ مستقلة عن قائمة 1536'),'people')
 body+=section('القراءات الاسمية لسنة 1536',controls('names',select('filterQuarter','المحلة',[(x,x) for x in dict.fromkeys(n['quarter'] for n in d['candidates'])])+select('filterFather','حالة الأب',[('disputed','مختلف عليه'),('unknown','غير مقروء'),('tentative','ترجيحي')]))+f'<div id="namesResults" role="region" aria-label="نتائج الأسماء"></div><div id="pager" class="action-row"><button id="prevNames">السابق</button><span id="pageInfo" role="status"></span><button id="nextNames">التالي</button><button id="printNames">طباعة كل المطابقات</button></div><noscript><p>يتطلب البحث تشغيل JavaScript. {link("readings.csv","تنزيل قائمة القراءات كاملة")}</p></noscript>', 'readings')
 page('names.html','فهرس الأسماء','بحث في 500 بند ترجيحي من قائمة 1536 وبيان حالة الاسم والأب والموضع.',body)
@@ -210,6 +211,7 @@ body+=grid([
       +refs('S03 S08')+gaplinks(['G02','G03'])),
 ])
 body+=section('الفئات المسجلة',table(['المحلة','خانات','مجردون','أئمة'],[['عليم','168','40','3'],['الثانية','225','59','5'],['الإجمالي','393','99','8']],'نقل من النص المنشور؛ مجموع الفئات لا يعني عدد الأشخاص المختلفين')+refs('S01')+'<p>التقدير الشرطي 2,072 نسمة إذا افترضنا خمسة أفراد لكل خانة واستقلال الفئتين الأخريين. '+link('claims.html#C10','الافتراض والحدود')+'</p>'+link('names.html','فهرس 500 بند ترجيحي','primary'))
+body+=render_register_positions(globals())
 body+=section('السكان والاقتصاد',table(['البند','آقجة','المصدر'],[['الحاصل','46,680',link('claims.html#C13','C13')],['مقاطعات ورسوم السلطان','15,200',link('claims.html#C14','C14')],['البادهوا','3,500',link('claims.html#C14','C14')]],'أرقام منفصلة كما وردت في العرض السابق؛ يجب فحص التداخل قبل الجمع')+notice('تحويل العملة','القيمة الذهبية غير محققة. '+link('claims.html#C15','حدود التحويل')+' · '+link('claims.html#C67','فرق حساب سطر الزيت'))+refs('S01 S05')+gaplinks(['G08','G07'])+table(['السنة','العدد المذكور','الدلالة'],[['1536','2,072',link('claims.html#C10','تقدير مشروط')],['1876 (سنة النشر)','3,000 تقريبًا',link('claims.html#C25','تقدير في دليل بيدكر')],['أواخر العهد العثماني','4,106',link('claims.html#C26','ورد في الغزي')],['2004','39,501',link('claims.html#C27','تعداد المدينة')]],'القيم تختلف في منهج العد ولا يصلح حساب نمو متجانس منها'),'economy')
 body+=section('بنود اقتصادية في العرض السابق',table(['البند','القيمة (آقجة)','الإحالة'],[[e(label),e(value),link('sources.html#S01','S01')] for label,value in [('الزيت','36,000'),('بدل الحبوب','5,000'),('حمام فوقاني','1,200'),('حمام تحتاني','2,880'),('عشر البساتين','600'),('خراج البساتين / الكروم','1,000'),('الصباغة','1,200'),('باشخانة','3,000'),('القبان مع العرصة','3,000'),('رسوم عرفية ومعز ونحل','8,000'),('بادهوا','3,500')]],'أرقام من العرض السابق للمدونة والنقل الرسمي؛ لا تجمع البنود قبل التحقق من مواقعها')+gaplinks(['G08']))
 body+=notice('الزيت في صور دفتر ٣٩٧',link('witnesses.html#W08','قابل قيد ريحا مع معر بونية ومعر دبسة','button'))
@@ -324,6 +326,11 @@ import csv
 with open('readings.csv','w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,lineterminator='\n');w.writerow(['المعرّف','رقم البند','رقم في المحلة','المحلة','الاسم','حالة الاسم','الأب (منقول)','حالة الأب','بديل الأب','الصفحة التقديرية','دقة الموضع','المصدر','إصدار'])
  for n in d['candidates']:w.writerow([n['key'],n['id'],n['n'],n['quarter'],n['name'],n['nameState'],n['father'],n['fatherState'],n.get('alternativeFather',''),n['page'],n['pageState'],n['source'],version])
+with open('td397-rows.csv','w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f,lineterminator='\n')
+ w.writerow(['المعرّف','صفحة الأصل','صفحة الملف','نصف صفحة الملف','المحلة','السطر من أعلى','الارتفاع التقريبي ٪','رابط صورة الحافظ','الإصدار'])
+ for row in d['registerRows']:
+  w.writerow([row['id'],row['page'],row['pdfPage'],row['side'],row['quarter'],row['row'],row['height'],row['url'],version])
 # Public research export; null-geometry records remain only in the directory.
 geo={'type':'FeatureCollection','features':[{'type':'Feature','geometry':{'type':'Point','coordinates':[p['lon'],p['lat']]},'properties':{k:v for k,v in p.items() if k not in ('lat','lon')}} for p in d['places'] if p['lat'] is not None]}
 Path('places.geojson').write_text(json.dumps(geo,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

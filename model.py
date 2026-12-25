@@ -309,3 +309,25 @@ d["releases"].append(dict(
         "نشر لقطة عين لاروز من ١٩٣٥ وتوثيق مرحلة من تأهيل طريق إدلب وأريحا في تشرين الأول ٢٠٢٦.",
     ],
 ))
+
+from register_research import add_register_research
+
+add_register_research(d, date)
+version = d["version"] = "3.9.5"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    latePeople=len(d["latePeople"]),
+    lateRecords=len(d["lateRecords"]),
+    changes=[
+        "إضافة دليل مواضع ٥٥ سطرًا اسميًا في صور تحرير أريحا، مع أربعة أمثلة لقراءات أولية.",
+        "مقابلة نشر نقش كفرلاتا المبكر عند وادينغتون، وتوثيق خبر بسرفوث وبني عليم عند ابن العديم.",
+        "تعيين صفحات السالنامات ١٢٨٦–١٢٨٨هـ، وتوثيق رقم ٣٬٠٠٠ لريحا في دليل موراي المطبوع سنة ١٨٦٨.",
+        "توثيق حصة بلدية أريحا في قرار ١٩٣٤، وإعلان انتهاء صيانة محور اللاذقية–أريحا في ٢٠٢٦.",
+    ],
+))

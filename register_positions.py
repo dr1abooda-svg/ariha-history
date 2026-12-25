@@ -1,0 +1,86 @@
+"""Reading positions in the published facsimile of the 1536 Ariha register."""
+
+from facsimile_research import TD397_IMAGE
+
+
+# Row centres on a 180 dpi render of each undivided PDF page.
+# Irregular side entries and the figures below each neighbourhood are outside this index.
+FOLIOS = [
+    (535, 151, "اليسار", "محلة عليم", 2346,
+     [535, 610, 677, 744, 812, 880, 947, 1015, 1081, 1150, 1218, 1287,
+      1355, 1422, 1490, 1558, 1629, 1697, 1768, 1831, 1897, 1970, 2031]),
+    (536, 150, "اليمين", "المحلة الثانية", 2351,
+     [416, 480, 543, 609, 675, 743, 812, 879, 948, 1015, 1080, 1148, 1213,
+      1284, 1354, 1419, 1488, 1557, 1621, 1688, 1755, 1822, 1890, 1958, 2017]),
+    (537, 150, "اليسار", "تتمة المحلة الثانية", 2351,
+     [350, 421, 495, 559, 625, 693, 756]),
+]
+
+
+def add_register_positions(data):
+    data["registerRows"] = [
+        dict(id=f"A{page}-L{row:02}", page=page, pdfPage=pdf_page, side=side, quarter=quarter,
+             row=row, height=round(center * 100 / image_height, 1),
+             url=f"{TD397_IMAGE}#page={pdf_page}")
+        for page, pdf_page, side, quarter, image_height, centers in FOLIOS
+        for row, center in enumerate(centers, 1)
+    ]
+    data["registerSamples"] = [
+        dict(id="AR01", row="A535-L01", column="الموضع الأول من اليمين", reading="عليم",
+             candidate="N001", note="تتفق القراءة الأولية للاسم مع بند عليم في القائمة."),
+        dict(id="AR02", row="A535-L01", column="أقصى اليسار", reading="إبراهيم",
+             candidate="", note="اقتُصر على رسم الاسم في الصورة."),
+        dict(id="AR03", row="A536-L01", column="الموضع الثاني من اليمين", reading="أبو بكر",
+             candidate="", note="اقتُصر على رسم الاسم في الصورة."),
+        dict(id="AR04", row="A537-L01", column="الموضع الثالث من اليمين", reading="قاسم",
+             candidate="", note="اقتُصر على رسم الاسم في الصورة."),
+    ]
+    data["claims"].append([
+        "C91", "الأسماء والدفاتر", "٩٤٣هـ / ١٥٣٦م",
+        "دليل الأسطر الاسمية في صور تحرير أريحا",
+        "عُيّنت ٢٣ مجموعة أفقية في ص٥٣٥، و٢٥ في ص٥٣٦، و٧ في ص٥٣٧. يحدد الدليل نصف الصورة وموضع السطر التقريبي، مع أربع قراءات أولية لأسماء منفردة. يحتاج ربط القائمة بالأصل وقراءة الآباء وعلامات القيد إلى مقابلة مستقلة.",
+        "verified", "S03 S01",
+    ])
+
+
+def render_register_positions(ctx):
+    data = ctx["d"]
+    section, notice, table = ctx["section"], ctx["notice"], ctx["table"]
+    escape, link, ext, refs = ctx["e"], ctx["link"], ctx["ext"], ctx["refs"]
+    rows = data["registerRows"]
+    row_index = {row["id"]: row for row in rows}
+    sample_rows = []
+    for sample in data["registerSamples"]:
+        row = row_index[sample["row"]]
+        label = f'{row["page"]}، السطر {row["row"]}'
+        note = escape(sample["note"])
+        if sample["candidate"]:
+            note += " " + link("names.html#" + sample["candidate"], "بند القائمة", "ref")
+        sample_rows.append([
+            f'<strong id="{escape(sample["id"])}">{escape(sample["reading"])}</strong>',
+            link("#" + row["id"], label), escape(sample["column"]), note,
+        ])
+    content = notice(
+        "طريقة الاستشهاد بالسطر",
+        "تبدأ الأسطر من أعلى كل صفحة مطبوعة. يُعَدّ موضع الكتابة داخل السطر من اليمين، "
+        "ويُقاس ارتفاعه من أعلى صفحة الملف المصوّرة كاملة. يبقى باب الآباء والصفات والقراءة المستقلة مفتوحًا. "
+        + refs("S03 S01"),
+    )
+    content += table(["قراءة أولية للاسم", "صفحة وسطر", "موضع الكتابة", "المقابلة"],
+                     sample_rows, "أربع قراءات أولية من الصور")
+    content += '<div class="action-row">' + link("td397-rows.csv", "تنزيل دليل الأسطر CSV", "button") + "</div>"
+
+    for page, pdf, side, quarter, _, centers in FOLIOS:
+        page_rows = [
+            [f'<strong id="{escape(row["id"])}">{escape(row["row"])}</strong>',
+             escape(f'{row["height"]:.1f}٪')]
+            for row in rows if row["page"] == page
+        ]
+        content += (
+            f'<details><summary>{escape(quarter)} · ص{page} · {len(centers)} سطرًا</summary>'
+            + '<p>' + ext(f"{TD397_IMAGE}#page={pdf}", f"فتح صورة ص{page} لدى الحافظ") + '</p>'
+            + table(["السطر من أعلى", "الارتفاع التقريبي"], page_rows,
+                    f"ص{page}، النصف {side} من صفحة الملف {pdf}")
+            + "</details>"
+        )
+    return section("دليل مواضع أسطر الأسماء", content, "register-rows")
