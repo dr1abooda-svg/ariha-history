@@ -1,7 +1,7 @@
 """Build normalized data from the preserved 2.2 snapshot. No new historical claims."""
 import json
 from pathlib import Path
-d=json.loads(Path('baseline.json').read_text())
+d=json.loads(Path('baseline.json').read_text(encoding='utf-8'))
 version='3.0'
 date='2026-12-23'
 sources={s['id']:s for s in d['sources']}
@@ -58,6 +58,35 @@ gaps={g['id']:g for g in d['gaps']}
 from late_ottoman import add_late
 add_late(d)
 version=d['version']='3.3'
+from ariha_articles import RELEASE_DATE, add_articles
+from editorial_reviews import apply_gap_reviews, apply_name_reviews
+
+add_articles(d)
+apply_gap_reviews(d)
+apply_name_reviews(d)
+version = d['version'] = '3.4'
+date = d['date'] = RELEASE_DATE
 sources={s['id']:s for s in d['sources']}
 claims={c[0]:c for c in d['claims']}
 gaps={g['id']:g for g in d['gaps']}
+for source in sources.values():
+    key = source['id']
+    source['relatedGaps'] = [gap['id'] for gap in gaps.values() if key in gap['refs'].split()]
+    for event in d['timeline']:
+        if key in event['refs'].split():
+            related = source.setdefault('relatedEvents', [])
+            if event['id'] not in related:
+                related.append(event['id'])
+
+d['releases'].append(dict(
+    version=version, date=date, sources=len(sources), claims=len(claims),
+    archives=len(d['archives']), names=len(d['candidates']), families=len(d['families']),
+    gaps=len(gaps), verifiedNames=sum(n['originalReviewed'] for n in d['candidates']),
+    disputedFields=len(disputed),
+    changes=[
+        'إضافة مدخل «تاريخ أريحا عبر العصور» مع خمس فترات متصلة بالمصادر والأسئلة.',
+        'مقابلة مادة ريحاء عند ياقوت وإضافة شواهد عن عام ١٩٣٣ وعن أحداث ٢٠١٩ و٢٠٢١.',
+        'حفظ مراجعات الأسئلة البحثية وإتاحتها بجانب ما بقي مفتوحًا.',
+        'إتاحة البحث برقم بطاقة الوصول أو اسم الوثيقة والجهة الحافظة.',
+    ],
+))

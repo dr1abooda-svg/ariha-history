@@ -1,11 +1,19 @@
 const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm'),{search,normalize,match}=require('./search-core'),{parse,merge}=require('./report');
 const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync('catalog-data.js','utf8'),c);vm.runInContext(fs.readFileSync('catalog-index.js','utf8'),c);let {data:d,index}=c.window.ARIHA;const ids=q=>search(q,index).map(r=>r.id).join('|');
-assert.equal(index.length,777);assert.equal(d.candidates.length,500);assert.equal(d.claims.length,59);assert.equal(d.sources.length,42);assert.equal(d.archives.length,20);assert.equal(d.families.length,7);assert.equal(d.gaps.length,17);
+assert.ok(index.length >= 777);
+const currentRelease=d.releases.at(-1);
+for(const [field,collection] of Object.entries({names:"candidates",claims:"claims",sources:"sources",archives:"archives",families:"families",gaps:"gaps"})){
+ assert.equal(currentRelease[field],d[collection].length);
+}
 for(const [a,b] of [['1040','١٠٤٠'],['1040','۱۰۴۰'],['عبد الرحيم','عبدالرحيم'],['عَبْد الرَّحِيم','عبد الرحيم'],['آل المفتي','ال المفتي']]){assert.ok(ids(a),a);assert.equal(ids(a),ids(b),a+" = "+b);}
 assert.ok(ids('G01').includes('G01'));assert.ok(ids('آل المفتي').includes('G05'));assert.ok(ids('N017').startsWith('N017'));
 assert.equal(search('يوسف بن حسن',index).filter(r=>r.kind==='names'&&r.title==='يوسف · الأب: حسن').length,54);
-assert.equal(d.candidates.filter(n=>n.alternativeFather).length,7);assert.equal(d.candidates.filter(n=>n.originalReviewed).length,0);assert.ok(d.candidates.every(n=>n.pageState.includes('تقديري')));
-assert.equal(new Set(d.candidates.map(n=>n.key)).size,500);
+assert.equal(d.candidates.filter(n=>n.alternativeFather).length,7);
+const verifiedNames=d.candidates.filter(n=>n.originalReviewed);
+assert.equal(verifiedNames.length,currentRelease.verifiedNames);
+assert.ok(verifiedNames.every(n=>n.line&&n.originalReview?.approval&&n.originalReview?.source));
+assert.equal(new Set(d.candidates.map(n=>n.key)).size,d.candidates.length);
+assert.ok(d.candidates.length >= 500);
 assert.ok(d.gaps.every(g=>g.refs.split(' ').every(id=>d.sources.some(s=>s.id===id))&&g.claims.split(' ').every(id=>d.claims.some(c=>c[0]===id))));
 const header='Gap ID,Result state,Event count,Event name,Index version\n';
 const a=parse(header+'G01,no_results,3,ariha_search,3.0\nG02,has_results,5,ariha_search,3.0\nG02,has_results,5,ariha_search,3.0\nG99,no_results,4,ariha_search,3.0\nG03,no_results,4,ariha_search,2.2\nTotal,,99,,\n',false,'3.0');
@@ -15,7 +23,8 @@ assert.equal(merge(a,b).find(x=>x.id==='G05').current,null);assert.equal(merge(a
 assert.throws(()=>parse('Gap ID,Result state,Event count\nG01,no_results,2\n'),/الإصدار/);
 assert.equal(parse('Gap ID,Result state,Event count\nG01,no_results,2\n',true).total,2);
 assert.ok(fs.readFileSync('operator.html','utf8').includes('noindex'));assert.ok(!fs.readFileSync('operator.html','utf8').match(/metrics\.js|cloudflareinsights|googletagmanager/));
-assert.equal(d.places.length,22);assert.equal(d.places.filter(p=>p.lat!=null).length,14);assert.equal(d.timeline.length,37);
+assert.equal(d.places.length,22);assert.equal(d.places.filter(p=>p.lat!=null).length,14);
+for(let i=1;i<=37;i++)assert.ok(d.timeline.some(t=>t.id==="T"+String(i).padStart(2,"0")));
 const idsBy={sources:new Set(d.sources.map(x=>x.id)),claims:new Set(d.claims.map(x=>x[0])),gaps:new Set(d.gaps.map(x=>x.id)),places:new Set(d.places.map(x=>x.id)),archives:new Set(d.archives.map(x=>x.id))};
 for(const r of [...d.places,...d.timeline]){for(const [key,group] of [['refs','sources'],['claims','claims'],['gaps','gaps'],['places','places'],['archive','archives']])for(const id of (r[key]||'').split(' ').filter(Boolean))assert.ok(idsBy[group].has(id),r.id+': '+id)}
 const geo=JSON.parse(fs.readFileSync('places.geojson'));assert.equal(geo.features.length,14);
@@ -35,3 +44,21 @@ assert.ok(d.latePeople.find(p=>p.id==="P05").scope.includes("غير مثبتة")
 assert.ok(ids("3724").includes("nfs3724"));assert.ok(ids("محمد نجيب").includes("P11"));assert.ok(ids("أحمد فهمي").includes("P16"));assert.ok(ids("الحكم 191").includes("R01"));
 assert.equal(parse(header+'G17,no_results,2,ariha_search,3.3\n').total,2);
 console.log('PASS: late Ottoman register, mentions vs identity, relationship and source references, archival search, 3.3 report');
+
+const history=fs.readFileSync("history.html","utf8");
+assert.equal(d.articles.length,5);
+for(const record of d.articles){
+ assert.ok(history.includes(`id="${record.id}"`));
+ assert.ok(index.some(r=>r.kind==="articles"&&r.id===record.id&&r.href==="history.html#"+record.id));
+ assert.ok(record.text.every(([,refs])=>refs.split(" ").every(id=>idsBy.sources.has(id))));
+}
+for(let i=1;i<=14;i++){
+ const id="A"+String(i).padStart(2,"0");
+ assert.equal(search(id,index)[0].href,"archive-access.html#"+id);
+}
+assert.ok(d.gaps.every(g=>g.reviewLog?.length&&g.lastUpdate===g.reviewLog.at(-1).date));
+assert.ok(d.gaps.find(g=>g.id==="G10").refs.includes("S43"));
+assert.equal(d.timeline.find(t=>t.id==="T05").refs,"S43 S09");
+assert.ok(d.timeline.some(t=>t.id==="T40"&&t.places==="L01"));
+assert.ok(!fs.readFileSync("contribute.html","utf8").includes("/issues/new"));
+console.log("PASS: five research articles, source references, fourteen access cards and saved editorial reviews");

@@ -1,6 +1,6 @@
 /* Consent-first aggregate measurement. Never transmit the raw query or contribution draft. */
 (()=>{"use strict";
- const M="G-MDC8KJC06R",KEY="ariha-analytics-consent-v2",VERSION="3.3";
+ const M="G-MDC8KJC06R",KEY="ariha-analytics-consent-v2",VERSION="3.4";
  const $=id=>document.getElementById(id),N=window.ArihaSearch.normalize,D=window.ARIHA.data;
  const production=location.hostname==="dr1abooda-svg.github.io"&&location.pathname.startsWith("/ariha-history/");
  let allowed=false, loaded=false, pref=null;
@@ -59,7 +59,7 @@
    if(!["global","sources","archives","claims","names","families","gaps","places","timeline","evidence","latepeople"].includes(scope))return;
    emit("ariha_search",{gap_id:map.get(N(q))||"unmapped",search_scope:scope,result_state:count?"has_results":"no_results",result_count:count})
  });
- document.addEventListener("ariha:result",e=>{const {scope,kind,rank}=e.detail;if(scope==="global"&&["sources","archives","claims","names","families","gaps","people","places","timeline","evidence","settlements","latepeople","laterecords"].includes(kind))emit("ariha_result_open",{search_scope:scope,result_type:kind,result_rank:rank<=5?"1-5":rank<=20?"6-20":"21+"})});
+ document.addEventListener("ariha:result",e=>{const {scope,kind,rank}=e.detail;if(scope==="global"&&["sources","archives","claims","names","families","gaps","people","places","timeline","evidence","settlements","latepeople","laterecords","access","articles"].includes(kind))emit("ariha_result_open",{search_scope:scope,result_type:kind,result_rank:rank<=5?"1-5":rank<=20?"6-20":"21+"})});
  document.addEventListener("ariha:place_open",e=>{if(D.places.some(p=>p.id===e.detail.id))emit("ariha_place_open",{resource_id:e.detail.id})});
  document.addEventListener("ariha:compare",()=>emit("ariha_compare",{search_scope:"archives"}));
  document.addEventListener("toggle",e=>{const el=e.target;if(el.matches("details[data-gap]")&&el.open&&D.gaps.some(g=>g.id===el.dataset.gap))emit("ariha_gap_interest",{gap_id:el.dataset.gap,interest_action:"open_details"})},true);

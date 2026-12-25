@@ -14,3 +14,31 @@
 @media print{.map-toolbar,.map-pan,.atlas-controls,.era-links,.map-list{display:none!important}.atlas-layout{display:block}.map-viewport{max-height:500px}.map-side{margin-top:10px}.time-item{break-inside:avoid}}
 
 .lineage-tree{display:flex;flex-direction:column;align-items:center;padding:1.25rem;gap:.5rem;margin:1rem 0;background:var(--paper,#f8f6f0);border:1px solid var(--line,#d6d0c4);border-radius:1rem}.lineage-node{padding:1rem;border:1px solid var(--line,#d6d0c4);background:var(--card,#fff);border-radius:.6rem;text-align:center;min-width:9rem}.lineage-node a{font-weight:700}.lineage-node small{display:block;margin-top:.3rem}.lineage-children{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}.lineage-arrow{font-size:1.5rem;line-height:1;color:#766148}.lineage-children .lineage-node{flex:1 1 9rem}
+
+body[data-page="history.html"] .article-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin-block: .5rem 1.5rem;
+  padding-block: .7rem;
+  border-block: 1px solid var(--line);
+}
+
+.article-contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.article-text {
+  max-inline-size: 74ch;
+}
+
+.article-text p {
+  line-height: 1.95;
+}
+
+.article-text .citation {
+  margin-inline: .2em;
+  white-space: nowrap;
+}
