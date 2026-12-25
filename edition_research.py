@@ -18,7 +18,7 @@ UNICEF = (
     "https://www.unicef.org/syria/media/12351/file/"
     "Syria-UNICEF-earthquake-response-humnitarian-situation-report-2-25-02-23.pdf"
 )
-HALEP = "https://www.tdbb.org.tr/tdbb/wp-content/uploads/2018/03/Halep-PDF.pdf"
+HALEP = "https://tdbb.org.tr/uploads/library/pub/2018/03/Halep-PDF.pdf"
 
 
 def add_edition_research(data, publication_date):

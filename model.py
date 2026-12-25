@@ -481,3 +481,25 @@ d["releases"].append(dict(
         "إضافة رواية أدهم آل الجندي عن جبل الأربعين، وتوثيق إعلان خطة محطة أرشفة عقارية في أريحا.",
     ],
 ))
+
+from court_and_place_research import add_court_and_place_research
+
+add_court_and_place_research(d, date)
+version = d["version"] = "3.9.13"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    places=len(d["places"]),
+    evidenceRecords=len(d["evidence"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "إتاحة حكمين من دفتر أحكام حلب ٢ يذكران قضاء أريحا، وتحديد موضع تحرير ١٠٨٩هـ في هامش الحكم ١٩١.",
+        "مقابلة صور عريضة ١٨٦٧ ومراسلتَيها في طبعة الناشر وربطها بسالنامة ١٢٨٥هـ.",
+        "إضافة آثار الحقول حول الرويحة وجرادة وصورة جوية تعود إلى ١٩٤٥، وتوثيق ذكر بئر كفر نجد وضرر الجامع الكبير في ٢٠٢٠.",
+    ],
+))
