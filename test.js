@@ -37,10 +37,16 @@ console.log('PASS: dataset counts, 5 normalization pairs, gap links, duplicate n
 
 assert.equal(d.evidence.length,12);assert.equal(d.villages.length,11);assert.equal(d.farms.length,14);assert.equal(d.villages.reduce((s,r)=>s+r.households,0),397);assert.equal(d.villages.reduce((s,r)=>s+(r.bachelors??0),0),46);assert.equal(d.villages.reduce((s,r)=>s+r.imams,0),13);assert.equal(d.villages.find(r=>r.id==='V04').bachelors,null);assert.ok(d.evidence.every(r=>r.refs.split(' ').every(id=>idsBy.sources.has(id))));assert.equal(d.claims.find(c=>c[0]==='C22')[5],'verified');assert.ok(ids('بسرفوث').includes('F04'));assert.ok(ids('كفرلاتا').includes('V09'));assert.ok(ids('D09').startsWith('D09'));assert.equal(parse(header+'G16,no_results,2,ariha_search,3.2\n',false,'3.2').total,2);console.log('PASS: evidence catalog, village and farm extraction, total counts, search, source references and 3.2 measurements');
 
-assert.equal(d.latePeople.length,21);assert.equal(d.lateRecords.length,10);assert.equal(d.lateRelations.length,4);assert.equal(d.lateStats.length,4);
+assert.equal(d.latePeople.length,22);assert.equal(d.lateRecords.length,10);assert.equal(d.lateRelations.length,4);assert.equal(d.lateStats.length,6);
 assert.ok(d.latePeople.every(p=>d.lateRecords.some(r=>r.id===p.record)&&p.refs.split(' ').every(id=>idsBy.sources.has(id))));
 assert.ok(d.lateRelations.every(rel=>[rel.parent,rel.child].every(id=>d.latePeople.some(p=>p.id===id&&p.record===rel.record))));
-assert.ok(d.latePeople.find(p=>p.id==="P05").scope.includes("غير مثبتة"));assert.ok(d.latePeople.find(p=>p.id==="P21").scope.includes("مرجحة"));
+assert.ok(d.latePeople.find(p=>p.id==="P05").scope.includes("غير مثبتة"));
+assert.equal(d.latePeople.find(p=>p.id==="P17").name,"الحاج محمد آغا");
+assert.equal(d.latePeople.find(p=>p.id==="P21").refs,"S62 S63");
+assert.match(d.latePeople.find(p=>p.id==="P21").name,/^محمد نوري/);
+assert.equal(d.latePeople.find(p=>p.id==="P22").role,"مدير الناحية");
+assert.ok(d.lateStats.some(r=>r.record==="R09"&&r.scope==="بلدة أريحا"&&r.value.includes("4,670")));
+assert.ok(d.lateStats.some(r=>r.record==="R09"&&r.scope==="ناحية أريحا"&&r.value==="90 قرية"));
 assert.ok(ids("3724").includes("nfs3724"));assert.ok(ids("محمد نجيب").includes("P11"));assert.ok(ids("أحمد فهمي").includes("P16"));assert.ok(ids("الحكم 191").includes("R01"));
 assert.equal(parse(header+'G17,no_results,2,ariha_search,3.3\n').total,2);
 console.log('PASS: late Ottoman register, mentions vs identity, relationship and source references, archival search, 3.3 report');
@@ -137,5 +143,15 @@ assert.equal(d.gaps.find(gap=>gap.id==="G11").status,"partial");
 assert.ok(d.sources.find(source=>source.id==="S24").direct.endsWith("#page=566"));
 assert.equal(d.timeline.find(item=>item.id==="T45").dateKind,"سنة نشر الدليل");
 assert.ok(d.articles.find(article=>article.id==="modern").refs.includes("S54"));
+assert.equal(d.claims.find(claim=>claim[0]==="C25")[6],"S61 S24");
+assert.match(d.claims.find(claim=>claim[0]==="C67")[4],/١٨٬٠٠٠/);
+assert.match(d.timeline.find(item=>item.id==="T38").description,/٩٣٢/);
+assert.equal(d.timeline.find(item=>item.id==="T48").places,"L14");
+assert.equal(d.timeline.find(item=>item.id==="T51").places,"L01");
+assert.ok(d.comparisons.find(c=>c.id==="W02").sides.every(([id])=>["S62","S63"].includes(id)));
+assert.deepEqual(Object.fromEntries(d.articles.map(a=>[a.id,a.refs.split(" ").filter(id=>Number(id.slice(1))>=59)])),{
+ ancient:["S59"],medieval:["S60"],ottoman:["S61","S62","S63"],modern:["S64","S61"],contemporary:["S65"]
+});
 console.log("PASS: recent education and judiciary reports retain their geographic scope");
 console.log("PASS: 2004 census is sourced by administrative scope and the 1906 guide is dated by publication");
+console.log("PASS: all five period articles link to the collated source records and retain the geographic scope");

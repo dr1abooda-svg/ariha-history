@@ -199,3 +199,25 @@ d['releases'].append(dict(
     version=version,
     changes=['تثبيت صفحة التصحيح كأداة محلية لإعداد المسودة ونسخها من المتصفح دون حساب أو خدمة إرسال.'],
 ))
+
+from research_evidence import add_research_evidence
+
+add_research_evidence(d, date)
+version = d['version'] = '3.9'
+sources = {source['id']: source for source in d['sources']}
+claims = {claim[0]: claim for claim in d['claims']}
+d['releases'].append(dict(
+    d['releases'][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d['archives']),
+    places=len(d['places']),
+    timelineEvents=len(d['timeline']),
+    changes=[
+        'توثيق ثماني مراجعات بحثية في دفعة تمتد من آثار الرويحة ووصف ريحا الوسيط إلى البلدية المعاصرة.',
+        'مقابلة صورتَي سالنامة ١٣١٣ و١٣١٥هـ وتصحيح اسمين وتثبيت الخانات والسكان والقرى بحسب الوحدة.',
+        'إرجاع تقدير بيدكر إلى طبعة ١٨٧٦ وتصحيح رقم المرسوم المؤرخ في ١٩٣٣ إلى ٩٣٢.',
+        'بيان الفرق الحسابي في سطر زيت ريحا مع حفظ المبلغ كما طُبع في التحرير.',
+    ],
+))
