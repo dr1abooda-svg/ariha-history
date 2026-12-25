@@ -108,7 +108,7 @@ home+=section('مسارات البحث' ,grid([
 home+=section('ما الجديد؟',notice(f'الإصدار {version} · {date}',e(d['releases'][-1]['changes'][0])+' '+link('updates.html','عرض تفاصيل التغيير'))+'<div class="action-row">'+link('research.html','عرض الفجوات وطرق الوصول','primary')+link('contribute.html','ساهم بتصحيح موثق','button')+'</div>','progress')
 page('index.html','ذاكرة أريحا','أرشيف تاريخي لأريحا في إدلب، الدفاتر العثمانية والأسماء والأسر والمصادر والفجوات مع بيان درجات التحقق.',home)
 page('history.html','تاريخ أريحا عبر العصور','مدخل إلى تاريخ أريحا السورية، مع مواضع الشواهد وأسئلة التحقيق لكل فترة.',render_articles(heading, section, refs, link, e))
-page('memory.html','ذاكرة أريحا المصوّرة والشفوية','صور أثرية مرخصة وإحالات موثقة إلى شهادات عن أريحا السورية.',render_memory(heading,section,link,ext,e))
+page('memory.html','ذاكرة أريحا المصوّرة والشفوية','صور مؤرخة وإحالات موثقة إلى شهادات عن مدينة أريحا السورية ومحيطها.',render_memory(heading,section,link,ext,e))
 page('relationships.html','العلاقات بين السجلات','الأشخاص والأسر والأماكن والوثائق، مع دليل الصلة ودرجة تحققها.',render_relationships(d,heading,section,card,refs,badge,link,e))
 # Sources
 body=heading('مكتبة المصادر','تصنيف المادة والإتاحة وموضع الاستناد، مع ربط كل مرجع بما يستند إليه وما ينقصه.')

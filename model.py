@@ -133,7 +133,7 @@ d['releases'].append(dict(
     ],
 ))
 
-from local_memory import add_memory
+from local_memory import add_city_memory, add_memory
 
 add_memory(d, date)
 version = d['version'] = '3.8'
@@ -177,5 +177,18 @@ d['releases'].append(dict(
     changes=[
         'توثيق نتائج تعداد ٢٠٠٤ للمدينة والناحية والمنطقة في جداول المكتب المركزي للإحصاء وإغلاق سؤال التعداد.',
         'تعيين ص٣٧٢ من دليل بيدكر المنشور في ١٩٠٦ مصدرًا لتقدير سكان ريحا، مع بقاء سنة الرصد مفتوحة.',
+    ],
+))
+
+add_city_memory(d, date)
+version = d['version'] = '3.8.3'
+sources = {source['id']: source for source in d['sources']}
+d['releases'].append(dict(
+    d['releases'][-1],
+    version=version,
+    sources=len(sources),
+    changes=[
+        'نشر صورة مرخّصة لمدينة أريحا من جبل الأربعين التُقطت في ٢٢ نيسان ٢٠٢٣.',
+        'فهرسة صورة من أحد أحياء المدينة عام ١٩٨٤ مع إحالة إلى الجهة الناشرة.',
     ],
 ))

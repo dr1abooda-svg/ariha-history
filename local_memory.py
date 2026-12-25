@@ -9,19 +9,39 @@ ARCHIVE_PHOTOS = [
          link="https://hal.science/hal-03197870",
          asset="memory-media/ruweiha-1940.jpg", dimensions=(2994, 2005),
          alt="صورة جوية مائلة بالأبيض والأسود تظهر الأبنية الحجرية والحقول في محيط الرويحة",
+         location="موضع التصوير في الرويحة بحسب بطاقة الصورة.",
          license="Licence Ouverte 2.0",
          licenseLink="https://www.data.gouv.fr/pages/legal/licences/etalab-2-0",
-         permission="public", place="L14", refs="S49", event="T41"),
+         permission="public", place="L14", refs="S49", event="T41", gap="G15"),
     dict(id="M02", title="البازيليكا الثانية في الرويحة من الجنوب", date="2009-10", timeLabel="تشرين الأول ٢٠٠٩",
          creator="Bertramz",
          locator="Ruweiha,Basilika2-S.jpg، ويكيميديا كومنز",
          link="https://commons.wikimedia.org/wiki/File:Ruweiha,Basilika2-S.jpg",
          asset="memory-media/ruweiha-2009.jpg", dimensions=(1920, 1285),
          alt="صورة أرضية ملونة تظهر أقواس البازيليكا الحجرية وبقايا جدرانها من الجنوب",
+         location="موضع التصوير في الرويحة بحسب بطاقة الصورة.",
          license="CC BY-SA 3.0",
          licenseLink="https://creativecommons.org/licenses/by-sa/3.0/",
-         permission="public", place="L14", refs="S50", event="T42"),
+         permission="public", place="L14", refs="S50", event="T42", gap="G15"),
 ]
+
+CITY_PHOTO = dict(
+    id="M04", title="أريحا من جبل الأربعين", date="2023-04-22", timeLabel="٢٢ نيسان ٢٠٢٣",
+    creator="مغوار", locator="جبل الأربعين (إدلب).jpg، ويكيميديا كومنز",
+    link="https://commons.wikimedia.org/wiki/File:%D8%AC%D8%A8%D9%84_%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D9%8A%D9%86_(%D8%A5%D8%AF%D9%84%D8%A8).jpg",
+    asset="memory-media/ariha-2023.jpg", dimensions=(3694, 2459),
+    alt="صورة ملونة من المرتفع تظهر أبنية أريحا أسفل السفح وبساتين وحقولًا في الخلفية",
+    location="تُظهر الصورة جزءًا من أريحا، وقد التُقطت من قمة جبل الأربعين بحسب المصوّر.",
+    license="CC BY-SA 4.0", licenseLink="https://creativecommons.org/licenses/by-sa/4.0/",
+    permission="public", place="L01", refs="S57", event="T46", gap="",
+)
+
+CITY_PHOTO_REFERENCE = dict(
+    id="M05", title="أطفال في أحد أحياء أريحا", date="1984-10-06", timeLabel="٦ تشرين الأول ١٩٨٤",
+    provider="أرشيف أحمد البكار، منشور لدى موقع التاريخ السوري المعاصر",
+    url="https://syrmh.com/2024/11/02/%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D9%81%D9%8A-%D8%A3%D8%AD%D8%AF-%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A3%D8%B1%D9%8A%D8%AD%D8%A7-%D9%81%D9%8A-%D8%A5%D8%AF%D9%84%D8%A8-%D8%B9/",
+    permission="link", place="L01", refs="S58", event="T47",
+)
 
 TESTIMONY = dict(
     id="M03", title="بداية الحراك في أريحا وتشكيل هيئة المدرسين الأحرار",
@@ -49,9 +69,7 @@ def validate_media(photos, root=Path(".")):
                 raise ValueError(f"Not a JPEG: {name}")
 
 
-def add_memory(data, release_date):
-    photos = public_photos(ARCHIVE_PHOTOS)
-    validate_media(ARCHIVE_PHOTOS)
+def add_photos(data, photos, release_date):
     public_items = []
     for item in photos:
         key, year = item["refs"], int(item["date"][:4])
@@ -66,13 +84,18 @@ def add_memory(data, release_date):
         ))
         data["timeline"].append(dict(
             id=item["event"], era="modern", period=item["timeLabel"], title=item["title"],
-            description=f'{item["creator"]}. موضع التصوير في الرويحة بحسب بطاقة الصورة.',
-            level="verified", refs=key, claims="", gaps="G15", places=item["place"],
+            description=f'{item["creator"]}. {item["location"]}',
+            level="verified", refs=key, claims="", gaps=item["gap"], places=item["place"],
             archive="", topic="التراث المصوّر", dateKind="تاريخ الالتقاط",
             gregorianRange=(year, year),
         ))
         public_items.append(dict(id=item["id"], title=item["title"], period=item["timeLabel"],
                                  refs=key, place=item["place"], level="verified"))
+    return public_items
+
+
+def add_memory(data, release_date):
+    public_items = add_photos(data, public_photos(ARCHIVE_PHOTOS), release_date)
     key = TESTIMONY["refs"]
     data["sources"].append(dict(
         id=key, title="الذاكرة السورية، شهادة عن بداية الحراك في أريحا",
@@ -87,21 +110,52 @@ def add_memory(data, release_date):
                             period=TESTIMONY["eventPeriod"], refs=key,
                             place=TESTIMONY["place"], level="indirect"))
     data["memory"] = public_items
+    sort_timeline(data)
+
+
+def sort_timeline(data):
     modern = [item for item in data["timeline"] if item["era"] == "modern"]
     # The imprecise early-20th-century heading stays at the start of the era.
     modern = sorted(modern, key=lambda item: (item["gregorianRange"] or (0, 0))[0])
     data["timeline"] = [item for item in data["timeline"] if item["era"] != "modern"] + modern
 
 
+def add_city_memory(data, release_date):
+    validate_media([*ARCHIVE_PHOTOS, CITY_PHOTO])
+    data["memory"].extend(add_photos(data, public_photos([CITY_PHOTO]), release_date))
+    item = CITY_PHOTO_REFERENCE
+    key = item["refs"]
+    data["sources"].append(dict(
+        id=key, title=item["title"], type="reference", kind="إحالة إلى صورة تاريخية",
+        detail=f'{item["provider"]}. تاريخ الصورة بحسب البطاقة {item["timeLabel"]}.',
+        access="رابط لدى الناشر", available="تُشاهد لدى الناشر. ترخيص إعادة النشر غير موضّح.",
+        accessCode="read", url=item["url"], statusDate=release_date,
+        checkScope="الصورة وبطاقة النشر", workKey=key, sharedAccess=None,
+        relatedClaims=[], relatedGaps=[], relatedPlaces=[item["place"]], relatedEvents=[item["event"]],
+    ))
+    data["timeline"].append(dict(
+        id=item["event"], era="modern", period=item["timeLabel"], title=item["title"],
+        description="تؤرخ بطاقة الناشر الصورة وتنسبها إلى أرشيف أحمد البكار. اسم الحي غير مبيّن.",
+        level="indirect", refs=key, claims="", gaps="", places=item["place"], archive="",
+        topic="التراث المصوّر", dateKind="تاريخ الصورة بحسب الناشر", gregorianRange=(1984, 1984),
+    ))
+    data["memory"].append(dict(id=item["id"], title=item["title"], period=item["timeLabel"],
+                               refs=key, place=item["place"], level="indirect"))
+    sort_timeline(data)
+    article = next(item for item in data["articles"] if item["id"] == "contemporary")
+    article["related"].append(("memory.html#ariha-city", "أريحا في الصور"))
+
+
 def render_memory(heading, section, link, ext, escape):
-    body = heading("ذاكرة أريحا المصوّرة والشفوية", "صور مؤرخة من محيط المدينة وإحالات إلى شهادات عن تاريخها المعاصر.")
+    body = heading("ذاكرة أريحا المصوّرة والشفوية", "صور مؤرخة من المدينة ومحيطها وإحالات إلى شهادات عن تاريخها المعاصر.")
     body += '<nav class="article-contents" aria-label="مواد الذاكرة">' + (
-        link("#ruweiha", "الرويحة عبر صورتين") + link("#oral-history", "شهادة عن أريحا")
+        link("#ariha-city", "أريحا في الصور") + link("#ruweiha", "الرويحة عبر صورتين")
+        + link("#oral-history", "شهادة عن أريحا")
     ) + "</nav>"
-    photos = []
-    for item in public_photos(ARCHIVE_PHOTOS):
+
+    def photo_figure(item):
         width, height = item["dimensions"]
-        photos.append(
+        return (
             f'<figure class="memory-photo" id="{item["id"]}">'
             f'<img src="{escape(item["asset"])}" alt="{escape(item["alt"])}" width="{width}" height="{height}" loading="lazy">'
             f'<figcaption><h3>{escape(item["title"])}</h3>'
@@ -110,9 +164,24 @@ def render_memory(heading, section, link, ext, escape):
             f'{ext(item["link"],"سجل الصورة الأصلي")} {ext(item["licenseLink"],item["license"])}'
             f' {link("timeline.html#"+item["event"],"تاريخ الالتقاط","ref")}</div></figcaption></figure>'
         )
+
+    item = CITY_PHOTO_REFERENCE
+    reference = (
+        f'<article class="card" id="{item["id"]}"><h3>{escape(item["title"])}</h3>'
+        f'<p><time datetime="{item["date"]}">{escape(item["timeLabel"])}</time>، بحسب بطاقة الناشر.</p>'
+        f'<p>{escape(item["provider"])}. اسم الحي وترخيص إعادة النشر غير مبيّنين في البطاقة.</p>'
+        f'<div class="refs">{ext(item["url"],"شاهد الصورة لدى الناشر")} '
+        f'{link("timeline.html#"+item["event"],"تاريخ الصورة","ref")}</div></article>'
+    )
+    body += section(
+        "أريحا في الصور",
+        photo_figure(CITY_PHOTO) + reference
+        + '<div class="refs">' + link("map.html#L01", "موضع المدينة في الخريطة", "ref") + '</div>',
+        "ariha-city",
+    )
     body += section(
         "الرويحة من الجو وعلى الأرض",
-        '<div class="witness-pair">' + "".join(photos) + '</div>'
+        '<div class="witness-pair">' + "".join(map(photo_figure, public_photos(ARCHIVE_PHOTOS))) + '</div>'
         '<p class="witness-finding">تُظهر صورة ١٩٤٠ توزيع المباني والحقول، وتبيّن صورة ٢٠٠٩ تفاصيل أقواس البازيليكا. '
         'اختلاف زاوية الرؤية يمنع تأريخ تغيّر مبنى بعينه اعتمادًا على الصورتين وحدهما.</p>'
         '<div class="refs">' + link("map.html#L14", "موضع الرويحة في خريطة الأرشيف", "ref")
