@@ -89,3 +89,15 @@ assert.ok(reordered.suggestions.some(r=>r.id==="K05"));
 assert.ok(d.relationships.every(r=>r.refs.split(" ").every(id=>idsBy.sources.has(id))));
 assert.equal(d.relationships.find(r=>r.id==="K06").level,"pending");
 console.log("PASS: filtered Arabic search, separate suggestions and evidence-linked relationships");
+
+const witnesses=fs.readFileSync("witnesses.html","utf8");
+assert.equal(d.comparisons.length,4);
+for(const comparison of d.comparisons){
+ assert.equal(comparison.sides.length,2);
+ assert.ok(comparison.sides.every(([id,locator,status])=>idsBy.sources.has(id)&&locator&&status));
+ assert.equal(search(comparison.id,index)[0].href,"witnesses.html#"+comparison.id);
+ assert.ok(witnesses.includes('id="'+comparison.id+'"'));
+}
+assert.ok(witnesses.includes("قراءات قائمة ١٥٣٦"));
+assert.ok(witnesses.includes("الأصل غير متاح للمقابلة"));
+console.log("PASS: comparison locators, stable citations, and original-access distinctions");

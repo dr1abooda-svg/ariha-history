@@ -3,13 +3,14 @@ from model import *
 from ariha_articles import render_articles
 from record_relationships import render_relationships
 from search_facets import search_metadata
+from witness_comparison import render_witnesses
 from access_guide import records as access_records
 import html, re, urllib.parse
 def e(s):return html.escape(str(s if s is not None else ''),quote=True)
 def js(s):return json.dumps(s,ensure_ascii=False,separators=(',',':')).replace('</',r'<\/')
 URL='https://dr1abooda-svg.github.io/ariha-history/'
 GITHUB='https://github.com/dr1abooda-svg/ariha-history'
-nav=[('index.html','الرئيسية'),('history.html','تاريخ أريحا'),('sources.html','المصادر'),('archive-access.html','دليل الوصول'),('evidence.html','الوثائق والخرائط'),('archives.html','الدفاتر'),('late-ottoman.html','السجلات المتأخرة'),('names.html','الأسماء'),('families.html','الأسر'),('relationships.html','العلاقات'),('claims.html','المعلومات'),('map.html','الخريطة'),('timeline.html','الخط الزمني'),('research.html','الفجوات'),('updates.html','التحديثات')]
+nav=[('index.html','الرئيسية'),('history.html','تاريخ أريحا'),('sources.html','المصادر'),('archive-access.html','دليل الوصول'),('evidence.html','الوثائق والخرائط'),('witnesses.html','مقارنة الشواهد'),('archives.html','الدفاتر'),('late-ottoman.html','السجلات المتأخرة'),('names.html','الأسماء'),('families.html','الأسر'),('relationships.html','العلاقات'),('claims.html','المعلومات'),('map.html','الخريطة'),('timeline.html','الخط الزمني'),('research.html','الفجوات'),('updates.html','التحديثات')]
 paths=[]
 def link(url,label,cls=''):
  return f'<a href="{e(url)}"'+(f' class="{e(cls)}"' if cls else '')+f'>{e(label)}</a>'
@@ -72,7 +73,7 @@ def search_filters():
   ('articles','مقالات التاريخ'),('sources','المصادر'),('access','دليل الوصول'),
   ('archives','الدفاتر'),('names','قراءات الأسماء'),('people','أعلام في الإحالات'),
   ('latepeople','الأسماء المتأخرة'),('laterecords','السجلات المتأخرة'),('families','الأسر'),
-  ('relationships','العلاقات'),('claims','المعلومات'),('gaps','أسئلة البحث'),
+  ('relationships','العلاقات'),('witnesses','مقارنة الشواهد'),('claims','المعلومات'),('gaps','أسئلة البحث'),
   ('places','المواضع'),('timeline','الخط الزمني'),('evidence','الوثائق والخرائط'),
   ('settlements','القرى والمزارع'),
  ]
@@ -207,6 +208,7 @@ body+=notice('ناحية جبل بني عليم في الدفتر نفسه',link
 body+=notice('الحصول على الجزء المصور',link('archive-access.html#A04','أماكن الحفظ وطريقة طلب نسخة')+' · '+link('archive-access.html#A05','النقل الرسمي المتاح'))
 page('td397.html','دفتر 397 · 1536م','الطبعة المنشورة والنسخة المصورة وملخص الفئات والاقتصاد وحدود الأسماء.',body,'archives.html')
 body=heading('مقارنة الدفاتر','قارن موضعين وزمنين ونوع المصدر. لا يُحسب تغير عدد السكان أو تُدمج هويات من بيانات ناقصة.')+f'<form class="filters" id="compareForm">{select("compareA","الدفتر الأول",[(a["id"],a["number"]+" · "+a["year"]) for a in d["archives"]],False)}{select("compareB","الدفتر الثاني",[(a["id"],a["number"]+" · "+a["year"]) for a in d["archives"]],False)}<button class="primary" type="submit">مقارنة</button></form><div id="comparison"></div>'+notice('حد المقارنة','لا تتوفر قوائم اسمية مقابلة من الأصول لسنوات متعددة. توجد أسماء في النصوص المتأخرة منفصلة عن قائمة 1536. عند توفرها يجب التحقق من الرسم والأب والمحلة والصفة والسياق؛ لا يثبت التشابه القرابة.')
+body+='<div class="action-row">'+link('witnesses.html','قارن الشواهد على المعلومة نفسها','button')+'</div>'
 page('compare.html','مقارنة الدفاتر','مقارنة سنوات التحرير والمواضع ودرجة الوصول دون دمج هويات أو استنتاج أنساب.',body,'archives.html')
 # Updates
 body=heading('ما الجديد في المنصة؟','سجل إصدارات يميز التغيير التقني عن تغيير الأدلة أو الوصول.')
@@ -264,6 +266,8 @@ page('timeline.html','الخط الزمني التاريخي','تسلسل الش
 
 from evidence_page import render_evidence
 render_evidence(globals())
+page('witnesses.html','مقارنة الشواهد','قارن الدليل وموضعه وحدود استنتاجه في مسائل عن أريحا السورية.',
+     render_witnesses(heading,section,sources,refs,link,ext,copybtn,e,d['candidates'],URL))
 from late_ottoman_page import render_late
 render_late(globals())
 from access_guide import render as render_access, export as export_access
@@ -296,6 +300,9 @@ for i,p in enumerate(d['people']):rec('people',f'P{i+1}',p[0],p[3],'names.html#p
 for n in d['candidates']:
  father=n['father'] or 'غير مقروء'
  rec('names',n['key'],n['name']+' · الأب: '+father,n['quarter']+' · '+n['fatherState'],'names.html#'+n['key'],f'{n["key"]} {n["name"]} {n["father"]} {n["name"]} بن {n["father"]} {n["quarter"]} {n.get("alternativeFather","")}', {"reviewed":n["originalReviewed"]})
+for case in d['comparisons']:
+ rec('witnesses',case['id'],case['title'],case['question'],'witnesses.html#'+case['id'],
+     case['question']+' '+case['finding']+' '+' '.join(item[0] for item in case['sides']))
 search_metadata(d,index)
 # exports
 import csv

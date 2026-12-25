@@ -101,3 +101,29 @@ body[data-page="history.html"] .article-contents {
   inline-size: 100%;
   min-inline-size: 0;
 }
+
+.witness-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.witness-panel h3 {
+  margin-block: 0 .65rem;
+}
+
+.witness-panel .action-row {
+  align-items: center;
+}
+
+.witness-finding {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 1rem;
+  max-inline-size: 82ch;
+}
+
+@media (max-width: 660px) {
+  .witness-pair {
+    grid-template-columns: 1fr;
+  }
+}
