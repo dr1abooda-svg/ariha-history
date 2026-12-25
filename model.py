@@ -769,3 +769,30 @@ d["releases"].append(dict(
         "مراجعة قراءة الأب في قيد أبي بكر بمثال علامة الإحالة من الدفتر نفسه.",
     ],
 ))
+
+from ariha_yearbooks_and_landmarks import add_ariha_yearbooks_and_landmarks
+
+add_ariha_yearbooks_and_landmarks(d, date)
+version = d["version"] = "3.9.26"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    places=len(d["places"]),
+    mappedPlaces=sum(place["lat"] is not None for place in d["places"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    latePeople=len(d["latePeople"]),
+    lateRecords=len(d["lateRecords"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "مقابلة مديرَي أريحا وأعضاء الإدارة وصفِّ القرى والسكان في سالنامتَي حلب ١٢٩٥ و١٣١٠هـ.",
+        "تعيين ملف أحوال عزيز عزت ووكالته لمديرية أريحا، وإضافة مواضع نسخة النفحات ونسختَي نور الإنصاف.",
+        "مقابلة خربة اللوز على لوحة ١٩٤٣ بنقطتَي الفهرسين وإضافة نقطة مرجعية للتجمع مع وصف المدافن والكنيسة.",
+        "إضافة مسقط قلعة أبي سفيان وذكر بئر جب علّون ومقابلة وصف الترميم برصد الزلزال.",
+    ],
+))
