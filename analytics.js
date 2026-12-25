@@ -99,7 +99,7 @@
     const card=target.closest(".source[id]");if(card&&target.matches("a[href^='http']"))emit("ariha_resource_click",{resource_id:card.id});
     const gap=target.closest(".gap-card[id]");
     if(gap&&target.matches("summary"))emit("ariha_gap_interest",{gap_id:gap.id});
-    const href=target.getAttribute("href")||"",m=href.match(/#(G\d{2}|S\d{2})$/);
+    const href=target.getAttribute("href")||"",m=href.match(/#(G\d{2}|S\d{2,})$/);
     if(m){if(m[1][0]==="G")emit("ariha_gap_interest",{gap_id:m[1]});else emit("ariha_reference_open",{resource_id:m[1]});}
   });
   for(const s of ["compareA","compareB"])get(s)?.addEventListener("change",()=>emit("ariha_compare",{search_scope:"archives"}));

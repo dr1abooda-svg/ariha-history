@@ -331,6 +331,13 @@ with open('td397-rows.csv','w',encoding='utf-8-sig',newline='') as f:
  w.writerow(['المعرّف','صفحة الأصل','صفحة الملف','نصف صفحة الملف','المحلة','السطر من أعلى','الارتفاع التقريبي ٪','رابط صورة الحافظ','الإصدار'])
  for row in d['registerRows']:
   w.writerow([row['id'],row['page'],row['pdfPage'],row['side'],row['quarter'],row['row'],row['height'],row['url'],version])
+with open('td397-readings.csv','w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f,lineterminator='\n')
+ w.writerow(['المعرّف','القراءة الأولية','معرّف السطر','صفحة الأصل','السطر من أعلى','الموضع في السطر','بند القائمة','ملاحظة','رابط صورة الحافظ','الإصدار'])
+ rows_by_id={row['id']:row for row in d['registerRows']}
+ for sample in d['registerSamples']:
+  row=rows_by_id[sample['row']]
+  w.writerow([sample['id'],sample['reading'],row['id'],row['page'],row['row'],sample['column'],sample['candidate'],sample['note'],row['url'],version])
 # Public research export; null-geometry records remain only in the directory.
 geo={'type':'FeatureCollection','features':[{'type':'Feature','geometry':{'type':'Point','coordinates':[p['lon'],p['lat']]},'properties':{k:v for k,v in p.items() if k not in ('lat','lon')}} for p in d['places'] if p['lat'] is not None]}
 Path('places.geojson').write_text(json.dumps(geo,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

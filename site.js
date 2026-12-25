@@ -12,8 +12,8 @@
  const oldSections={study:"td1040.html",archives:"archives.html",people:"names.html#people",families:"families.html",economy:"td397.html#economy",claims:"claims.html",sources:"sources.html",research:"research.html",method:"method.html"};
  function routeLegacy(){
    const h=anchor();if(page==="index.html"){
-    let dest=oldSections[h];if(/^S\d{2}$/.test(h))dest="sources.html#"+h;
-    if(/^C\d{2}$/.test(h))dest="claims.html#"+h;
+    let dest=oldSections[h];if(/^S\d{2,}$/.test(h))dest="sources.html#"+h;
+    if(/^C\d{2,}$/.test(h))dest="claims.html#"+h;
     if(/^G\d{2}$/.test(h))dest="research.html#"+h;
     if(/^family\d+$/.test(h))dest="families.html#"+h;
     if(/^N\d{3}$/.test(h))dest="names.html#"+h;

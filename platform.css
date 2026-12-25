@@ -108,6 +108,10 @@ body[data-page="history.html"] .article-contents {
   gap: 1rem;
 }
 
+.witness-pair:has(> .witness-panel:nth-child(3)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
 .witness-panel h3 {
   margin-block: 0 .65rem;
 }

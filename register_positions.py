@@ -16,6 +16,8 @@ FOLIOS = [
      [350, 421, 495, 559, 625, 693, 756]),
 ]
 
+SAMPLE_NOTE = "اقتُصر على رسم الاسم في الصورة."
+
 
 def add_register_positions(data):
     data["registerRows"] = [
@@ -28,17 +30,27 @@ def add_register_positions(data):
     data["registerSamples"] = [
         dict(id="AR01", row="A535-L01", column="الموضع الأول من اليمين", reading="عليم",
              candidate="N001", note="تتفق القراءة الأولية للاسم مع بند عليم في القائمة."),
-        dict(id="AR02", row="A535-L01", column="أقصى اليسار", reading="إبراهيم",
-             candidate="", note="اقتُصر على رسم الاسم في الصورة."),
+        dict(id="AR02", row="A535-L01", column="الموضع الثامن من اليمين", reading="إبراهيم",
+             candidate="", note=SAMPLE_NOTE),
         dict(id="AR03", row="A536-L01", column="الموضع الثاني من اليمين", reading="أبو بكر",
-             candidate="", note="اقتُصر على رسم الاسم في الصورة."),
-        dict(id="AR04", row="A537-L01", column="الموضع الثالث من اليمين", reading="قاسم",
-             candidate="", note="اقتُصر على رسم الاسم في الصورة."),
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR04", row="A537-L02", column="الموضع الرابع من اليمين", reading="قاسم",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR05", row="A535-L01", column="الموضع الثالث من اليمين", reading="قاسم",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR06", row="A535-L01", column="الموضع الخامس من اليمين", reading="أبو بكر",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR07", row="A535-L02", column="الموضع الأول من اليمين", reading="أبو بكر",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR08", row="A536-L03", column="الموضع الأول من اليمين", reading="إبراهيم",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR09", row="A537-L01", column="أقصى اليسار", reading="إبراهيم",
+             candidate="", note=SAMPLE_NOTE),
     ]
     data["claims"].append([
         "C91", "الأسماء والدفاتر", "٩٤٣هـ / ١٥٣٦م",
         "دليل الأسطر الاسمية في صور تحرير أريحا",
-        "عُيّنت ٢٣ مجموعة أفقية في ص٥٣٥، و٢٥ في ص٥٣٦، و٧ في ص٥٣٧. يحدد الدليل نصف الصورة وموضع السطر التقريبي، مع أربع قراءات أولية لأسماء منفردة. يحتاج ربط القائمة بالأصل وقراءة الآباء وعلامات القيد إلى مقابلة مستقلة.",
+        "عُيّنت ٢٣ مجموعة أفقية في ص٥٣٥، و٢٥ في ص٥٣٦، و٧ في ص٥٣٧. يحدد الدليل نصف الصورة وموضع السطر التقريبي، مع تسع قراءات أولية لأسماء منفردة. يحتاج ربط القائمة بالأصل وقراءة الآباء وعلامات القيد إلى مقابلة مستقلة.",
         "verified", "S03 S01",
     ])
 
@@ -67,8 +79,11 @@ def render_register_positions(ctx):
         + refs("S03 S01"),
     )
     content += table(["قراءة أولية للاسم", "صفحة وسطر", "موضع الكتابة", "المقابلة"],
-                     sample_rows, "أربع قراءات أولية من الصور")
-    content += '<div class="action-row">' + link("td397-rows.csv", "تنزيل دليل الأسطر CSV", "button") + "</div>"
+                     sample_rows, "قراءات أولية من الصور")
+    content += (
+        '<div class="action-row">' + link("td397-rows.csv", "تنزيل دليل الأسطر CSV", "button")
+        + " " + link("td397-readings.csv", "تنزيل القراءات الأولية CSV", "button") + "</div>"
+    )
 
     for page, pdf, side, quarter, _, centers in FOLIOS:
         page_rows = [

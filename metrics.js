@@ -67,7 +67,7 @@
    const a=e.target.closest("a,button");if(!a)return;
    if(a.id==="exportFiltered")emit("ariha_download",{resource_id:document.body.dataset.page});
    if(a.tagName!=="A")return;
-   const raw=a.getAttribute("href")||"",r=raw.match(/sources\.html#(S\d{2})$/),g=raw.match(/research\.html#(G\d{2})$/);
+   const raw=a.getAttribute("href")||"",r=raw.match(/sources\.html#(S\d{2,})$/),g=raw.match(/research\.html#(G\d{2})$/);
    if(r)emit("ariha_reference_open",{resource_id:r[1]});
    if(g)emit("ariha_gap_interest",{gap_id:g[1],interest_action:"follow_link"});
    if(a.dataset.external){const id=a.closest("[id^='S']")?.id;if(id&&D.sources.some(s=>s.id===id))emit("ariha_resource_click",{resource_id:id})}

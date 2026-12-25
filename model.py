@@ -331,3 +331,23 @@ d["releases"].append(dict(
         "توثيق حصة بلدية أريحا في قرار ١٩٣٤، وإعلان انتهاء صيانة محور اللاذقية–أريحا في ٢٠٢٦.",
     ],
 ))
+
+from edition_research import add_edition_research
+
+add_edition_research(d, date)
+version = d["version"] = "3.9.6"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "توثيق زيارة وادينغتون إلى مدافن أريحا ومقابلة نشر نقش المدفن مع قراءة برنتس.",
+        "إضافة وصف بسرفوث عند ياقوت وقراءة محرري وثائق حلب لمراسلات أريحا سنة ١٨٦٧.",
+        "ربط خمس قراءات أولية جديدة بمواضعها في تحرير ١٥٣٦ وإتاحة تنزيل القراءات التسع.",
+        "مقابلة رقم سكان ريحا بفهرس طبعة موراي الأولى سنة ١٨٥٨، وتوثيق ذكر أريحا في تقرير استجابة الزلزال.",
+    ],
+))

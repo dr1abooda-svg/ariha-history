@@ -98,7 +98,7 @@ def render_witnesses(heading, section, sources, refs, link, ext, copybtn, escape
         panels = []
         for source_id, locator, status, text, limit in case["sides"]:
             source = sources[source_id]
-            url = source.get("direct") or source["url"]
+            url = case.get("direct", {}).get(source_id) or source.get("direct") or source["url"]
             citation = f'{source["title"]}، {locator}، {url}، {status}، {archive_url}witnesses.html#{case["id"]}'
             panels.append(
                 f'<article class="card witness-panel"><h3>{escape(source["title"])}</h3>'
