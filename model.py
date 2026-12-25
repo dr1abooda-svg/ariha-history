@@ -265,3 +265,24 @@ d["releases"].append(dict(
         "قراءة تقسيم سنة ١٥٢٢ في مقالة تشاكار وخريطة محرري دفتر ٣٩٧، وتحديث توثيق صون جبل الزاوية في ٢٠٢٦.",
     ],
 ))
+
+from place_research import add_place_research
+
+add_place_research(d, date)
+version = d["version"] = "3.9.3"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "توثيق تأريخ منشأة نبع كفرلاتا في دراسة النقش، ومقابلته بتقرير بتلر المعماري.",
+        "قراءة مجمل ١٥٣٠ ومقابلة أسماء اثني عشر موضعًا بين تحرير ١٥٣٦ وعوارض ١٦١٦ وسالنامة ١٣٢٦هـ.",
+        "تعيين إحالة حجة وقف المؤيد شيخ، وإضافة قراءة دوسو للمسالك وريحا والروج.",
+        "توثيق مسح أضرار آثار البارة سنة ٢٠٢٣ وتحديث عرض نتائج السالنامات من صفحاتها المصوّرة.",
+    ],
+))

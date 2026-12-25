@@ -58,7 +58,7 @@ for(const record of d.articles){
  assert.ok(index.some(r=>r.kind==="articles"&&r.id===record.id&&r.href==="history.html#"+record.id));
  assert.ok(record.text.every(([,refs])=>refs.split(" ").every(id=>idsBy.sources.has(id))));
 }
-for(let i=1;i<=14;i++){
+for(let i=1;i<=15;i++){
  const id="A"+String(i).padStart(2,"0");
  assert.equal(search(id,index)[0].href,"archive-access.html#"+id);
 }
@@ -71,7 +71,7 @@ assert.ok(correctionPage.includes("form-action &apos;none&apos;"));
 assert.ok(correctionPage.includes("connect-src &apos;none&apos;"));
 assert.ok(correctionPage.includes("site.js?v="));
 assert.doesNotMatch(correctionPage,/\/issues\/new|metrics\.js|cloudflareinsights\.com|private-contribute\.html/);
-console.log("PASS: five research articles, source references, fourteen access cards and saved editorial reviews");
+console.log("PASS: five research articles, source references, fifteen access cards and saved editorial reviews");
 
 const {readPeriod,matchesPeriod,appendPeriod}=require("./period-filter");
 const event=id=>d.timeline.find(t=>t.id===id);
@@ -150,7 +150,7 @@ assert.equal(d.timeline.find(item=>item.id==="T48").places,"L14");
 assert.equal(d.timeline.find(item=>item.id==="T51").places,"L01");
 assert.ok(d.comparisons.find(c=>c.id==="W02").sides.every(([id])=>["S62","S63"].includes(id)));
 assert.deepEqual(Object.fromEntries(d.articles.map(a=>[a.id,a.refs.split(" ").filter(id=>Number(id.slice(1))>=59)])),{
- ancient:["S59","S68","S72","S71"],medieval:["S60","S69","S72","S71"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75"],modern:["S64","S61","S71"],contemporary:["S65","S70","S77"]
+ ancient:["S59","S68","S72","S71","S79","S80"],medieval:["S60","S69","S72","S71","S81","S79"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78"],modern:["S64","S61","S71","S80","S81"],contemporary:["S65","S70","S77","S82"]
 });
 assert.equal(d.gaps.find(gap=>gap.id==="G02").status,"located");
 assert.equal(d.gaps.find(gap=>gap.id==="G16").status,"resolved");
@@ -165,6 +165,11 @@ assert.equal(d.timeline.find(record=>record.id==="T53").places,"");
 assert.equal(d.timeline.find(record=>record.id==="T56").period,"٣١ آب ١٨٤٦");
 assert.match(d.claims.find(record=>record[0]==="C28")[4],/٢٧.*١٧.*١٩/);
 assert.match(d.evidence.find(record=>record.id==="D05").url, /fileId=135#page=153$/);
+assert.equal(d.placeCollations.length,12);
+assert.equal(search("Q01",index)[0].href,"evidence.html#Q01");
+assert.deepEqual(Array.from(d.placeCollations[0].witnesses,witness=>witness[1].split("#page=")[1]),["352","31","309"]);
+assert.equal(d.placeCollations.find(record=>record.id==="Q09").witnesses[1],null);
+assert.equal(d.archives.find(record=>record.id==="td998").originalReviewed,false);
 console.log("PASS: recent education and judiciary reports retain their geographic scope");
 console.log("PASS: 2004 census is sourced by administrative scope and the 1906 guide is dated by publication");
 console.log("PASS: all five period articles link to the collated source records and retain the geographic scope");
