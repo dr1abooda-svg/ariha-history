@@ -37,12 +37,12 @@ console.log('PASS: dataset counts, 5 normalization pairs, gap links, duplicate n
 
 assert.equal(d.evidence.length,12);assert.equal(d.villages.length,11);assert.equal(d.farms.length,14);assert.equal(d.villages.reduce((s,r)=>s+r.households,0),397);assert.equal(d.villages.reduce((s,r)=>s+(r.bachelors??0),0),46);assert.equal(d.villages.reduce((s,r)=>s+r.imams,0),13);assert.equal(d.villages.find(r=>r.id==='V04').bachelors,null);assert.ok(d.evidence.every(r=>r.refs.split(' ').every(id=>idsBy.sources.has(id))));assert.equal(d.claims.find(c=>c[0]==='C22')[5],'verified');assert.ok(ids('بسرفوث').includes('F04'));assert.ok(ids('كفرلاتا').includes('V09'));assert.ok(ids('D09').startsWith('D09'));assert.equal(parse(header+'G16,no_results,2,ariha_search,3.2\n',false,'3.2').total,2);console.log('PASS: evidence catalog, village and farm extraction, total counts, search, source references and 3.2 measurements');
 
-assert.equal(d.latePeople.length,22);assert.equal(d.lateRecords.length,10);assert.equal(d.lateRelations.length,4);assert.equal(d.lateStats.length,6);
+assert.equal(d.latePeople.length,23);assert.equal(d.lateRecords.length,11);assert.equal(d.lateRelations.length,4);assert.equal(d.lateStats.length,10);
 assert.ok(d.latePeople.every(p=>d.lateRecords.some(r=>r.id===p.record)&&p.refs.split(' ').every(id=>idsBy.sources.has(id))));
 assert.ok(d.lateRelations.every(rel=>[rel.parent,rel.child].every(id=>d.latePeople.some(p=>p.id===id&&p.record===rel.record))));
 assert.ok(d.latePeople.find(p=>p.id==="P05").scope.includes("غير مثبتة"));
 assert.equal(d.latePeople.find(p=>p.id==="P17").name,"الحاج محمد آغا");
-assert.equal(d.latePeople.find(p=>p.id==="P21").refs,"S62 S63");
+assert.equal(d.latePeople.find(p=>p.id==="P21").refs,"S62 S66 S63");
 assert.match(d.latePeople.find(p=>p.id==="P21").name,/^محمد نوري/);
 assert.equal(d.latePeople.find(p=>p.id==="P22").role,"مدير الناحية");
 assert.ok(d.lateStats.some(r=>r.record==="R09"&&r.scope==="بلدة أريحا"&&r.value.includes("4,670")));
@@ -101,7 +101,7 @@ assert.equal(d.relationships.find(r=>r.id==="K06").level,"pending");
 console.log("PASS: filtered Arabic search, separate suggestions and evidence-linked relationships");
 
 const witnesses=fs.readFileSync("witnesses.html","utf8");
-assert.equal(d.comparisons.length,4);
+assert.equal(d.comparisons.length,5);
 for(const comparison of d.comparisons){
  assert.equal(comparison.sides.length,2);
  assert.ok(comparison.sides.every(([id,locator,status])=>idsBy.sources.has(id)&&locator&&status));
@@ -150,8 +150,18 @@ assert.equal(d.timeline.find(item=>item.id==="T48").places,"L14");
 assert.equal(d.timeline.find(item=>item.id==="T51").places,"L01");
 assert.ok(d.comparisons.find(c=>c.id==="W02").sides.every(([id])=>["S62","S63"].includes(id)));
 assert.deepEqual(Object.fromEntries(d.articles.map(a=>[a.id,a.refs.split(" ").filter(id=>Number(id.slice(1))>=59)])),{
- ancient:["S59"],medieval:["S60"],ottoman:["S61","S62","S63"],modern:["S64","S61"],contemporary:["S65"]
+ ancient:["S59","S68"],medieval:["S60","S69"],ottoman:["S61","S62","S63","S66","S67"],modern:["S64","S61"],contemporary:["S65","S70"]
 });
+assert.equal(d.gaps.find(gap=>gap.id==="G02").status,"located");
+assert.equal(d.gaps.find(gap=>gap.id==="G16").status,"resolved");
+assert.equal(d.gaps.filter(gap=>gap.status!=="resolved").length,15);
+assert.equal(d.sources.find(source=>source.id==="S03").direct,"https://www.devletarsivleri.gov.tr/cdn?fileId=136#page=151");
+assert.equal(d.evidence.find(record=>record.id==="D09").state,"linked-scan");
+assert.deepEqual(Array.from(d.lateStats.filter(record=>record.record==="R10"),record=>record.value),[
+ "7 محلات؛ 862 خانة؛ 4,868 نسمة","6 محلات","59 قرية"
+]);
+assert.equal(d.candidates.filter(record=>record.originalReviewed).length,0);
+assert.equal(d.timeline.find(record=>record.id==="T53").places,"");
 console.log("PASS: recent education and judiciary reports retain their geographic scope");
 console.log("PASS: 2004 census is sourced by administrative scope and the 1906 guide is dated by publication");
 console.log("PASS: all five period articles link to the collated source records and retain the geographic scope");

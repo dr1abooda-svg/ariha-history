@@ -221,3 +221,27 @@ d['releases'].append(dict(
         'بيان الفرق الحسابي في سطر زيت ريحا مع حفظ المبلغ كما طُبع في التحرير.',
     ],
 ))
+
+from facsimile_research import add_facsimile_research
+
+add_facsimile_research(d, date)
+version = d["version"] = "3.9.1"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    latePeople=len(d["latePeople"]),
+    lateRecords=len(d["lateRecords"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "فتح الجزء المصوّر من تحرير حلب ٣٩٧ وتعيين مواضع أريحا وجبل بني عليم والوقف والزيت.",
+        "مقابلة صورتَي سالنامة ١٣١٤ و١٣٢٦هـ وحسم مصدر الأرقام السكانية والإدارية المنشورة.",
+        "توثيق اختلاف عدد المحلات بين الوصف والفهرس في ١٣٢٦هـ وتصحيح قراءة عدد الحمامات.",
+        "إضافة شواهد من سرجيلا وتراجم حمل بن سعدانة ووصف مياه ريحا وذاكرة المدينة في ٢٠٢٦.",
+    ],
+))

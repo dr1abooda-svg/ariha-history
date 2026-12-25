@@ -3,7 +3,9 @@
 
 ISAM = "https://isamveri.org/salname/sayilar.php?sidno=D02458"
 SAL1313 = "https://isamveri.org/pdfsal/indir.php?kodno=D02458131300000023"
+SAL1314 = "https://isamveri.org/pdfsal/indir.php?kodno=D02458131400000024"
 SAL1315 = "https://isamveri.org/pdfsal/indir.php?kodno=D02458131500000025"
+SAL1326 = "https://isamveri.org/pdfsal/indir.php?kodno=D02458132600000035"
 
 
 def apply_yearbook_evidence(data):
