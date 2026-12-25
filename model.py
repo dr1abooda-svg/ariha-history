@@ -659,3 +659,24 @@ d["releases"].append(dict(
         "توثيق وصف زيارة كفر نجد سنة ١٩٨٠ وتصريح عن حفر آبار أريحا وتضرر شبكة نحلة سنة ٢٠٢٣.",
     ],
 ))
+
+from waterworks_and_court_research import add_waterworks_and_court_research
+
+add_waterworks_and_court_research(d, date)
+version = d["version"] = "3.9.21"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "مقابلة مخطط حمّام سرجيلا وصورة فسيفسائه وتأريخها، وإضافة وصف سبط ابن العجمي لمنشأة إصطمك المائية.",
+        "إضافة بطاقتي قسطل آل الغادري والقسطل الفوقاني وفق وصف محلي منشور، ومقابلة موقع الحمّام الصغير مع خبر إعادة تشغيله.",
+        "تعيين مشروع سجلات حلب في دمشق بوصفه مسارًا لطلب صورة الحكم ١٩١ ورقم حفظ دفتره.",
+        "توثيق أعمال التوسعة وفتح مقطع إدلب–المسطومة المؤقت ضمن مسار طريق أريحا.",
+    ],
+))
