@@ -1007,3 +1007,27 @@ d["releases"].append(dict(
         "توثيق ورود دائرة أريحا في خطة إنشاء محطات الأرشفة العقارية في كانون الأول ٢٠٢٦.",
     ],
 ))
+
+from objects_maps_and_appointments import add_objects_maps_and_appointments
+
+add_objects_maps_and_appointments(d, date)
+version = d["version"] = "3.9.36"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    changes=[
+        "مقابلة نقشي كأس وصحن ريحا مع بطاقتَي دمبارتون أوكس، وتوثيق اختلاف قراءة اسم القلعة في خبر ١١١٩م.",
+        "تعيين إحالة اسم أشنان في تحرير ٩٣، وإضافة رقمَي ملفَّي انتقال مديرين من أريحا وإليها في ١٩٠٨ و١٩١٧.",
+        "قراءة اسم عين لاروز على لوحة اللاذقية–حماة وتعيين أرقام أوراق أدق للمقابلة.",
+        "توثيق افتتاح مركز غسيل الكلى في أريحا في ١٧ آب ٢٠٢٦.",
+    ],
+))

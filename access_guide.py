@@ -14,6 +14,7 @@ from library_and_place_research import LIBRARY_SUMMARY, MAARIF_REFS, MAARIF_WITN
 from maps_and_administration_sources import add_access_cards
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
 from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILDIRIM_CATALOG
+from objects_maps_and_appointments import EFE, HAMA_MAP, MAP_IDLIB, MAP_INDEX, MAP_MAARRET
 from parallel_registers_and_heritage import ABBREVIATED_LOCATORS, KAZCI, KKA3, KKA3_CODE, SUMMARY_279, SUMMARY_422, SUMMARY_PERIOD, TKGM_FOLIOS
 from place_research import WAQF
 from register_and_monument_research import CAKAR, OZTURK_CENSUS
@@ -37,7 +38,7 @@ TTK='https://kutuphane.ttk.gov.tr/details?id=573000'
 NDL='https://ndlsearch.ndl.go.jp/en/books/R100000002-Ia1000030847'
 TUNIS='https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5789170'
 IFPO='https://www.ifporient.org/ressources/mediatheque-ifpo/bibliotheque-damas/'
-types={'population':'دفاتر النفوس والإحصاء','tahrir':'دفاتر التحرير','court':'المحاكم الشرعية والقضاء','petition':'عرائض وأوامر ووثائق إدارية','yearbook':'السالنامات والمطبوعات الرسمية','education':'المعارف والمكتبات','waqf':'حجج الأوقاف'}
+types={'population':'دفاتر النفوس والإحصاء','tahrir':'دفاتر التحرير','court':'المحاكم الشرعية والقضاء','petition':'عرائض وأوامر ووثائق إدارية','yearbook':'السالنامات والمطبوعات الرسمية','education':'المعارف والمكتبات','waqf':'حجج الأوقاف','map':'خرائط تاريخية'}
 states={'original':'نسخة مصورة أو مجموعة رقمية','text':'نص منشور أو دراسة متاحة','catalog':'فهرس أو رقم حفظ مثبت بالإحالة','lead':'خيط بحث؛ الصلة تحتاج تأكيدًا'}
 priorities={'1':'عاجلة — لسد فجوة اسمية','2':'مهمة — لتوسيع التسلسل','3':'استكشافية — للتحقق من الصلة'}
 # Each card records the extent of source access and verification.
@@ -94,6 +95,31 @@ records.append(record(
     [(COURT+'#page=13','المقتطف المنشور'),(GUIDE,'فهرس دفاتر الأحكام'),(BOA,'طلب صورة الصفحة')],
     'S313 S153', ['G04','G06'], [('archives.html#halep-ahkam-1','بطاقة الدفتر'),('late-ottoman.html#R50','بطاقة العريضة')],
 ))
+records.extend([
+    record(
+        "A34", "خرائط إدلب ومعرة النعمان وعين لاروز", "١٩٤٣–١٩٤٥م، أوراق المقارنة", "map", "catalog", "2",
+        "مكتبة كلية الآداب في جامعة طوكيو، ومعهد الاقتصادات النامية في اليابان",
+        "NI 37 XIX 4c (35-D-8)؛ NI 37 XIX 4a (35-C-8)؛ JETRO 5-011-AM-1",
+        "تفهرس المكتبة ورقتَي إدلب لعام ١٩٤٤ ومعرة النعمان لعام ١٩٤٥. وتظهر صيغة عين لاروز في لوحة اللاذقية–حماة المتاحة لعام ١٩٤٣.",
+        "معاينة الورقتين الأدق وخريطة ١٩٣٤ التي ذكرها ديشان قيد البحث.",
+        "اطلب صور الورقتين كاملتين مع مفتاح الرموز ودليل الأوراق المجاورة. قابل رسم عين لاروز والبارة والطرق بلوحة ١٩٤٣، واطلب من الحافظ بيان طبعات المسح السابقة.",
+        [(MAP_IDLIB,"بطاقة ورقة إدلب"),(MAP_MAARRET,"بطاقة ورقة معرة النعمان"),
+         (MAP_INDEX,"فهرس أوراق السلسلة"),(HAMA_MAP,"لوحة اللاذقية–حماة ١٩٤٣")],
+        "S331 S332 S325", ["G15"], [("evidence.html#D85","موضع الاسم على لوحة ١٩٤٣"),
+                                    ("witnesses.html#W56","مقابلة الخريطة بالنص")],
+    ),
+    record(
+        "A35", "قرارا انتقال مديرَي أريحا في ١٩٠٨ و١٩١٧", "١٩٠٨ و١٩١٧م", "petition", "text", "2",
+        "الأرشيف العثماني في إسطنبول، وفق إحالات أيدن إفه",
+        "BOA DH.MKT 1297/31؛ BOA İ.DUİT 45/108",
+        "تعيّن رقم ملف تبادل الوظيفة بين المديرين في ١٩٠٨، ورقم ملف انتقال نافع أفندي من أريحا في ١٩١٧.",
+        "مضمون القرارين مستفاد من الدراسة. تاريخ المباشرة وبيانات كل مدير تحتاج إلى صور الأصول.",
+        "اطلب صورة القرارين وأي معاملة مرفقة عن مباشرة الوظيفة. ابحث عن دفتر أحوال يميز الرجلين المسمَّيَين إبراهيم أدهم.",
+        [(EFE+"#page=19","الدراسة وحواشي الأرشيف"),(BOA,"طلب صور القرارين")],
+        "S333 S334", ["G06"], [("late-ottoman.html#R55","تبادل المديرين"),
+                              ("late-ottoman.html#R56","انتقال نافع أفندي")],
+    ),
+])
 yearbook_access = next(entry for entry in records if entry["id"] == "A10")
 yearbook_access["known"] += " تثبت صفحة العنوان أن ذكر موسى فهمي أفندي في العدد ٢٧ سنة ١٣١٧هـ. تطابق صفحاته المقروءة في قسم إدلب الصفحات المقابلة في ملفين موسومين ١٣١٢ و١٣١٦هـ. وفي العدد ٢٨ سنة ١٣١٨هـ يرد عز الدين أفندي مديرًا للناحية."
 yearbook_access["links"].extend([
@@ -109,12 +135,14 @@ yearbook_access["refs"] += " S314 S319 S320 S321"
 tahrir_access = next(entry for entry in records if entry["id"] == "A14")
 tahrir_access["known"] += " يعيّن تفريغ إجمال حلب ١٢٥ ص١٠٢–١٠٣ لقيدي تيمار جبل بني عليم."
 tahrir_access["known"] += " تحيل حاشية بسرفوث إلى ص٨٧٥ من ١٠٤٠، وتحيل حاشية انتاف إلى ص٤١١ من ٤٥٤ وص٤٧٧ من ٤٩٣."
+tahrir_access["known"] += " وتحيل حاشية قيد أشنان إلى ص٥٧٨ من تحرير ٩٣."
 tahrir_access["links"].extend([
     (TD125 + "#page=126", "إجمال حلب ١٢٥ · التفريغ"),
+    (TD397 + "#page=351", "تحرير ٣٩٧ · حاشية قيد أشنان"),
     (TD397 + "#page=352", "تحرير ٣٩٧ · حاشيتا بسرفوث وانتاف"),
 ])
 tahrir_access["related"].append(("archives.html#td125", "بطاقة إجمال ١٢٥"))
-tahrir_access["refs"] += " S312 S324"
+tahrir_access["refs"] += " S312 S324 S330"
 records[0]["links"].append((YILDIRIM_CATALOG, "رقم الرسالة وفهرسها 460618"))
 records[0]["known"] += " وتحيل الأطروحة إلى ص١٢٦ من سجل عينتاب الشرعي ١٤٤ لأمر بدء تعداد حلب وتوابعها."
 records[0]["known"] += " ويقابل نقل قازجي ص١٠٧ و١٠٨ من دفتر ٣٧٢٤ في قسم عينتاب؛ صفحات أريحا تحتاج تعيينًا."
@@ -197,4 +225,4 @@ def export():
  with open('archive-access.csv','w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f,lineterminator='\n')
   w.writerow(['معرف','العنوان','الفترة','نوع المادة','حالة الوصول','الأولوية','الحافظ / المسار','رقم الحفظ','المعروف','القيد','الطلب','الروابط','المصادر','الفجوات','تاريخ التحديث'])
-  for r in records:w.writerow([r['id'],r['title'],r['period'],types[r['kind']],states[r['state']],priorities[r['priority']],r['holder'],r['code'],r['known'],r['limit'],r['request'],' | '.join(l+': '+u for u,l in r['links']),r['refs'],' '.join(r['gaps']),'2026-12-25' if r['id'] in ('A01','A02','A04','A05','A08','A10','A11','A12','A14','A15','A16','A17','A18','A19','A20','A21','A22','A23','A24','A30','A31','A32','A33') else '2026-12-23'])
+  for r in records:w.writerow([r['id'],r['title'],r['period'],types[r['kind']],states[r['state']],priorities[r['priority']],r['holder'],r['code'],r['known'],r['limit'],r['request'],' | '.join(l+': '+u for u,l in r['links']),r['refs'],' '.join(r['gaps']),'2026-12-25' if r['id'] in ('A01','A02','A04','A05','A08','A10','A11','A12','A14','A15','A16','A17','A18','A19','A20','A21','A22','A23','A24','A30','A31','A32','A33','A34','A35') else '2026-12-23'])
