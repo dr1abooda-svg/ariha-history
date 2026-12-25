@@ -162,3 +162,20 @@ d['releases'].append(dict(
         'إضافة خبرين عن التعليم والقضاء في ٢٠٢٦ مع تمييز المدينة عن منطقة الخدمات التعليمية.',
     ],
 ))
+
+from population_evidence import add_population_evidence
+
+add_population_evidence(d, date)
+version = d['version'] = '3.8.2'
+sources = {source['id']: source for source in d['sources']}
+claims = {claim[0]: claim for claim in d['claims']}
+d['releases'].append(dict(
+    d['releases'][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    changes=[
+        'توثيق نتائج تعداد ٢٠٠٤ للمدينة والناحية والمنطقة في جداول المكتب المركزي للإحصاء وإغلاق سؤال التعداد.',
+        'تعيين ص٣٧٢ من دليل بيدكر المنشور في ١٩٠٦ مصدرًا لتقدير سكان ريحا، مع بقاء سنة الرصد مفتوحة.',
+    ],
+))
