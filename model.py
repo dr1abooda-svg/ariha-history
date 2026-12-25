@@ -436,3 +436,26 @@ d["releases"].append(dict(
         "نشر صورة مئذنة كفرلاتا ومقبرتها سنة ١٩٤٠، وإضافة صف أريحا في تقييم المياه بعد زلزال ٢٠٢٣.",
     ],
 ))
+
+from place_name_and_waqf_research import add_place_name_and_waqf_research
+
+add_place_name_and_waqf_research(d, date)
+version = d["version"] = "3.9.11"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    evidenceRecords=len(d["evidence"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "مقابلة أصل اسم جبل بني عليم بين ترجمة ابن سعد ونصوص ابن العديم والتحرير والغزي.",
+        "تعيين صف إيراد جامع المؤيد في جدول الأوقاف ومواضع ريحا في فهرس KKA 556.",
+        "إضافة مخطط تنقيب تل المسطومة ووصف منشأة الماء في إصطمك على بطاقة جغرافية واحدة.",
+        "قراءة ريحا في خريطة أروسمث المنشورة سنة ١٨١٥، وإضافة شاهد حديث عن أريحا في آذار ١٩٢١.",
+        "توثيق ذكر تين أريحا وجبل الزاوية في معرض دمشق وإجراء بلدي لتنظيم سوق أريحا سنة ٢٠٢٥.",
+    ],
+))
