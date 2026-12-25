@@ -637,3 +637,25 @@ d["releases"].append(dict(
         "مقارنة حواصل الزيت في خمسة أسطر من تحرير حلب مع حاصل ريحا، وتوثيق تصريح عن توقف خط سيجر سنة ٢٠١٦.",
     ],
 ))
+
+from nahla_waqf_and_toponyms import add_nahla_waqf_and_toponyms
+
+add_nahla_waqf_and_toponyms(d, date)
+version = d["version"] = "3.9.20"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    latePeople=len(d["latePeople"]),
+    lateRecords=len(d["lateRecords"]),
+    changes=[
+        "مقابلة تعيين معر تاريخ في دراسة فيسل المصورة، وإضافة شواهده عن كفر نجد مع وصف ياقوت للعين الجارية.",
+        "توثيق ثلاثة أجيال من النحلاويين الريحاويين، وتعيين وقفَي يحيى وابنه موسى على زاوية أبي درجين في حلب.",
+        "إضافة شاهدَي ابن محفوظ والصيرفي، وتعيين موضع أمر تعداد حلب في سجل عينتاب ١٤٤، ص١٢٦.",
+        "توثيق وصف زيارة كفر نجد سنة ١٩٨٠ وتصريح عن حفر آبار أريحا وتضرر شبكة نحلة سنة ٢٠٢٣.",
+    ],
+))
