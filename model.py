@@ -868,3 +868,26 @@ d["releases"].append(dict(
         "إضافة رصد البارة وسرجيلا في تقرير حالة الصون لعام ٢٠١٣.",
     ],
 ))
+
+from maps_and_administration_sources import add_maps_and_administration_sources
+
+add_maps_and_administration_sources(d, date)
+version = d["version"] = "3.9.30"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    changes=[
+        "قراءة صفحة طوران في مسح تشالنكو وتعيين مرجع نقش مسجد خرابات عنكور في البارة.",
+        "تعيين ص٣٣ في إجمال حلب ٥٤٤ لقيد ريحا، وإضافة أرقام مراسلات إفتاء إدلب وراتب محمد نوري أفندي.",
+        "ربط صور نقوش الجامع الكبير بمواضعها وإضافة نقش التجديد المؤرخ في ١٣٤٥هـ.",
+        "توثيق نطاق الإيقاف المعلن للأحوال المدنية في إدلب وريفها واستئناف الخدمة في أريحا عام ٢٠٢٥.",
+    ],
+))
