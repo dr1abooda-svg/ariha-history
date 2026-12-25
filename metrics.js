@@ -1,6 +1,6 @@
 /* Consent-first aggregate measurement. Never transmit the raw query or contribution draft. */
 (()=>{"use strict";
- const M="G-MDC8KJC06R",KEY="ariha-analytics-consent-v2",VERSION="3.4";
+ const M="G-MDC8KJC06R",KEY="ariha-analytics-consent-v2",VERSION=window.ARIHA.data.version;
  const $=id=>document.getElementById(id),N=window.ArihaSearch.normalize,D=window.ARIHA.data;
  const production=location.hostname==="dr1abooda-svg.github.io"&&location.pathname.startsWith("/ariha-history/");
  let allowed=false, loaded=false, pref=null;

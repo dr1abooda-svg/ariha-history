@@ -35,6 +35,13 @@ def searchbox(id,label,ph='اسم أو رقم أو كلمة'):
  return f'<label class="search-field">{e(label)}<input id="{id}" type="search" autocomplete="off" placeholder="{e(ph)}"></label>'
 def controls(scope,extra='',desc=''):
  return f'<form class="filters" id="filterForm" data-scope="{scope}">'+searchbox('filterQ','بحث في هذا القسم')+extra+'<div class="buttons"><button type="submit" class="primary">بحث</button><button type="button" id="resetFilters">مسح الفلاتر</button><button type="button" id="exportFiltered">CSV مطابق للتصفية</button></div></form><p id="filterCount" class="status" role="status"></p>'+ (f'<p class="muted">{e(desc)}</p>' if desc else '')
+def period_controls():
+ return ('<fieldset class="period-fields"><legend>التصفية بالسنوات الميلادية</legend>'
+         '<label>من سنة<input id="periodFrom" inputmode="numeric" maxlength="4" size="6"></label>'
+         '<label>إلى سنة<input id="periodTo" inputmode="numeric" maxlength="4" size="6"></label>'
+         '<label class="check"><input type="checkbox" id="periodUndated">بلا مدى ميلادي محدد</label>'
+         '<p id="periodError" class="muted" role="status"></p></fieldset>')
+
 def attrs(kind,txt,values={}):
  return f'data-entry="{kind}" data-search="{e(txt)}" '+' '.join(f'data-{k}="{e(v)}"' for k,v in values.items())
 def table(headers,rows,caption):
@@ -50,7 +57,7 @@ def page(path,title,desc,body,navkey=None,tracked=True,exclude=False):
  menu=''.join(f'<a href="{p}"'+(' aria-current="page"' if p==(navkey or path) else '')+f'>{label}</a>' for p,label in nav)
  verification='<meta name="google-site-verification" content="D7kgadDrrdnB3zpKI3mFbXgS_pk0qoxIMCq4gVQQ17U">' if path=='index.html' else ''
  data=('<script defer src="catalog-data.js?v={version}"></script>'+('<script defer src="catalog-index.js?v={version}"></script>' if path=='index.html' else '')+'<script defer src="search-core.js?v={version}"></script><script defer src="site.js?v={version}"></script>') if tracked else '<script defer src="report.js?v={version}"></script>'
- data+=('<script defer src="atlas.js?v={version}"></script>' if path in ['map.html','timeline.html'] else '')
+ data+=('<script defer src="period-filter.js?v={version}"></script><script defer src="atlas.js?v={version}"></script>' if path in ['map.html','timeline.html'] else '')
  metrics='<script defer src="metrics.js?v={version}"></script>' if tracked else ''
  # Cloudflare remains independent per user's request. No beacon or Google tag on report.
  cf="""<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"0b0995cf94fd4c479b79a5e76665ea95"}'></script>""" if tracked else ''
@@ -200,8 +207,8 @@ body+='<form class="panel contribution" id="contribution"><label>معرّف ال
 page('contribute.html','المساهمة والتصحيح','إعداد مسودة تصحيح مرتبطة بمعرّف المصدر دون إرسال تلقائي أو كشف معلومات خاصة.',body)
 # operator report static no network
 body=heading('تقرير الاهتمامات المحلي','أداة للمشغل. اقرأ تقارير CSV المجمعة لفترات متساوية في متصفحك. لا تُرسل الملفات ولا تخزنها الأداة.')
-body+=notice('صيغة التقرير','استخدم تقرير GA4 بعد اختيار الحدث ariha_search وتحديد إصدار القياس 3.4 أو 3.3 أو 3.2 أو 3.1 أو 3.0. اختر الإصدار نفسه للفترتين. الأعمدة المطلوبة: Gap ID, Result state, Event count, Event name, Index version. يمكن استيراد CSV مُصفّى دون العمودين الأخيرين فقط مع الإقرار اليدوي. لا يُحتسب غياب صف كصفر.')
-body+='<div class="filters"><label>إصدار القياس<select id="reportVersion"><option value="3.4">3.4</option><option value="3.3">3.3</option><option value="3.2">3.2</option><option value="3.1">3.1</option><option value="3.0">3.0</option></select></label><label>الفترة الحالية<input type="file" id="currentFile" accept=".csv,text/csv"></label><label>الفترة السابقة<input type="file" id="previousFile" accept=".csv,text/csv"></label><label class="check"><input type="checkbox" id="ack">أؤكد تصفية الملفين إلى ariha_search وإصدار القياس المحدد وأن الفترتين متساويتان إن وُجدتا</label><button type="button" id="runReport" class="primary">تحليل محلي</button></div><p id="reportStatus" role="status"></p><div id="reportResult"></div>'
+body+=notice('صيغة التقرير','استخدم تقرير GA4 بعد اختيار الحدث ariha_search وتحديد إصدار القياس المطابق لتاريخ التقرير. اختر الإصدار نفسه للفترتين. الأعمدة المطلوبة: Gap ID, Result state, Event count, Event name, Index version. يمكن استيراد CSV مُصفّى دون العمودين الأخيرين فقط مع الإقرار اليدوي. لا يُحتسب غياب صف كصفر.')
+body+='<div class="filters">'+select('reportVersion','إصدار القياس',[(r['version'],r['version']) for r in reversed(d['releases'])],False)+'<label>الفترة الحالية<input type="file" id="currentFile" accept=".csv,text/csv"></label><label>الفترة السابقة<input type="file" id="previousFile" accept=".csv,text/csv"></label><label class="check"><input type="checkbox" id="ack">أؤكد تصفية الملفين إلى ariha_search وإصدار القياس المحدد وأن الفترتين متساويتان إن وُجدتا</label><button type="button" id="runReport" class="primary">تحليل محلي</button></div><p id="reportStatus" role="status"></p><div id="reportResult"></div>'
 page('operator.html','تقرير الاهتمامات المحلي','أداة محلية لتحليل تقارير البحث المجمعة، دون متتبعات أو إرسال ملفات.',body,tracked=False,exclude=True)
 # static search records and data for on-page actions. No raw input retained.
 # Historical atlas. A coordinate grid (not a historical basemap); labels are local and no tiles are loaded.
@@ -209,8 +216,8 @@ kinds=d['placeKinds']; places=d['places']; chronology=d['timeline']
 mapbody=heading('الخريطة التاريخية','استكشف أريحا وجبل الزاوية والقرى المحيطة، وتتبّع الشواهد من كل موضع إلى دفتره ومصدره.')
 mapbody+=notice('حدود الخريطة','نقاط جغرافية حديثة من معاجم منشورة ومركز التراث العالمي، مع طبقة إحالات تاريخية. لا ترسم الخريطة حدود القرن السادس عشر ولا تدّعي أن النقاط هي مواقع المحلات أو الأبنية القديمة. جميع المواقع غير المحددة مدرجة دون علامة.')
 mapbody+=notice('خرائط تاريخية مرتبطة','اطلع على الخرائط الأصلية لدى الحافظ وإعادة البناء الإدارية من طبعة 2010. الخريطة التفاعلية أدناه لا تضع هذه الخرائط فوق إحداثيات اليوم. '+link('evidence.html','مكتبة الوثائق والخرائط','button'))
-mapbody+='<div class="action-row">'+link('timeline.html','الخط الزمني','button')+link('places.geojson','تنزيل GeoJSON','button')+link('research.html#G15','فجوة تحديد المواضع','button')+'</div>'
-mapbody+=f'<div class="filters atlas-controls">{searchbox("placeQuery","ابحث عن موضع","أريحا، كفرلاتا، بسرفوث…")}{select("placeKind","طبقة الخريطة",list(kinds.items()))}<button id="placeReset" type="button">مسح التصفية</button></div><p id="placeCount" role="status" class="status"></p>'
+mapbody+='<div class="action-row">'+link('timeline.html','الخط الزمني','button atlas-switch')+link('places.geojson','تنزيل GeoJSON','button')+link('research.html#G15','فجوة تحديد المواضع','button')+'</div>'
+mapbody+=f'<div class="filters atlas-controls">{searchbox("placeQuery","ابحث عن موضع","أريحا، كفرلاتا، بسرفوث…")}{select("placeKind","طبقة الخريطة",list(kinds.items()))}{period_controls()}<button id="placeReset" type="button">مسح التصفية</button></div><p id="placeCount" role="status" class="status"></p>'
 mapbody+='<div class="atlas-layout"><div class="map-panel"><div class="map-toolbar"><div class="map-tools"><button id="mapZoomIn" aria-label="تكبير الخريطة">+</button><button id="mapZoomOut" aria-label="تصغير الخريطة">−</button><button id="mapReset">عرض كامل</button></div><span id="mapZoom" class="muted"></span></div><div id="mapViewport" class="map-viewport" role="region" aria-label="خريطة المواضع على شبكة الإحداثيات"><div id="mapGrid" aria-hidden="true"></div><div id="mapMarkers"></div><div class="north" aria-hidden="true">↑ N</div><div class="map-scale" id="mapScale" aria-hidden="true"></div></div><div class="map-pan" aria-label="تحريك الخريطة"><button id="mapNorth" aria-label="الشمال">↑</button><button id="mapWest" aria-label="الغرب">←</button><button id="mapSouth" aria-label="الجنوب">↓</button><button id="mapEast" aria-label="الشرق">→</button><button id="mapCenter">ركّز على المحدد</button></div><div class="legend">'+''.join(f'<span><i class="map-dot {k}"></i>{e(v)}</span>' for k,v in kinds.items() if k!='unknown')+'</div><p class="muted">شبكة إحداثيات WGS84 تقريبية؛ الشمال أعلى الخريطة. لا طبقة طرق أو تضاريس ولا حدود تاريخية. اختر نقطة أو اسمًا لعرض الدليل.</p></div><aside class="map-side card"><h2>الموضع المحدد</h2><div id="mapSelected" aria-live="polite"></div><h3>المواضع المطابقة</h3><div id="mapList" class="map-list"></div></aside></div>'
 mapbody+=section('دليل المواضع', '<p class="muted">الإسناد التاريخي منفصل عن مصدر الإحداثيات. النقر على رابط موضع يفتح سجلًا قابلًا للمشاركة.</p>'+grid([
  card(e(p['name']),f'<p><span class="badge {e(p["state"])}">{e(kinds[p["kind"]])}</span> {badge(p["state"]) if p["kind"]!="context" or p["claims"] else ""}</p><p>{e(p["description"])}</p><dl><dt>الفترة</dt><dd>{e(p["period"])}</dd><dt>الإحداثيات</dt><dd>{e(p["coordState"])}'+(f' <bdi dir="ltr">{p["lat"]:.5f}, {p["lon"]:.5f}</bdi>' if p['lat'] is not None else '')+'</dd></dl>'+
@@ -220,15 +227,16 @@ mapbody+=section('دليل المواضع', '<p class="muted">الإسناد ا�
  '<div class="action-row">'+copybtn(p['name']+' | '+p['period']+' | '+p['coordState']+' | '+p['refs']+' | '+URL+'map.html#'+p['id']+' | v'+version)+correction(p['id'])+'</div>',p['id'],f'data-place-card="{p["id"]}"',p['id']) for p in places]),'place-directory')
 page('map.html','الخريطة التاريخية','أطلس تفاعلي بإحداثيات حديثة ومواضع تاريخية غير محددة، ومراجع جغرافية وتاريخية.',mapbody)
 # Timeline: categorical eras; exact dates and ranges stay as recorded, no fabricated date axis.
-timelinebody=heading('الخط الزمني التاريخي','رحلة عبر الشواهد المؤرخة ومواضع الدفاتر، من التراث القديم إلى إحصاء المدينة الحديث.')
-timelinebody+=notice('كيف تقرأ التسلسل؟','ترتيب موضوعي تقريبي داخل العصور، وليس مقياسًا زمنيًا تناسبيًا. بعض التواريخ تخص تحرير سجل أو نشر كتاب أو إدراج موقع، لا وقوع حادثة في أريحا. الفترات المتداخلة لا تثبت تسلسلًا سببيًا.')
-timelinebody+='<div class="action-row">'+link('evidence.html','الوثائق والخرائط','button')+link('map.html','استكشف الخريطة','button')+link('timeline.csv','تنزيل الخط الزمني CSV','button')+link('compare.html','مقارنة الدفاتر','button')+'</div>'
+timelinebody=heading('الخط الزمني التاريخي','رحلة عبر الشواهد المؤرخة ومواضع الدفاتر، من التراث القديم إلى الحياة المعاصرة.')
+timelinebody+=notice('كيف تقرأ التسلسل؟','ترتيب موضوعي تقريبي داخل العصور، وليس مقياسًا زمنيًا تناسبيًا. بعض التواريخ تخص تحرير سجل أو نشر كتاب أو إدراج موقع، لا وقوع حادثة في أريحا. تُظهر تصفية السنوات كل سجل يتداخل مداه مع الفترة المختارة. لعرض التواريخ الهجرية التي لم تُحوّل والعبارات التقريبية بلا مدى ميلادي، اختر «بلا مدى ميلادي محدد».')
+timelinebody+='<div class="action-row">'+link('evidence.html','الوثائق والخرائط','button')+link('map.html','استكشف الخريطة','button atlas-switch')+link('timeline.csv','تنزيل الخط الزمني CSV','button')+link('compare.html','مقارنة الدفاتر','button')+'</div>'
 timelinebody+='<div class="era-links">'+''.join(f'<button data-era="{k}"><strong>{e(v)}</strong><small>{sum(t["era"]==k for t in chronology)} سجل</small></button>' for k,v in d['eras'].items())+'</div>'
-timelinebody+=f'<div class="filters atlas-controls">{searchbox("timeQuery","بحث في الخط الزمني","1040، الوقف، الأسر…")}{select("timeEra","الفترة",list(d["eras"].items()))}{select("timeTopic","الموضوع",[(t,t) for t in dict.fromkeys(x["topic"] for x in chronology)])}{select("timeLevel","درجة الاستناد",[(k,v[0]) for k,v in d["levels"].items()])}<button id="timeReset" type="button">مسح التصفية</button></div><p id="timeCount" class="status" role="status"></p>'
+timelinebody+=f'<div class="filters atlas-controls">{searchbox("timeQuery","بحث في الخط الزمني","1040، الوقف، الأسر…")}{select("timeEra","الفترة",list(d["eras"].items()))}{select("timeTopic","الموضوع",[(t,t) for t in dict.fromkeys(x["topic"] for x in chronology)])}{select("timeLevel","درجة الاستناد",[(k,v[0]) for k,v in d["levels"].items()])}{select("timePlace","الموضع",[(p["id"],p["name"]) for p in places]+[("unlocated","بلا موضع محدد")])}{period_controls()}<button id="timeReset" type="button">مسح التصفية</button></div><p id="timeCount" class="status" role="status"></p>'
 for era,label in d['eras'].items():
  cards=[]
  for t in (v for v in chronology if v['era']==era):
-  loc='<div class="refs">'+''.join(link('map.html#'+p['id'],p['name'],'ref') for p in places if p['id'] in t['places'].split())+'</div>'
+  loc='<div class="refs">'+''.join(link('map.html#'+p['id'],p['name'],'ref timeline-place') for p in places if p['id'] in t['places'].split())+'</div>'
+  if not t['places']:loc='<p class="muted">لم يُعيّن موضع لهذا السجل على الخريطة.</p>'
   arch=(link(t['archive']+'.html' if t['archive'] in ['td1040','td397'] else 'archives.html#'+t['archive'],'فتح سجل الدفتر','button') if t['archive'] else '')
   cards.append(f'<article id="{t["id"]}" data-time-card="{t["id"]}" class="time-item"><div class="time-date"><strong>{e(t["period"])}</strong><small>{e(t["dateKind"])}</small></div><div class="card time-content"><div class="eyebrow">{e(t["topic"])} · {t["id"]}</div><h3>{e(t["title"])}</h3>{badge(t["level"])}<p>{e(t["description"])}</p>{refs(t["refs"])}{claimlinks(t["claims"].split())}{gaplinks(t["gaps"].split())}{loc}<div class="action-row">{arch}{copybtn(t["period"]+" | "+t["title"]+" | "+t["refs"]+" | "+URL+"timeline.html#"+t["id"]+" | v"+version)}{correction(t["id"])}</div></div></article>')
  timelinebody+=section(label,'<div class="timeline-items">'+''.join(cards)+'</div>','era-'+era)
@@ -274,8 +282,8 @@ with open('readings.csv','w',encoding='utf-8-sig',newline='') as f:
 geo={'type':'FeatureCollection','features':[{'type':'Feature','geometry':{'type':'Point','coordinates':[p['lon'],p['lat']]},'properties':{k:v for k,v in p.items() if k not in ('lat','lon')}} for p in d['places'] if p['lat'] is not None]}
 Path('places.geojson').write_text(json.dumps(geo,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 with open('timeline.csv','w',encoding='utf-8-sig',newline='') as f:
- w=csv.writer(f,lineterminator='\n');w.writerow(['المعرف','الفترة','العنوان','التفاصيل','نوع التاريخ','درجة الاستناد','المصادر','المعلومات','الفجوات','المواضع','الدفتر','الإصدار'])
- for t in d['timeline']:w.writerow([t['id'],t['period'],t['title'],t['description'],t['dateKind'],d['levels'][t['level']][0],t['refs'],t['claims'],t['gaps'],t['places'],t['archive'],version])
+ w=csv.writer(f,lineterminator='\n');w.writerow(['المعرف','الفترة','العنوان','التفاصيل','نوع التاريخ','درجة الاستناد','المصادر','المعلومات','الفجوات','المواضع','الدفتر','الإصدار','أول سنة ميلادية','آخر سنة ميلادية'])
+ for t in d['timeline']:w.writerow([t['id'],t['period'],t['title'],t['description'],t['dateKind'],d['levels'][t['level']][0],t['refs'],t['claims'],t['gaps'],t['places'],t['archive'],version,*(t['gregorianRange'] or ('',''))])
 with open('late-people.csv','w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,lineterminator='\n');w.writerow(['المعرف','الاسم العربي','الرسم المنشور','الفترة','السجل','الصفة','النطاق','حد الإثبات','المصدر','الموضع','الحالة','النوع','الإصدار'])
  for p in d['latePeople']:w.writerow([p['id'],p['name'],p['latin'],p['period'],p['record'],p['role'],p['scope'],p['note'],p['refs'],p['locator'],d['lateStates'][p['state']],d['lateKinds'][p['kind']],version])

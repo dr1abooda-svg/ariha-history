@@ -62,3 +62,18 @@ assert.equal(d.timeline.find(t=>t.id==="T05").refs,"S43 S09");
 assert.ok(d.timeline.some(t=>t.id==="T40"&&t.places==="L01"));
 assert.ok(!fs.readFileSync("contribute.html","utf8").includes("/issues/new"));
 console.log("PASS: five research articles, source references, fourteen access cards and saved editorial reviews");
+
+const {readPeriod,matchesPeriod,appendPeriod}=require("./period-filter");
+const event=id=>d.timeline.find(t=>t.id===id);
+assert.ok(matchesPeriod(event("T28"),readPeriod("١٨٨٠","１８８０".normalize("NFKC"))));
+assert.ok(!matchesPeriod(event("T28"),readPeriod("1909","1933")));
+assert.ok(matchesPeriod(event("T04"),readPeriod("","",true)));
+assert.ok(!matchesPeriod(event("T04"),readPeriod("1100","1500")));
+assert.equal(readPeriod("2021","1900").valid,false);
+assert.equal(readPeriod("1900x","").valid,false);
+const dateLink=new URLSearchParams();
+appendPeriod(dateLink,readPeriod("۱۵۳۶","1536"));
+assert.equal(dateLink.toString(),"from=1536&to=1536");
+assert.ok(event("T08").places.includes("L18"));
+assert.equal(d.places.find(p=>p.id==="L18").lat,null);
+console.log("PASS: overlapping periods, Arabic years, approximate dates and undetermined geography");

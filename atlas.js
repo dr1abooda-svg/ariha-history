@@ -10,10 +10,42 @@
  const signal=(event,detail)=>document.dispatchEvent(new CustomEvent("ariha:"+event,{detail}));
  const refBox=(ids,prefix,map)=>{const box=el("div",null,"refs");for(const id of parts(ids))box.append(a(prefix+id,id+" · "+(map(id)||id),"ref"));return box};
  const places=D.places,rows=D.timeline;
+ const {appendPeriod,matchesPeriod,readPeriod}=window.ArihaPeriod;
+ const from=$("periodFrom"),to=$("periodTo"),undated=$("periodUndated");
+ const incoming=new URLSearchParams(location.search);
+ const read=()=>readPeriod(from.value,to.value,undated.checked);
+ function rangeChanged(){
+  const period=read();
+  from.disabled=to.disabled=period.undated;
+  from.setAttribute("aria-invalid",String(!period.valid));
+  to.setAttribute("aria-invalid",String(!period.valid));
+  $("periodError").textContent=period.valid?"":"أدخل سنوات ميلادية صحيحة واجعل البداية قبل النهاية أو مساوية لها.";
+  return period;
+ }
+ function resetPeriod(){
+  from.value=to.value="";
+  undated.checked=false;
+ }
+ function atlasLink(path,{place="",anchor="",period=read()}={}){
+  const params=new URLSearchParams();
+  appendPeriod(params,period);
+  if(place)params.set("place",place);
+  const query=params.toString();
+  return path+(query?"?"+query:"")+(anchor?"#"+anchor:"");
+ }
+ if(from){
+  const period=readPeriod(incoming.get("from"),incoming.get("to"),incoming.get("undated")==="1");
+  if(period.valid){
+   from.value=period.from??"";
+   to.value=period.to??"";
+   undated.checked=period.undated;
+  }
+ }
  if($("mapViewport")){
   const vp=$("mapViewport"),grid=$("mapGrid"),markers=$("mapMarkers"),list=$("mapList"),detail=$("mapSelected");
   const home={lat:35.795,lon:36.59,zoom:1},state={...home};let selected=places[0],shown=[];
   const query=$("placeQuery"),kind=$("placeKind");
+  const eventsByPlace=new Map(places.map(p=>[p.id,rows.filter(t=>parts(t.places).includes(p.id))]));
   // Approximate local equirectangular projection, equal ground scales on both axes.
   const aspect=()=>Math.max(.65,vp.clientWidth/Math.max(1,vp.clientHeight));
   function bounds(){
@@ -29,6 +61,7 @@
     const {x,y}=xy(p.lat,p.lon,b);
     if(x<2||x>98||y<3||y>96)continue;
     const m=btn(p.id.slice(1),()=>choose(p,true,false),"pin "+p.kind+(p.id===selected?.id?" active":""));
+    m.dataset.placePin=p.id;
     m.style.left=x+"%";m.style.top=y+"%";m.title=p.name;m.setAttribute("aria-label",p.name+"، "+D.placeKinds[p.kind]);m.setAttribute("aria-pressed",String(p.id===selected?.id));
     if(p.id===selected?.id||p.id==="L01"||p.id==="L02"||state.zoom>=3)m.append(el("span",p.name,"pin-label"));
     markers.append(m);
@@ -50,58 +83,104 @@
     detail.append(coordinate,src);
    }
    detail.append(refBox(p.refs,"sources.html#",id=>D.sources.find(s=>s.id===id)?.title),a("#"+p.id,"عرض بطاقة الموضع الكاملة","button"));
+   const witnessList=el("ul",null,"atlas-witnesses");
+   const witnesses=eventsByPlace.get(p.id).filter(t=>matchesPeriod(t,read()));
+   for(const t of witnesses){
+    const item=el("li");
+    item.append(a(atlasLink("timeline.html",{place:p.id,anchor:t.id}),t.period+" · "+t.title));
+    witnessList.append(item);
+   }
+   if(witnesses.length){
+    detail.append(el("h4","شواهد الفترة"),witnessList);
+   }else{
+    detail.append(el("p","لا يظهر لهذا الموضع شاهد زمني في الفترة المختارة.","muted"));
+   }
+   detail.append(a(atlasLink("timeline.html",{place:p.id}),"افتح الخط الزمني لهذا الموضع","button"));
    if(p.lat==null)detail.append(el("p","لا توجد علامة على الخريطة لهذا الموضع.","callout"));
   }
   function renderList(){
    list.replaceChildren();
    for(const p of shown){
     const item=btn(p.id+" · "+p.name,()=>choose(p,true,true),"place-choice"+(p.id===selected?.id?" chosen":""));
+    item.dataset.placeChoice=p.id;
     item.setAttribute("aria-pressed",String(p.id===selected?.id));item.append(el("small",D.placeKinds[p.kind]));list.append(item)
    }
   }
   function choose(p,record=false,center=false){
+   const focused=document.activeElement?.dataset;
    selected=p;
    if(!shown.includes(p)){query.value="";kind.value="";filter(false,false)}
    if(center&&p.lat!=null){state.lat=p.lat;state.lon=p.lon;state.zoom=2.4}
    // Preserve shareable location and browser anchor navigation, never put free query in URL.
-   if(record){history.replaceState(null,"","#"+p.id);signal("place_open",{id:p.id})}
-   details();renderList();draw()
+   if(record){history.replaceState(null,"",atlasLink("map.html",{anchor:p.id}));signal("place_open",{id:p.id})}
+   const switchLink=document.querySelector(".atlas-switch");
+   if(switchLink)switchLink.href=atlasLink("timeline.html",{place:p.id});
+   details();renderList();draw();
+   if(focused?.placePin===p.id)markers.querySelector('[data-place-pin="'+p.id+'"]')?.focus({preventScroll:true});
+   if(focused?.placeChoice===p.id)list.querySelector('[data-place-choice="'+p.id+'"]')?.focus({preventScroll:true});
   }
   function filter(record=false,resetSelection=true){
-   shown=places.filter(p=>(!kind.value||p.kind===kind.value)&&match(query.value,[p.id,p.name,p.aliases,p.period,p.description,p.refs].join(" ")));
+   const period=rangeChanged();
+   const restrict=period.undated||period.from!==null||period.to!==null;
+   shown=places.filter(p=>period.valid&&(!kind.value||p.kind===kind.value)
+    &&match(query.value,[p.id,p.name,p.aliases,p.period,p.description,p.refs].join(" "))
+    &&(!restrict||eventsByPlace.get(p.id).some(t=>matchesPeriod(t,period))));
    for(const p of places)document.querySelector('[data-place-card="'+p.id+'"]').hidden=!shown.includes(p);
    $("placeCount").textContent=shown.length+" موضعًا مطابقًا · "+shown.filter(p=>p.lat!=null).length+" نقطة على الخريطة · "+shown.filter(p=>p.lat==null).length+" دون إحداثيات";
    if(resetSelection&&!shown.includes(selected))selected=shown[0]||null;
+   const switchLink=document.querySelector(".atlas-switch");
+   if(switchLink)switchLink.href=atlasLink("timeline.html",{place:selected?.id,period});
    if(record&&query.value.trim())signal("search",{q:query.value,scope:"places",count:shown.length});
    details();renderList();draw()
   }
   query.addEventListener("input",()=>filter());query.addEventListener("change",()=>filter(true));kind.addEventListener("change",()=>{Object.assign(state,home);filter()});
-  $("placeReset").addEventListener("click",()=>{query.value="";kind.value="";selected=places[0];Object.assign(state,home);filter()});
+  [from,to,undated].forEach(input=>input.addEventListener("change",()=>{
+   filter();
+   if(read().valid)history.replaceState(null,"",atlasLink("map.html",{anchor:selected?.id}));
+  }));
+  $("placeReset").addEventListener("click",()=>{query.value="";kind.value="";resetPeriod();selected=places[0];Object.assign(state,home);filter();history.replaceState(null,"","map.html")});
   $("mapZoomIn").addEventListener("click",()=>{state.zoom=Math.min(4,state.zoom*1.35);draw()});
   $("mapZoomOut").addEventListener("click",()=>{state.zoom=Math.max(1,state.zoom/1.35);draw()});
   $("mapReset").addEventListener("click",()=>{Object.assign(state,home);draw()});
   $("mapCenter").addEventListener("click",()=>{if(selected?.lat!=null)choose(selected,false,true)});
   for(const [id,dy,dx] of [["mapNorth",1,0],["mapSouth",-1,0],["mapWest",0,-1],["mapEast",0,1]])$(id).addEventListener("click",()=>{const b=bounds();state.lat=Math.max(35.55,Math.min(36.05,state.lat+dy*b.h*.2));state.lon=Math.max(36.35,Math.min(36.85,state.lon+dx*b.w*.2));draw()});
   // Keep entire dataset in scope: narrow phones use the same ground scale, with enough vertical range.
-  const go=()=>{const p=places.find(x=>x.id===hash());if(p){choose(p,false,true);requestAnimationFrame(()=>$(p.id)?.scrollIntoView({block:"start"}))}};
+  const go=()=>{const p=places.find(x=>x.id===hash());if(p&&shown.includes(p)){choose(p,false,true);requestAnimationFrame(()=>$(p.id)?.scrollIntoView({block:"start"}))}};
   document.querySelectorAll("[data-map-select]").forEach(n=>n.addEventListener("click",()=>{choose(places.find(p=>p.id===n.dataset.mapSelect),true,true);vp.scrollIntoView({block:"center"})}));
   filter();go();window.addEventListener("hashchange",go);if(window.ResizeObserver)new ResizeObserver(draw).observe(vp);
  }
  if($("timeQuery")){
-  const q=$("timeQuery"),era=$("timeEra"),topic=$("timeTopic"),level=$("timeLevel");
+  const q=$("timeQuery"),era=$("timeEra"),topic=$("timeTopic"),level=$("timeLevel"),place=$("timePlace");
+  const incomingPlace=incoming.get("place");
+  if(places.some(p=>p.id===incomingPlace)||incomingPlace==="unlocated")place.value=incomingPlace;
   function filter(record=false){
-   const shown=rows.filter(t=>(!era.value||t.era===era.value)&&(!topic.value||t.topic===topic.value)&&(!level.value||t.level===level.value)&&match(q.value,[t.id,t.title,t.period,t.description,t.refs,t.archive,t.topic].join(" ")));
+   const period=rangeChanged();
+   const shown=rows.filter(t=>matchesPeriod(t,period)
+    &&(!place.value||(place.value==="unlocated"?!t.places:parts(t.places).includes(place.value)))
+    &&(!era.value||t.era===era.value)&&(!topic.value||t.topic===topic.value)
+    &&(!level.value||t.level===level.value)
+    &&match(q.value,[t.id,t.title,t.period,t.description,t.refs,t.archive,t.topic].join(" ")));
    for(const t of rows)$(t.id).hidden=!shown.includes(t);
    for(const k of Object.keys(D.eras))$("era-"+k).hidden=!shown.some(t=>t.era===k);
    $("timeCount").textContent=shown.length+" سجلًا مطابقًا من "+rows.length+(shown.length?"":"؛ جرّب إزالة التصفية.");
    document.querySelectorAll("[data-era]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.era===era.value)));
+   for(const link of document.querySelectorAll(".timeline-place")){
+    const anchor=new URL(link.href).hash.slice(1);
+    link.href=atlasLink("map.html",{anchor,period});
+   }
+   const switchLink=document.querySelector(".atlas-switch");
+   if(switchLink)switchLink.href=atlasLink("map.html",{anchor:place.value!=="unlocated"?place.value:"",period});
    if(record&&q.value.trim())signal("search",{q:q.value,scope:"timeline",count:shown.length});
   }
-  const reset=()=>{q.value="";era.value="";topic.value="";level.value="";filter()};
+  const reset=()=>{q.value="";era.value="";topic.value="";level.value="";place.value="";resetPeriod();filter();history.replaceState(null,"","timeline.html")};
   q.addEventListener("input",()=>filter());q.addEventListener("change",()=>filter(true));[era,topic,level].forEach(n=>n.addEventListener("change",()=>filter()));
+  [place,from,to,undated].forEach(input=>input.addEventListener("change",()=>{
+   filter();
+   if(read().valid)history.replaceState(null,"",atlasLink("timeline.html",{place:place.value}));
+  }));
   $("timeReset").addEventListener("click",reset);
   document.querySelectorAll("[data-era]").forEach(b=>b.addEventListener("click",()=>{era.value=era.value===b.dataset.era?"":b.dataset.era;filter()}));
-  const go=()=>{if(rows.some(t=>t.id===hash())){reset();requestAnimationFrame(()=>$(hash())?.scrollIntoView({block:"start"}))}};
+  const go=()=>{if(rows.some(t=>t.id===hash())&&!$(hash()).hidden){requestAnimationFrame(()=>$(hash())?.scrollIntoView({block:"start"}))}};
   filter();go();window.addEventListener("hashchange",go);
  }
 })();

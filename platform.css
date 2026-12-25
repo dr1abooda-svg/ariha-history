@@ -42,3 +42,36 @@ body[data-page="history.html"] .article-contents {
   margin-inline: .2em;
   white-space: nowrap;
 }
+
+.period-fields {
+  min-inline-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  margin: 0;
+  padding: .45rem .75rem;
+  border: 1px solid var(--line);
+}
+
+.period-fields input[inputmode="numeric"] {
+  inline-size: min(100%, 6rem);
+}
+
+.period-fields p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.period-fields p:empty {
+  display: none;
+}
+
+.atlas-witnesses {
+  max-block-size: 14rem;
+  overflow: auto;
+  padding-inline-start: 1.25rem;
+}
+
+.atlas-witnesses li {
+  margin-block-end: .4rem;
+}
