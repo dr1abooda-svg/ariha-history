@@ -680,3 +680,24 @@ d["releases"].append(dict(
         "توثيق أعمال التوسعة وفتح مقطع إدلب–المسطومة المؤقت ضمن مسار طريق أريحا.",
     ],
 ))
+
+from waqf_and_site_layers import add_waqf_and_site_layers
+
+add_waqf_and_site_layers(d, date)
+version = d["version"] = "3.9.22"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "تعيين البند ١١ والأسطر ٤٣٠–٤٣٥ من حجة المؤيد شيخ ٩٣٨ قديم للموضع المرجّح لأريحا، ومقابلته بقيد سنة ١٥٣٦.",
+        "مقابلة صورة صفحة جبل أريحا والكرساني في كنوز الذهب، وصورة مخطط كنيسة دير سنبل عند بتلر.",
+        "إضافة لوحة أقضية ١٩٢٦ ومقارنتها بمرسوم ١٩٣٣ وخريطة ١٩٤٣.",
+        "مقابلة صور معاينتي دير سنبل في ٢٠١٥ و٢٠١٧ وتحديد البناء الموصوف في التقرير بوصفه موضع تحقيق.",
+    ],
+))
