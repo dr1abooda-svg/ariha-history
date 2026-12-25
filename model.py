@@ -617,3 +617,23 @@ d["releases"].append(dict(
         "ربط الخط الزمني بتصريح عن ضخ مياه أريحا سنة ٢٠١٩ وإعلان مزاد صهريج المياه سنة ٢٠٢٢.",
     ],
 ))
+
+from olba_and_kafr_najd_research import add_olba_and_kafr_najd_research
+
+add_olba_and_kafr_najd_research(d, date)
+version = d["version"] = "3.9.19"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "مقابلة نص نقش كونكورديا وترجمته المطبوعة بشاهد أولبا المنشور سنة ٢٠٢٥، وإضافة تعيين معر تاريخ من الدراسة.",
+        "إضافة وصف بئر كفر نجد عند ابن شداد وتحديد نقطة القرية الحديثة من ملف أوتشا برمز C6608.",
+        "مقارنة حواصل الزيت في خمسة أسطر من تحرير حلب مع حاصل ريحا، وتوثيق تصريح عن توقف خط سيجر سنة ٢٠١٦.",
+    ],
+))

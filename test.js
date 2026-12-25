@@ -23,11 +23,11 @@ assert.equal(merge(a,b).find(x=>x.id==='G05').current,null);assert.equal(merge(a
 assert.throws(()=>parse('Gap ID,Result state,Event count\nG01,no_results,2\n'),/الإصدار/);
 assert.equal(parse('Gap ID,Result state,Event count\nG01,no_results,2\n',true).total,2);
 assert.ok(fs.readFileSync('operator.html','utf8').includes('noindex'));assert.ok(!fs.readFileSync('operator.html','utf8').match(/metrics\.js|cloudflareinsights|googletagmanager/));
-assert.equal(d.places.length,34);assert.equal(d.places.filter(p=>p.lat!=null).length,14);
+assert.equal(d.places.length,35);assert.equal(d.places.filter(p=>p.lat!=null).length,15);
 for(let i=1;i<=37;i++)assert.ok(d.timeline.some(t=>t.id==="T"+String(i).padStart(2,"0")));
 const idsBy={sources:new Set(d.sources.map(x=>x.id)),claims:new Set(d.claims.map(x=>x[0])),gaps:new Set(d.gaps.map(x=>x.id)),places:new Set(d.places.map(x=>x.id)),archives:new Set(d.archives.map(x=>x.id))};
 for(const r of [...d.places,...d.timeline]){for(const [key,group] of [['refs','sources'],['claims','claims'],['gaps','gaps'],['places','places'],['archive','archives']])for(const id of (r[key]||'').split(' ').filter(Boolean))assert.ok(idsBy[group].has(id),r.id+': '+id)}
-const geo=JSON.parse(fs.readFileSync('places.geojson'));assert.equal(geo.features.length,14);
+const geo=JSON.parse(fs.readFileSync('places.geojson'));assert.equal(geo.features.length,15);
 assert.ok(geo.features.every(f=>f.geometry.type==='Point'&&f.geometry.coordinates[0]>36.4&&f.geometry.coordinates[0]<36.8&&f.geometry.coordinates[1]>35.6&&f.geometry.coordinates[1]<36&&f.properties.coordURL));
 assert.ok(d.places.filter(p=>p.kind==='unknown').every(p=>p.lat===null&&p.lon===null));
 assert.ok(ids('L17').includes('L17'));assert.ok(ids('T07').includes('T07'));assert.ok(ids('كفرلاتا').includes('L03'));assert.ok(ids('الرويحة').includes('L14'));
@@ -101,9 +101,9 @@ assert.equal(d.relationships.find(r=>r.id==="K06").level,"pending");
 console.log("PASS: filtered Arabic search, separate suggestions and evidence-linked relationships");
 
 const witnesses=fs.readFileSync("witnesses.html","utf8");
-assert.equal(d.comparisons.length,30);
+assert.equal(d.comparisons.length,31);
 for(const comparison of d.comparisons){
- assert.equal(comparison.sides.length,({W01:3,W09:3,W10:4,W11:5,W13:3,W14:4,W15:5,W16:4,W17:3,W18:4,W19:3,W20:3,W22:3,W23:5,W24:3,W25:4,W27:6,W29:3,W30:4})[comparison.id]??2);
+ assert.equal(comparison.sides.length,({W01:3,W09:3,W10:4,W11:5,W13:4,W14:4,W15:5,W16:4,W17:3,W18:4,W19:3,W20:3,W22:3,W23:7,W24:3,W25:4,W27:7,W29:3,W30:4,W31:4})[comparison.id]??2);
  assert.ok(comparison.sides.every(([id,locator,status])=>idsBy.sources.has(id)&&locator&&status));
  assert.equal(search(comparison.id,index)[0].href,"witnesses.html#"+comparison.id);
  assert.ok(witnesses.includes('id="'+comparison.id+'"'));
@@ -151,7 +151,7 @@ assert.equal(d.timeline.find(item=>item.id==="T48").places,"L14");
 assert.equal(d.timeline.find(item=>item.id==="T51").places,"L01");
 assert.ok(d.comparisons.find(c=>c.id==="W02").sides.every(([id])=>["S62","S63"].includes(id)));
 assert.deepEqual(Object.fromEntries(d.articles.map(a=>[a.id,a.refs.split(" ").filter(id=>Number(id.slice(1))>=59)])),{
- ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113","S123","S129","S81","S136","S144","S154","S160","S162","S166","S164","S165","S176","S184","S193"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114","S124","S128","S134","S137","S131","S143","S151","S155","S145","S161","S162","S167","S171","S177","S185","S182","S183","S194","S195"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118","S122","S126","S127","S130","S135","S138","S146","S147","S142","S143","S150","S152","S157","S158","S172","S173","S174","S175","S180","S181","S189","S191","S190"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119","S133","S139","S148","S142","S154","S159","S164","S178","S186","S131"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120","S125","S131","S132","S140","S137","S141","S145","S149","S156","S142","S163","S168","S169","S170","S179","S187","S196","S197"]
+ ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113","S123","S129","S81","S136","S144","S154","S160","S162","S166","S164","S165","S176","S184","S193","S199","S198"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114","S124","S128","S134","S137","S131","S143","S151","S155","S145","S161","S162","S167","S171","S177","S185","S182","S183","S194","S195","S201"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118","S122","S126","S127","S130","S135","S138","S146","S147","S142","S143","S150","S152","S157","S158","S172","S173","S174","S175","S180","S181","S189","S191","S190","S202"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119","S133","S139","S148","S142","S154","S159","S164","S178","S186","S131","S203"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120","S125","S131","S132","S140","S137","S141","S145","S149","S156","S142","S163","S168","S169","S170","S179","S187","S196","S197","S205"]
 });
 assert.equal(d.gaps.find(gap=>gap.id==="G02").status,"partial");
 assert.equal(d.gaps.find(gap=>gap.id==="G16").status,"resolved");
@@ -200,7 +200,7 @@ assert.equal(d.timeline.find(record=>record.id==="T78").places,"L26");
 assert.equal(d.timeline.find(record=>record.id==="T24").places,"L01 L26");
 assert.equal(d.places.find(record=>record.id==="L26").lat,null);
 assert.equal(d.evidence.find(record=>record.id==="D13").category,"original-map");
-assert.equal(d.timeline.find(record=>record.id==="T80").places.split(" ").length,9);
+assert.equal(d.timeline.find(record=>record.id==="T80").places.split(" ").length,10);
 assert.deepEqual(Array.from(d.comparisons.find(record=>record.id==="W10").sides, side=>side[0]),
  ["S105","S100","S106","S84"]);
 assert.match(d.sources.find(record=>record.id==="S112").direct,/#page=116$/);
@@ -271,3 +271,16 @@ assert.match(d.timeline.find(record=>record.id==="T80").description,/Kafer Nadjd
 assert.equal(d.timeline.find(record=>record.id==="T148").refs,"S196");
 assert.equal(d.timeline.find(record=>record.id==="T149").period,"٢٢ أيار ٢٠٢٢م");
 console.log("PASS: separate mufti appointments and rank, precise register locators, and dated water records");
+
+const kafrNajd=geo.features.find(feature=>feature.properties.id==="L35");
+assert.deepEqual(kafrNajd.geometry.coordinates,[36.58876415,35.823417416]);
+assert.equal(kafrNajd.properties.coordSource,"S203");
+assert.match(kafrNajd.properties.coordState,/C6608/);
+assert.ok(!geo.features.some(feature=>feature.properties.id==="L33"));
+assert.ok(ids("C6608").includes("L35"));
+assert.match(d.comparisons.find(record=>record.id==="W23").finding,/معر تاريخ/);
+assert.equal(d.claims.find(record=>record[0]==="C195")[5],"inferred");
+assert.match(d.claims.find(record=>record[0]==="C197")[4],/٣٠ قنطارًا وحاصل ١٨٬٠٠٠/);
+assert.equal(d.gaps.find(gap=>gap.id==="G08").status,"partial");
+assert.match(d.timeline.find(record=>record.id==="T153").description,/محطة المسطومة/);
+console.log("PASS: separate village geometry, tentative Olba identification, comparative oil counts, and reporting dates");
