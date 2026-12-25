@@ -54,6 +54,17 @@ AERIAL_PHOTO = dict(
     permission="public", place="L25", refs="S90", event="T69", gap="G15",
 )
 
+KAFR_LATA_PHOTO = dict(
+    id="M07", title="مئذنة كفرلاتا ومقبرتها", date="1940", timeLabel="١٩٤٠",
+    creator="المعهد الفرنسي للشرق الأدنى", locator="IFPO 27324، HAL 03203894",
+    link="https://commons.wikimedia.org/wiki/File:Syrie,_Jebel_Zawiye,_minaret_et_cimeti%C3%A8re_de_Kafr_Lata_(M%C3%A9diHAL_3203894).jpg",
+    asset="memory-media/kafr-lata-1940.jpg", dimensions=(2098, 3122),
+    alt="صورة بالأبيض والأسود لمئذنة مربعة وقبة وشواهد قبور أمام جدار حجري في كفرلاتا",
+    location="تحدد بطاقة الحافظ القرية وسنة التصوير. لا تتضمن البطاقة تاريخ بناء المئذنة.",
+    license="Licence Ouverte 2.0", licenseLink="https://www.etalab.gouv.fr/licence-ouverte-open-licence",
+    permission="public", place="L03", refs="S133", event="T91", gap="G10 G15",
+)
+
 TESTIMONY = dict(
     id="M03", title="بداية الحراك في أريحا وتشكيل هيئة المدرسين الأحرار",
     eventPeriod="بدايات الحراك منذ ٢٠١١", recorded="٣ آب ٢٠٢١",
@@ -132,7 +143,7 @@ def sort_timeline(data):
 
 
 def add_city_memory(data, release_date):
-    validate_media([*ARCHIVE_PHOTOS, CITY_PHOTO, AERIAL_PHOTO])
+    validate_media([*ARCHIVE_PHOTOS, CITY_PHOTO, AERIAL_PHOTO, KAFR_LATA_PHOTO])
     data["memory"].extend(add_photos(data, public_photos([CITY_PHOTO]), release_date))
     item = CITY_PHOTO_REFERENCE
     key = item["refs"]
@@ -162,6 +173,7 @@ def render_memory(heading, section, link, ext, escape):
     body += '<nav class="article-contents" aria-label="مواد الذاكرة">' + (
         link("#ariha-city", "أريحا في الصور") + link("#ruweiha", "الرويحة عبر صورتين")
         + link("#aerial-photos", "عين لاروز من الجو")
+        + link("#kafr-lata-photo", "مئذنة كفرلاتا ومقبرتها")
         + link("#oral-history", "شهادة عن أريحا")
     ) + "</nav>"
 
@@ -195,6 +207,11 @@ def render_memory(heading, section, link, ext, escape):
         "عين لاروز من الجو", photo_figure(AERIAL_PHOTO)
         + '<div class="refs">' + link("map.html#L25", "بطاقة موضع التصوير", "ref") + '</div>',
         "aerial-photos",
+    )
+    body += section(
+        "كفرلاتا", photo_figure(KAFR_LATA_PHOTO)
+        + '<div class="refs">' + link("map.html#L03", "بطاقة كفرلاتا", "ref") + '</div>',
+        "kafr-lata-photo",
     )
     body += section(
         "الرويحة من الجو وعلى الأرض",

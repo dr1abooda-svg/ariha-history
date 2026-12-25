@@ -414,3 +414,25 @@ d["releases"].append(dict(
         "إضافة رصد تشغيل محطات المياه في منطقة أريحا للربع الثاني من ٢٠٢٤.",
     ],
 ))
+
+from fiscal_geography_research import add_fiscal_and_geography_research
+
+add_fiscal_and_geography_research(d, date)
+version = d["version"] = "3.9.10"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    evidenceRecords=len(d["evidence"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "مقابلة حساب قيد زيت ريحا بمعادلة البارة في قانون حلب وجداول نقدية، وإضافة ثلاثة قيود مقارنة.",
+        "توثيق تقريظ محمد نوري أفندي الذي يذكر صفته في أريحا واسم والده.",
+        "مقابلة شواهد نحلة في الجغرافيا القديمة والوسيطة مع خريطة أوتشا لناحية مركز أريحا.",
+        "نشر صورة مئذنة كفرلاتا ومقبرتها سنة ١٩٤٠، وإضافة صف أريحا في تقييم المياه بعد زلزال ٢٠٢٣.",
+    ],
+))
