@@ -570,3 +570,26 @@ d["releases"].append(dict(
         "إضافة القرار المفهرس بشأن مجلس أريحا وسجلات المجالس سنة ٢٠١٧ إلى الخط الزمني.",
     ],
 ))
+
+from biography_and_documents_research import add_biography_and_documents
+
+add_biography_and_documents(d, date)
+version = d["version"] = "3.9.17"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    evidenceRecords=len(d["evidence"]),
+    timelineEvents=len(d["timeline"]),
+    latePeople=len(d["latePeople"]),
+    lateRecords=len(d["lateRecords"]),
+    changes=[
+        "مقابلة صور طبعة حلية البشر وترجيح ١١٠٨هـ لمولد محمد العاري، وتوثيق ثلاثة أجيال في أسرته ورحلة محمد بن محمد الأريحاوي.",
+        "تعيين موضع صورة نقش كونكورديا وعنوان بحث فيسل وإضافة خبر وفاة قاضي حلب موسى الأنصاري في أريحا سنة ٨٠٣هـ.",
+        "مقابلة وصف بئر كفر نجد في المصادر الوسيطة مع وصف مورد الماء عند الغزي.",
+        "ربط قرار إنهاء المجالس المحلية في أريحا سنة ٢٠١٧ ببيان الرد عليه وتوثيق التاريخين في فهرس الأمر وتفريغه.",
+    ],
+))
