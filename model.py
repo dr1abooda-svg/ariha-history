@@ -1031,3 +1031,28 @@ d["releases"].append(dict(
         "توثيق افتتاح مركز غسيل الكلى في أريحا في ١٧ آب ٢٠٢٦.",
     ],
 ))
+
+from quarters_and_ain_laruz import add_quarters_and_ain_laruz
+
+add_quarters_and_ain_laruz(d, date)
+version = d["version"] = "3.9.37"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    mappedPlaces=sum(place["lat"] is not None for place in d["places"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "قراءة قيدَي مدير الناحية في سالنامتي ١٣٢٠ و١٣٢١هـ وتوثيق أسماء المحلات الست في فهرس ١٣٢١هـ.",
+        "إضافة بطاقة مروحة ريحا ومقابلة خبر ١١١١م في طبعة فوشيه، وقراءة حسابَي أشنان وإستالة من صورة تحرير ٣٩٧.",
+        "إضافة نقطة عين لاروز الحديثة وفق أوتشا، وصف القرية في تعداد ٢٠٠٤، وبطاقتَي قرارَي المجلس المحلي.",
+    ],
+))
