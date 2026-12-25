@@ -503,3 +503,25 @@ d["releases"].append(dict(
         "إضافة آثار الحقول حول الرويحة وجرادة وصورة جوية تعود إلى ١٩٤٥، وتوثيق ذكر بئر كفر نجد وضرر الجامع الكبير في ٢٠٢٠.",
     ],
 ))
+
+from register_and_monument_research import add_register_and_monument_research
+
+add_register_and_monument_research(d, date)
+version = d["version"] = "3.9.14"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    evidenceRecords=len(d["evidence"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "تحديد مجمل الموقوفات ٢٦٨٤ إلى جانب مفصّل العوارض، وتعيين إحالتَي ١٦٥٠–١٦٥١ و١٦٧٨ عن قضاء أريحا.",
+        "مقابلة مواضع حلب وكيلس وعينتاب في دفتري النفوس، ومقارنة مكيال الزيت في قيدي ريحا وبنابل.",
+        "إتاحة مخطط كنائس البارة ومخططها في دراسة الجامع وصورة محرابه، وربط المواقع بتقرير الصون لعام ٢٠٢٥.",
+        "توثيق ذكر ريحا بين مواضع زراعة الزيتون في شمال سورية في دليل سنة ١٩١٩.",
+    ],
+))
