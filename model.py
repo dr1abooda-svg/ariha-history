@@ -245,3 +245,23 @@ d["releases"].append(dict(
         "إضافة شواهد من سرجيلا وتراجم حمل بن سعدانة ووصف مياه ريحا وذاكرة المدينة في ٢٠٢٦.",
     ],
 ))
+
+from dating_research import add_dating_research
+
+add_dating_research(d, date)
+version = d["version"] = "3.9.2"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "إسناد تقدير عدد مسلمي ريحا إلى زيارة طومسون المؤرخة في ٣١ آب ١٨٤٦، ومقابلته ببيدكر.",
+        "إضافة وصف بركهارت لسوق ريحا وبيوتها والمدافن المحيطة بكفرلاثا في شباط ١٨١٢.",
+        "توثيق مكتبتَي الناحية من صورتَي سالنامة المعارف، ومقابلة أرقام العوارض حسب النطاق.",
+        "قراءة تقسيم سنة ١٥٢٢ في مقالة تشاكار وخريطة محرري دفتر ٣٩٧، وتحديث توثيق صون جبل الزاوية في ٢٠٢٦.",
+    ],
+))
