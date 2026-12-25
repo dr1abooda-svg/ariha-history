@@ -298,6 +298,8 @@ assert.deepEqual(Array.from(sergillaBath.gregorianRange),[473,473]);
 assert.equal(sergillaBath.places,"L32");
 assert.equal(d.sources.find(item=>item.id==="S216").workKey,"S80");
 assert.equal(d.sources.find(item=>item.id==="S223").workKey,"S38");
+assert.match(d.sources.find(item=>item.id==="S38").detail,/ص١١، قسم التعريف/);
+assert.match(d.lateRecords.find(item=>item.id==="R01").locator,/ص68–69/);
 for(const id of ["L36","L37"]){
  const fountain=d.places.find(item=>item.id===id);
  assert.equal(fountain.lat,null);

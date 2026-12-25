@@ -172,12 +172,15 @@ def add_places(data):
 
 def update_court_and_comparisons(data):
     source = next(source for source in data["sources"] if source["id"] == "S38")
-    source["detail"] += " ص١٠، قسم التعريف بالدفتر، يعيّن مشروع سجلات حلب في دمشق."
+    source["detail"] += " ص١١، قسم التعريف بالدفتر، يعيّن مشروع سجلات حلب في دمشق."
     source["relatedClaims"].append("C215")
     record = next(record for record in data["lateRecords"] if record["id"] == "R01")
     record["refs"] += " S219 S223"
     record["detail"] += " " + COURT_ORIGIN
     record["limit"] += " صورة الحكم ورقم حفظ دفتر الأوامر الحالي قيد البحث."
+    archive = next(archive for archive in data["archives"] if archive["id"] == "hesd191")
+    archive["refs"] += " S219 S223"
+    archive["description"] += " تضع الرسالة الدفتر ضمن وثائق مشروع سجلات حلب الذي عمل في دمشق."
     comparison = next(comparison for comparison in data["comparisons"] if comparison["id"] == "W20")
     comparison["links"].append(("archive-access.html#A12", "مسار طلب الحكم ١٩١"))
     data["comparisons"].extend([
