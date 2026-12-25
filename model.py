@@ -694,10 +694,35 @@ d["releases"].append(dict(
     claims=len(claims),
     places=len(d["places"]),
     timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
     changes=[
         "تعيين البند ١١ والأسطر ٤٣٠–٤٣٥ من حجة المؤيد شيخ ٩٣٨ قديم للموضع المرجّح لأريحا، ومقابلته بقيد سنة ١٥٣٦.",
         "مقابلة صورة صفحة جبل أريحا والكرساني في كنوز الذهب، وصورة مخطط كنيسة دير سنبل عند بتلر.",
         "إضافة لوحة أقضية ١٩٢٦ ومقارنتها بمرسوم ١٩٣٣ وخريطة ١٩٤٣.",
         "مقابلة صور معاينتي دير سنبل في ٢٠١٥ و٢٠١٧ وتحديد البناء الموصوف في التقرير بوصفه موضع تحقيق.",
+    ],
+))
+
+from aleppo_register6_and_kafr_lata import add_aleppo_register6_and_kafr_lata
+
+add_aleppo_register6_and_kafr_lata(d, date)
+version = d["version"] = "3.9.23"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    latePeople=len(d["latePeople"]),
+    lateRecords=len(d["lateRecords"]),
+    changes=[
+        "تعيين قيدَي الكفالة والبستان في سجل محكمة حلب ٦، وإضافة بطاقات مواضع الأسماء ودليل طلب صور الصفحتين.",
+        "ربط حجة المؤيد شيخ رقم ٩٣٨ قديم بالمدخل ٣٥٢ في فهرست محمد أمين وفق إحالة إيغاراشي المنشورة.",
+        "مقابلة صور عين كفرلاتا وكتابة عمارة جامعها العمري المؤرخة سنة ٦٩٤هـ في تقرير ٢٠١٨.",
+        "إضافة مشهدَي كفرلاتا ومئذنتها المؤرخين في الفهرس بسنتَي ١٩٤٠ و١٩٦٣.",
     ],
 ))
