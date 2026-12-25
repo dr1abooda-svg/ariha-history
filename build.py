@@ -4,13 +4,14 @@ from ariha_articles import render_articles
 from record_relationships import render_relationships
 from search_facets import search_metadata
 from witness_comparison import render_witnesses
+from local_memory import render_memory
 from access_guide import records as access_records
 import html, re, urllib.parse
 def e(s):return html.escape(str(s if s is not None else ''),quote=True)
 def js(s):return json.dumps(s,ensure_ascii=False,separators=(',',':')).replace('</',r'<\/')
 URL='https://dr1abooda-svg.github.io/ariha-history/'
 GITHUB='https://github.com/dr1abooda-svg/ariha-history'
-nav=[('index.html','الرئيسية'),('history.html','تاريخ أريحا'),('sources.html','المصادر'),('archive-access.html','دليل الوصول'),('evidence.html','الوثائق والخرائط'),('witnesses.html','مقارنة الشواهد'),('archives.html','الدفاتر'),('late-ottoman.html','السجلات المتأخرة'),('names.html','الأسماء'),('families.html','الأسر'),('relationships.html','العلاقات'),('claims.html','المعلومات'),('map.html','الخريطة'),('timeline.html','الخط الزمني'),('research.html','الفجوات'),('updates.html','التحديثات')]
+nav=[('index.html','الرئيسية'),('history.html','تاريخ أريحا'),('memory.html','الذاكرة المصوّرة'),('sources.html','المصادر'),('archive-access.html','دليل الوصول'),('evidence.html','الوثائق والخرائط'),('witnesses.html','مقارنة الشواهد'),('archives.html','الدفاتر'),('late-ottoman.html','السجلات المتأخرة'),('names.html','الأسماء'),('families.html','الأسر'),('relationships.html','العلاقات'),('claims.html','المعلومات'),('map.html','الخريطة'),('timeline.html','الخط الزمني'),('research.html','الفجوات'),('updates.html','التحديثات')]
 paths=[]
 def link(url,label,cls=''):
  return f'<a href="{e(url)}"'+(f' class="{e(cls)}"' if cls else '')+f'>{e(label)}</a>'
@@ -70,7 +71,7 @@ def page(path,title,desc,body,navkey=None,tracked=True,exclude=False):
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | أرشيف أريحا</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)} | أرشيف أريحا"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}">{verification}{csp}{'<meta name="robots" content="noindex, nofollow">' if exclude else ''}<link rel="stylesheet" href="platform.css?v={version}"><script type="application/ld+json">{js({'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':canonical,'inLanguage':'ar','dateModified':date,'isPartOf':{'@type':'WebSite','name':'أرشيف أريحا','url':URL}})}</script>{data.format(version=version)}{metrics.format(version=version)}</head><body data-page="{e(path)}"><a class="skip" href="#main">انتقل للمحتوى</a><header><div class="shell top"><a class="brand" href="index.html"><span class="seal">أ</span><span>أرشيف أريحا<small>الذاكرة التاريخية · إدلب، سوريا</small></span></a>{pageSearch}<nav aria-label="التنقل الرئيسي">{menu}</nav></div></header>{consentbar}<main id="main" class="shell">{body}<p id="actionStatus" role="status" class="sr"></p></main><footer><div class="shell foot"><div><strong>أرشيف أريحا</strong><p>منصة بحثية منشأة بالذكاء الاصطناعي. لا تمثل جهة أرشيفية رسمية، ولا تثبت الأنساب المعاصرة.</p><small>الإصدار {version} · {date}</small></div><div class="footlinks">{link('method.html','المنهج والخصوصية')} {link('contribute.html','المساهمة والتصحيح')} {link('updates.html','سجل التغييرات')} {link(GITHUB,'GitHub')} {'<button type="button" class="quiet" id="privacySettings">خيارات التحليلات</button>' if tracked else ''}</div></div></footer>{cf}</body></html>''',encoding='utf-8')
 def search_filters():
  kinds=[
-  ('articles','مقالات التاريخ'),('sources','المصادر'),('access','دليل الوصول'),
+  ('articles','مقالات التاريخ'),('memory','الصور والشهادات'),('sources','المصادر'),('access','دليل الوصول'),
   ('archives','الدفاتر'),('names','قراءات الأسماء'),('people','أعلام في الإحالات'),
   ('latepeople','الأسماء المتأخرة'),('laterecords','السجلات المتأخرة'),('families','الأسر'),
   ('relationships','العلاقات'),('witnesses','مقارنة الشواهد'),('claims','المعلومات'),('gaps','أسئلة البحث'),
@@ -107,6 +108,7 @@ home+=section('مسارات البحث' ,grid([
 home+=section('ما الجديد؟',notice(f'الإصدار {version} · {date}',e(d['releases'][-1]['changes'][0])+' '+link('updates.html','عرض تفاصيل التغيير'))+'<div class="action-row">'+link('research.html','عرض الفجوات وطرق الوصول','primary')+link('contribute.html','ساهم بتصحيح موثق','button')+'</div>','progress')
 page('index.html','ذاكرة أريحا','أرشيف تاريخي لأريحا في إدلب، الدفاتر العثمانية والأسماء والأسر والمصادر والفجوات مع بيان درجات التحقق.',home)
 page('history.html','تاريخ أريحا عبر العصور','مدخل إلى تاريخ أريحا السورية، مع مواضع الشواهد وأسئلة التحقيق لكل فترة.',render_articles(heading, section, refs, link, e))
+page('memory.html','ذاكرة أريحا المصوّرة والشفوية','صور أثرية مرخصة وإحالات موثقة إلى شهادات عن أريحا السورية.',render_memory(heading,section,link,ext,e))
 page('relationships.html','العلاقات بين السجلات','الأشخاص والأسر والأماكن والوثائق، مع دليل الصلة ودرجة تحققها.',render_relationships(d,heading,section,card,refs,badge,link,e))
 # Sources
 body=heading('مكتبة المصادر','تصنيف المادة والإتاحة وموضع الاستناد، مع ربط كل مرجع بما يستند إليه وما ينقصه.')
@@ -303,6 +305,9 @@ for n in d['candidates']:
 for case in d['comparisons']:
  rec('witnesses',case['id'],case['title'],case['question'],'witnesses.html#'+case['id'],
      case['question']+' '+case['finding']+' '+' '.join(item[0] for item in case['sides']))
+for item in d['memory']:
+ rec('memory',item['id'],item['title'],item['period'],'memory.html#'+item['id'],
+     item['title']+' '+item['period']+' '+item['refs']+' ذاكرة أريحا')
 search_metadata(d,index)
 # exports
 import csv

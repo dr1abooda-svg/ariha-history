@@ -9,6 +9,7 @@ def search_metadata(data, records):
         "archives": {item["id"]: item for item in data["archives"]},
         "claims": {item[0]: item for item in data["claims"]},
         "relationships": {item["id"]: item for item in data["relationships"]},
+        "memory": {item["id"]: item for item in data.get("memory", [])},
         "latepeople": {item["id"]: item for item in data["latePeople"]},
         "laterecords": {item["id"]: item for item in data["lateRecords"]},
     }
@@ -23,6 +24,8 @@ def search_metadata(data, records):
         item = objects.get(category, {}).get(ident)
         if category == "relationships":
             eras, places, level = [item["era"]], item["places"], item["level"]
+        elif category == "memory":
+            eras, places, level = ["modern"], [item["place"]], item["level"]
         elif category == "articles":
             eras = article_eras[ident]
             places = ["L01"]

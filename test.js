@@ -101,3 +101,16 @@ for(const comparison of d.comparisons){
 assert.ok(witnesses.includes("قراءات قائمة ١٥٣٦"));
 assert.ok(witnesses.includes("الأصل غير متاح للمقابلة"));
 console.log("PASS: comparison locators, stable citations, and original-access distinctions");
+
+const memoryPage=fs.readFileSync("memory.html","utf8");
+assert.equal(d.memory.length,3);
+for(const item of d.memory){
+ assert.equal(search(item.id,index)[0].href,"memory.html#"+item.id);
+ assert.ok(memoryPage.includes('id="'+item.id+'"'));
+}
+assert.ok(memoryPage.includes("ruweiha-1940.jpg")&&memoryPage.includes("ruweiha-2009.jpg"));
+assert.ok(memoryPage.includes("Licence Ouverte 2.0")&&memoryPage.includes("CC BY-SA 3.0"));
+assert.ok(!memoryPage.includes("<video")&&!memoryPage.includes("<audio"));
+assert.ok(d.timeline.some(t=>t.id==="T41"&&t.gregorianRange[0]===1940));
+assert.ok(d.timeline.some(t=>t.id==="T42"&&t.gregorianRange[0]===2009));
+console.log("PASS: licensed image records and external oral-history reference");

@@ -132,3 +132,19 @@ d['releases'].append(dict(
         'ربط اختلافات القراءات بطلب النسخة المصوّرة والإبقاء على حالتها الترجيحية.',
     ],
 ))
+
+from local_memory import add_memory
+
+add_memory(d, date)
+version = d['version'] = '3.8'
+sources = {source['id']: source for source in d['sources']}
+d['releases'].append(dict(
+    d['releases'][-1],
+    version=version,
+    sources=len(sources),
+    changes=[
+        'إضافة معرض للرويحة يقارن صورتين مؤرختين ومرخّصتين من ١٩٤٠ و٢٠٠٩.',
+        'إتاحة إحالة إلى شهادة عن أريحا مرتبطة بالمدينة، مع فصل زمن المقابلة عن زمن الوقائع.',
+        'إدراج الصور وروابط الذاكرة في البحث وإتاحة مشاهدة مصادرها ومواضعها على الخريطة والخط الزمني.',
+    ],
+))

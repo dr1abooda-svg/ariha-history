@@ -127,3 +127,23 @@ body[data-page="history.html"] .article-contents {
     grid-template-columns: 1fr;
   }
 }
+
+.memory-photo {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.memory-photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.memory-photo figcaption {
+  padding: .75rem 1rem 1rem;
+}
+
+.memory-photo h3 {
+  margin-block: 0 .35rem;
+}
