@@ -915,3 +915,23 @@ d["releases"].append(dict(
         "توثيق اختلاف نطاق تقديرات سكان أريحا والنزوح في تقرير نيسان ٢٠١٥.",
     ],
 ))
+
+from source_collations_and_scans import add_source_collations_and_scans
+
+add_source_collations_and_scans(d, date)
+version = d["version"] = "3.9.32"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين ثاني مدفني ريحا في نقل بوكوك من طبعة النقوش اليونانية وإضافة شاهد قبر البارة المؤرخ بسنة ٥٢٤هـ.",
+        "ترجيح قراءة ٩٦٠ لرسم البنّاك في نصيبين وتعيين رمز رف رسالة داغتكين التي تفرّغ الحكم ١٩١.",
+        "ربط بطاقتَي التصوير الجوي لعين لاروز من ١٩٣٥ و١٩٣٨ وإضافة مواقع مشروع مياه الشرب لسنة ٢٠٢٠ في محيط أريحا.",
+    ],
+))

@@ -16,6 +16,7 @@ from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILD
 from parallel_registers_and_heritage import ABBREVIATED_LOCATORS, KAZCI, KKA3, KKA3_CODE, SUMMARY_279, SUMMARY_422, SUMMARY_PERIOD, TKGM_FOLIOS
 from place_research import WAQF
 from register_and_monument_research import CAKAR, OZTURK_CENSUS
+from source_collations_and_scans import HARRAN, HARRAN_FINDING
 from waqf_and_site_layers import LOISEAU_WAQF
 from waterworks_and_court_research import DAGTEKIN, KABACIK, KABACIK_PDF
 from yearbook_evidence import SAL1314, SAL1326
@@ -77,6 +78,10 @@ records[0]["known"] += " وتحيل الأطروحة إلى ص١٢٦ من سجل
 records[0]["known"] += " ويقابل نقل قازجي ص١٠٧ و١٠٨ من دفتر ٣٧٢٤ في قسم عينتاب؛ صفحات أريحا تحتاج تعيينًا."
 records[0]["refs"] += " S263"
 records[0]["links"].append((KAZCI, "إحالتا ص١٠٧ و١٠٨ لقسم عينتاب"))
+order_access = next(entry for entry in records if entry["id"] == "A12")
+order_access["known"] += " " + HARRAN_FINDING
+order_access["links"].append((HARRAN, "بطاقة النسخة الورقية في جامعة حرّان"))
+order_access["refs"] += " S298"
 waqf_access = next(entry for entry in records if entry["id"] == "A15")
 waqf_access["refs"] += " S258"
 waqf_access["related"].append(("archive-access.html#A26", "رقم دفتر الأوقاف لدى الحافظ"))
