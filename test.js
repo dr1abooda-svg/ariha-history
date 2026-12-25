@@ -60,7 +60,11 @@ assert.ok(d.gaps.every(g=>g.reviewLog?.length&&g.lastUpdate===g.reviewLog.at(-1)
 assert.ok(d.gaps.find(g=>g.id==="G10").refs.includes("S43"));
 assert.equal(d.timeline.find(t=>t.id==="T05").refs,"S43 S09");
 assert.ok(d.timeline.some(t=>t.id==="T40"&&t.places==="L01"));
-assert.ok(!fs.readFileSync("contribute.html","utf8").includes("/issues/new"));
+const correctionPage=fs.readFileSync("contribute.html","utf8");
+assert.ok(correctionPage.includes("form-action &apos;none&apos;"));
+assert.ok(correctionPage.includes("connect-src &apos;none&apos;"));
+assert.ok(correctionPage.includes("site.js?v="));
+assert.doesNotMatch(correctionPage,/\/issues\/new|metrics\.js|cloudflareinsights\.com|private-contribute\.html/);
 console.log("PASS: five research articles, source references, fourteen access cards and saved editorial reviews");
 
 const {readPeriod,matchesPeriod,appendPeriod}=require("./period-filter");
