@@ -7,6 +7,7 @@ from witness_comparison import render_witnesses
 from local_memory import render_memory
 from register_positions import render_register_positions
 from access_guide import records as access_records
+from fiscal_subtotals_and_landscape import REVENUE_GROUPS, SUM_LIMIT
 import html, re, urllib.parse
 def e(s):return html.escape(str(s if s is not None else ''),quote=True)
 def js(s):return json.dumps(s,ensure_ascii=False,separators=(',',':')).replace('</',r'<\/')
@@ -227,8 +228,21 @@ body+=grid([
 ])
 body+=section('الفئات المسجلة',table(['المحلة','خانات','مجردون','أئمة'],[['عليم','168','40','3'],['الثانية','225','59','5'],['الإجمالي','393','99','8']],'نقل من النص المنشور؛ مجموع الفئات لا يعني عدد الأشخاص المختلفين')+refs('S01')+'<p>التقدير الشرطي 2,072 نسمة إذا افترضنا خمسة أفراد لكل خانة واستقلال الفئتين الأخريين. '+link('claims.html#C10','الافتراض والحدود')+'</p>'+link('names.html','فهرس 500 بند ترجيحي','primary'))
 body+=render_register_positions(globals())
-body+=section('السكان والاقتصاد',table(['البند','آقجة','المصدر'],[['الحاصل','46,680',link('claims.html#C13','C13')],['مقاطعات ورسوم السلطان','15,200',link('claims.html#C14','C14')],['البادهوا','3,500',link('claims.html#C14','C14')]],'مبالغ مسجلة في أسطر منفصلة. يحتاج جمعها إلى التحقق من التداخل.')+notice('قيد الزيت وتحويل العملة',link('witnesses.html#W13','مقارنة البارة والآقجة والسلطاني')+' · '+link('claims.html#C119','قيود الزيت المقارنة')+' · '+link('claims.html#C15','طريقة حساب وزن القطع'))+refs('S01 S126 S127')+gaplinks(['G08','G07'])+table(['السنة','العدد المذكور','الدلالة'],[['1536','2,072',link('claims.html#C10','تقدير مشروط')],['1876 (سنة النشر)','3,000 تقريبًا',link('claims.html#C25','تقدير في دليل بيدكر')],['أواخر العهد العثماني','4,106',link('claims.html#C26','ورد في الغزي')],['2004','39,501',link('claims.html#C27','تعداد المدينة')]],'القيم تختلف في منهج العد ولا يصلح حساب نمو متجانس منها'),'economy')
-body+=section('بنود اقتصادية في العرض السابق',table(['البند','القيمة (آقجة)','الإحالة'],[[e(label),e(value),link('sources.html#S01','S01')] for label,value in [('الزيت','36,000'),('بدل الحبوب','5,000'),('حمام فوقاني','1,200'),('حمام تحتاني','2,880'),('عشر البساتين','600'),('خراج البساتين / الكروم','1,000'),('الصباغة','1,200'),('باشخانة','3,000'),('القبان مع العرصة','3,000'),('رسوم عرفية ومعز ونحل','8,000'),('بادهوا','3,500')]],'أرقام من العرض السابق للمدونة والنقل الرسمي؛ لا تجمع البنود قبل التحقق من مواقعها')+gaplinks(['G08']))
+revenue_tables=[]
+for group_name, entries, written_total in REVENUE_GROUPS:
+ rows=[[e(label),f'{amount:,}'] for label,amount in entries]
+ if written_total is not None:
+  rows.append(['<strong>المجموع المكتوب في الدفتر</strong>',f'<strong>{written_total:,}</strong>'])
+ revenue_tables.append(table(['البند','القيمة (آقجة)'],rows,group_name))
+body+=section('مجموعا الجباية وقيد البادهوا',
+              '<p>دفتر ٣٩٧، ص٥٣٧ من الجزء المصوّر وص٣٣٤ من النقل الرسمي.</p>'
+              +''.join(revenue_tables)
+              +'<p>'+e(SUM_LIMIT)+'</p>'
+              +link('witnesses.html#W41','مقابلة الصورة بالنقل الرسمي','button')
+              +refs('S01 S03')+gaplinks(['G08','G07'])
+              +notice('قيد الزيت وتحويل العملة',link('witnesses.html#W13','مقارنة البارة والآقجة والسلطاني')+' · '+link('claims.html#C119','قيود الزيت المقارنة')+' · '+link('claims.html#C15','طريقة حساب وزن القطع')),
+              'economy')
+body+=section('أعداد السكان في الشواهد',table(['السنة','العدد المذكور','الدلالة'],[['1536','2,072',link('claims.html#C10','تقدير مشروط')],['1876 (سنة النشر)','3,000 تقريبًا',link('claims.html#C25','تقدير في دليل بيدكر')],['أواخر العهد العثماني','4,106',link('claims.html#C26','ورد في الغزي')],['2004','39,501',link('claims.html#C27','تعداد المدينة')]],'تختلف القيم في منهج العد وتحتاج مقارنة النمو إلى بيانات متجانسة'))
 body+=notice('الزيت في صور دفتر ٣٩٧',link('witnesses.html#W08','قابل قيد ريحا مع معر بونية ومعر دبسة','button'))
 body+=notice('ناحية جبل بني عليم في الدفتر نفسه',ext(sources['S03']['url']+'#page=133','فتح ص٥٧٣ · بداية الناحية')+' · '+link('evidence.html#villages','جدول القرى الإحدى عشرة')+' · '+link('evidence.html#farms','جدول المزارع الأربع عشرة')+' · '+refs('S03 S27'))
 body+=notice('مسار الوصول والتحقق',link('archive-access.html#A04','رابط الحافظ والمقابلة')+' · '+link('archive-access.html#A05','النقل الرسمي المتاح'))

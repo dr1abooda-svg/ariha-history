@@ -726,3 +726,24 @@ d["releases"].append(dict(
         "إضافة مشهدَي كفرلاتا ومئذنتها المؤرخين في الفهرس بسنتَي ١٩٤٠ و١٩٦٣.",
     ],
 ))
+
+from fiscal_subtotals_and_landscape import add_fiscal_subtotals_and_landscape
+
+add_fiscal_subtotals_and_landscape(d, date)
+version = d["version"] = "3.9.24"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة مجموعَي قيد ريحا في ص٥٣٧ من دفتر ٣٩٧ وتعيين موضع البادهوا. عرض البنود في جدول جديد.",
+        "تعيين صفحتَي الصرف بحلب في أيام كمال الدين الحائك وإضافتهما للمقارنة مع حساب ريحا.",
+        "مقابلة قراءتَي أسماء نقش عين كفرلاتا وروايات حصار كفرلاثا وبصرفوت وتأريخ تملّكهما.",
+        "إضافة اللقطة الجوية ٢٥٣٣٧ للرويحة من سنة ١٩٤٠، ومقابلة تقريري أضرار مساجد كفرلاتا سنة ٢٠٢٠.",
+    ],
+))

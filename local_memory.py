@@ -65,6 +65,16 @@ KAFR_LATA_PHOTO = dict(
     permission="public", place="L03", refs="S133", event="T91", gap="G10 G15",
 )
 
+RUWEIHA_VIEW = dict(
+    id="M08", title="جدران الحقول والمباني في محيط الرويحة", date="1940", timeLabel="١٩٤٠",
+    creator="جيش المشرق، مجموعة المعهد الفرنسي للشرق الأدنى وبدعم من التحالف الدولي لحماية التراث",
+    locator="IFPO 25337، HAL 03197912", link="https://hal.science/hal-03197912",
+    asset="memory-media/ruweiha-25337.jpg", dimensions=(3072, 2048),
+    alt="صورة جوية مائلة تظهر جدران حقول وبقايا مبنى حجري في محيط الرويحة",
+    license="Licence Ouverte 1.0", licenseLink="https://en.wikisource.org/wiki/fr:Licence_Ouverte,_version_1.0",
+    permission="public", place="L14", refs="S238", event="T181", gap="G15",
+)
+
 TESTIMONY = dict(
     id="M03", title="بداية الحراك في أريحا وتشكيل هيئة المدرسين الأحرار",
     eventPeriod="بدايات الحراك منذ ٢٠١١", recorded="٣ آب ٢٠٢١",
@@ -143,7 +153,7 @@ def sort_timeline(data):
 
 
 def add_city_memory(data, release_date):
-    validate_media([*ARCHIVE_PHOTOS, CITY_PHOTO, AERIAL_PHOTO, KAFR_LATA_PHOTO])
+    validate_media([*ARCHIVE_PHOTOS, CITY_PHOTO, AERIAL_PHOTO, KAFR_LATA_PHOTO, RUWEIHA_VIEW])
     data["memory"].extend(add_photos(data, public_photos([CITY_PHOTO]), release_date))
     item = CITY_PHOTO_REFERENCE
     key = item["refs"]
@@ -171,7 +181,7 @@ def add_city_memory(data, release_date):
 def render_memory(heading, section, link, ext, escape):
     body = heading("ذاكرة أريحا المصوّرة والشفوية", "صور مؤرخة من المدينة ومحيطها وإحالات إلى شهادات عن تاريخها المعاصر.")
     body += '<nav class="article-contents" aria-label="مواد الذاكرة">' + (
-        link("#ariha-city", "أريحا في الصور") + link("#ruweiha", "الرويحة عبر صورتين")
+        link("#ariha-city", "أريحا في الصور") + link("#ruweiha", "الرويحة في الصور")
         + link("#aerial-photos", "عين لاروز من الجو")
         + link("#kafr-lata-photo", "مئذنة كفرلاتا ومقبرتها")
         + link("#oral-history", "شهادة عن أريحا")
@@ -218,7 +228,8 @@ def render_memory(heading, section, link, ext, escape):
         '<div class="witness-pair">' + "".join(map(photo_figure, public_photos(ARCHIVE_PHOTOS))) + '</div>'
         '<p class="witness-finding">تُظهر صورة ١٩٤٠ توزيع المباني والحقول، وتبيّن صورة ٢٠٠٩ تفاصيل أقواس البازيليكا. '
         'اختلاف زاوية الرؤية يمنع تأريخ تغيّر مبنى بعينه اعتمادًا على الصورتين وحدهما.</p>'
-        '<div class="refs">' + link("map.html#L14", "موضع الرويحة في خريطة الأرشيف", "ref")
+        + photo_figure(RUWEIHA_VIEW)
+        + '<div class="refs">' + link("map.html#L14", "موضع الرويحة في خريطة الأرشيف", "ref")
         + " " + ext("https://whc.unesco.org/en/list/1348/maps/", "خرائط اليونسكو للموقع ١٣٤٨")
         + " " + link("evidence.html#D04", "أطلس ولاية حلب ١٩١٣", "ref") + "</div>",
         "ruweiha",
