@@ -10,10 +10,11 @@ BUTLER = "https://archive.org/details/h-c-butler-early-churches-in-syria-fourth-
 BUTLER_PAGE = BUTLER + "/page/n54/mode/1up"
 FOURDRIN = "https://www.persee.fr/doc/acths_1260-8726_1995_act_118_1_6747"
 SYRIA = "https://www.persee.fr/doc/syria_0039-7946_1998_num_75_1_7557"
-KKA = (
-    "https://www.tkgm.gov.tr/sites/default/files/users/user61/"
-    "Kuyud-%C4%B1%20Kadime%20Ar%C5%9Fiv%20Katalogu.pdf#page=166"
+KKA_VIEWER = (
+    "https://viewer.joomag.com/kuy%C3%9Bd-i-kad%C3%8Eme-ar%C5%9E%C4%B0v-katalo%C4%9Eu/"
+    "0078088001440537970/"
 )
+KKA = KKA_VIEWER + "p166"
 KKA_CODE = "TKG. KK.TTd.389"
 SAL1305 = SAL_BASE + "130500000016"
 SAL1305_PAGE = SAL1305 + "#page=183"

@@ -819,3 +819,28 @@ d["releases"].append(dict(
         "تعيين قرار نقل مدير ناحية أريحا في ١٩٣٧ ومصدر نطاق مشروع المياه المشترك عام ٢٠٢٣.",
     ],
 ))
+
+from parallel_registers_and_heritage import add_parallel_registers_and_heritage
+
+add_parallel_registers_and_heritage(d, date)
+version = d["version"] = "3.9.28"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    places=len(d["places"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    changes=[
+        "تعيين رقم النسخة الموازية لتحرير ٣٩٧ وصفحات ريحا في الإجمالات ٤٢٢ و٢٧٩ و٢٨٠.",
+        "مقابلة مجلسَي أريحا في سالنامة ١٣٠٨هـ وإضافة سبعة مواضع أسماء، وتعيين صفحتَي عينتاب في إحالة دفتر النفوس.",
+        "تعيين خبر البارة في زبدة الحلب ومقابلة وصف الأديرة ويوميات زيارة البارة وسرجيلا.",
+        "إضافة صورة Tur’an من ١٩٤٠ ورصد حالة دللوزة والبارة وسرجيلا في تقارير ٢٠٢٣ و٢٠٢٦.",
+    ],
+))
