@@ -43,6 +43,17 @@ CITY_PHOTO_REFERENCE = dict(
     permission="link", place="L01", refs="S58", event="T47",
 )
 
+AERIAL_PHOTO = dict(
+    id="M06", title="صورة جوية لعين لاروز", date="1935-06-14", timeLabel="١٤ حزيران ١٩٣٥",
+    creator="جيش المشرق، مجموعة المعهد الفرنسي للشرق الأدنى",
+    locator="IFPO 22596، HAL 02485597", link="https://hal.science/hal-02485597",
+    asset="memory-media/ain-larouz-1935.jpg", dimensions=(1953, 1482),
+    alt="صورة جوية عمودية بالأبيض والأسود تظهر رقعة صخرية وأبنية متفرقة في عين لاروز",
+    location="تُعرّف بطاقة الحافظ موضع اللقطة بعين لاروز في منطقة أريحا، ويظهر تاريخ الالتقاط على إطارها.",
+    license="Licence Ouverte 1.0", licenseLink="https://en.wikisource.org/wiki/fr:Licence_Ouverte,_version_1.0",
+    permission="public", place="L25", refs="S90", event="T69", gap="G15",
+)
+
 TESTIMONY = dict(
     id="M03", title="بداية الحراك في أريحا وتشكيل هيئة المدرسين الأحرار",
     eventPeriod="بدايات الحراك منذ ٢٠١١", recorded="٣ آب ٢٠٢١",
@@ -121,7 +132,7 @@ def sort_timeline(data):
 
 
 def add_city_memory(data, release_date):
-    validate_media([*ARCHIVE_PHOTOS, CITY_PHOTO])
+    validate_media([*ARCHIVE_PHOTOS, CITY_PHOTO, AERIAL_PHOTO])
     data["memory"].extend(add_photos(data, public_photos([CITY_PHOTO]), release_date))
     item = CITY_PHOTO_REFERENCE
     key = item["refs"]
@@ -150,6 +161,7 @@ def render_memory(heading, section, link, ext, escape):
     body = heading("ذاكرة أريحا المصوّرة والشفوية", "صور مؤرخة من المدينة ومحيطها وإحالات إلى شهادات عن تاريخها المعاصر.")
     body += '<nav class="article-contents" aria-label="مواد الذاكرة">' + (
         link("#ariha-city", "أريحا في الصور") + link("#ruweiha", "الرويحة عبر صورتين")
+        + link("#aerial-photos", "عين لاروز من الجو")
         + link("#oral-history", "شهادة عن أريحا")
     ) + "</nav>"
 
@@ -178,6 +190,11 @@ def render_memory(heading, section, link, ext, escape):
         photo_figure(CITY_PHOTO) + reference
         + '<div class="refs">' + link("map.html#L01", "موضع المدينة في الخريطة", "ref") + '</div>',
         "ariha-city",
+    )
+    body += section(
+        "عين لاروز من الجو", photo_figure(AERIAL_PHOTO)
+        + '<div class="refs">' + link("map.html#L25", "بطاقة موضع التصوير", "ref") + '</div>',
+        "aerial-photos",
     )
     body += section(
         "الرويحة من الجو وعلى الأرض",

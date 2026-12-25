@@ -286,3 +286,26 @@ d["releases"].append(dict(
         "توثيق مسح أضرار آثار البارة سنة ٢٠٢٣ وتحديث عرض نتائج السالنامات من صفحاتها المصوّرة.",
     ],
 ))
+
+from inscription_research import add_inscription_research
+
+add_inscription_research(d, date)
+version = d["version"] = "3.9.4"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    timelineEvents=len(d["timeline"]),
+    latePeople=len(d["latePeople"]),
+    lateRecords=len(d["lateRecords"]),
+    changes=[
+        "مقابلة نص نقوش ريحا وكفرلاتا في طبعة ١٩٠٨ وإضافة شاهد مدافن مغر رمضان المؤرخ بتموز ٣٨٦م.",
+        "توثيق حصن كفرلاثا في زبدة الحلب، وقراءة سالنامات ١٢٨٤ و١٢٨٥ و١٢٩٠هـ في باب إدارة الناحية.",
+        "توسيع مقابلة أسماء المواضع إلى ٢١ قيدًا ومراجعة سطر الزيت والفارق في مجموع الروج في نقل العوارض.",
+        "نشر لقطة عين لاروز من ١٩٣٥ وتوثيق مرحلة من تأهيل طريق إدلب وأريحا في تشرين الأول ٢٠٢٦.",
+    ],
+))
