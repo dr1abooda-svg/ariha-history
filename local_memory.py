@@ -75,6 +75,17 @@ RUWEIHA_VIEW = dict(
     permission="public", place="L14", refs="S238", event="T181", gap="G15",
 )
 
+DALLOZE_VIEW = dict(
+    id="M09", title="خرائب دللوزة في صورة جوية عمودية", date="1930", timeLabel="١٩٣٠",
+    creator="جيش المشرق، مجموعة المعهد الفرنسي للشرق الأدنى والتحالف الدولي لحماية التراث",
+    locator="IFPO 22672، HAL 02521171، رقم الإطار ٦٩٢/١٤", link="https://hal.science/hal-02521171",
+    asset="memory-media/dalloze-22672.jpg", dimensions=(2098, 1574),
+    alt="صورة جوية عمودية بالأبيض والأسود لخرائب دللوزة والحقول المحيطة بها",
+    location="يوضع موضع الالتقاط على وجه التقريب في بطاقة الحافظ.",
+    license="Licence Ouverte 1.0", licenseLink="https://en.wikisource.org/wiki/fr:Licence_Ouverte,_version_1.0",
+    permission="public", place="L39", refs="S242", event="T187", gap="G15",
+)
+
 TESTIMONY = dict(
     id="M03", title="بداية الحراك في أريحا وتشكيل هيئة المدرسين الأحرار",
     eventPeriod="بدايات الحراك منذ ٢٠١١", recorded="٣ آب ٢٠٢١",
@@ -153,7 +164,7 @@ def sort_timeline(data):
 
 
 def add_city_memory(data, release_date):
-    validate_media([*ARCHIVE_PHOTOS, CITY_PHOTO, AERIAL_PHOTO, KAFR_LATA_PHOTO, RUWEIHA_VIEW])
+    validate_media([*ARCHIVE_PHOTOS, CITY_PHOTO, AERIAL_PHOTO, KAFR_LATA_PHOTO, RUWEIHA_VIEW, DALLOZE_VIEW])
     data["memory"].extend(add_photos(data, public_photos([CITY_PHOTO]), release_date))
     item = CITY_PHOTO_REFERENCE
     key = item["refs"]
@@ -183,6 +194,7 @@ def render_memory(heading, section, link, ext, escape):
     body += '<nav class="article-contents" aria-label="مواد الذاكرة">' + (
         link("#ariha-city", "أريحا في الصور") + link("#ruweiha", "الرويحة في الصور")
         + link("#aerial-photos", "عين لاروز من الجو")
+        + link("#dalloze", "دللوزة من الجو")
         + link("#kafr-lata-photo", "مئذنة كفرلاتا ومقبرتها")
         + link("#oral-history", "شهادة عن أريحا")
     ) + "</nav>"
@@ -222,6 +234,11 @@ def render_memory(heading, section, link, ext, escape):
         "كفرلاتا", photo_figure(KAFR_LATA_PHOTO)
         + '<div class="refs">' + link("map.html#L03", "بطاقة كفرلاتا", "ref") + '</div>',
         "kafr-lata-photo",
+    )
+    body += section(
+        "دللوزة من الجو", photo_figure(DALLOZE_VIEW)
+        + '<div class="refs">' + link("map.html#L39", "بطاقة دللوزة", "ref") + '</div>',
+        "dalloze",
     )
     body += section(
         "الرويحة من الجو وعلى الأرض",

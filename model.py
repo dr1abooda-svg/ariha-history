@@ -747,3 +747,25 @@ d["releases"].append(dict(
         "إضافة اللقطة الجوية ٢٥٣٣٧ للرويحة من سنة ١٩٤٠، ومقابلة تقريري أضرار مساجد كفرلاتا سنة ٢٠٢٠.",
     ],
 ))
+
+from dalloze_and_register_readings import add_dalloze_and_register_readings
+
+add_dalloze_and_register_readings(d, date)
+version = d["version"] = "3.9.25"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة نقشي دللوزة وصورتها الجوية ومعاينتها المصوّرة بقيد دير لوزة ووقفه في تحرير ٣٩٧.",
+        "تعيين خبر تملّك كفرلاثا في متن مسالك الأبصار، ومراجعة التأريخ في ضوء اختلاف الروايات.",
+        "مقابلة قيد ٢٨٥ سلطانيًا سنويًا لكفرلاتا والنيرب بصورته، وإضافة أربع قراءات إلى دليل أسماء ريحا.",
+        "مراجعة قراءة الأب في قيد أبي بكر بمثال علامة الإحالة من الدفتر نفسه.",
+    ],
+))
