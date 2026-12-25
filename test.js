@@ -114,3 +114,9 @@ assert.ok(!memoryPage.includes("<video")&&!memoryPage.includes("<audio"));
 assert.ok(d.timeline.some(t=>t.id==="T41"&&t.gregorianRange[0]===1940));
 assert.ok(d.timeline.some(t=>t.id==="T42"&&t.gregorianRange[0]===2009));
 console.log("PASS: licensed image records and external oral-history reference");
+
+assert.equal(d.timeline.find(t=>t.id==="T43").places,"");
+assert.equal(d.timeline.find(t=>t.id==="T44").places,"L01");
+assert.equal(d.timeline.find(t=>t.id==="T44").gregorianRange[0],2026);
+assert.ok(d.articles.find(article=>article.id==="contemporary").refs.includes("S53"));
+console.log("PASS: recent education and judiciary reports retain their geographic scope");

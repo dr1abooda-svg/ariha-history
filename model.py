@@ -148,3 +148,17 @@ d['releases'].append(dict(
         'إدراج الصور وروابط الذاكرة في البحث وإتاحة مشاهدة مصادرها ومواضعها على الخريطة والخط الزمني.',
     ],
 ))
+
+from recent_ariha import add_recent_updates
+
+add_recent_updates(d, date)
+version = d['version'] = '3.8.1'
+sources = {source['id']: source for source in d['sources']}
+d['releases'].append(dict(
+    d['releases'][-1],
+    version=version,
+    sources=len(sources),
+    changes=[
+        'إضافة خبرين عن التعليم والقضاء في ٢٠٢٦ مع تمييز المدينة عن منطقة الخدمات التعليمية.',
+    ],
+))
