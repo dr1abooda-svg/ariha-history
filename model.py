@@ -546,3 +546,27 @@ d["releases"].append(dict(
         "توثيق خبر بدء تجهيز سوق أريحا الوقفي سنة ٢٠٢٢ وتكليفات أربعة مجالس محلية سنة ٢٠٢٥.",
     ],
 ))
+
+from court_and_rural_history_research import add_court_and_rural_history
+
+add_court_and_rural_history(d, date)
+version = d["version"] = "3.9.16"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    places=len(d["places"]),
+    timelineEvents=len(d["timeline"]),
+    latePeople=len(d["latePeople"]),
+    lateRecords=len(d["lateRecords"]),
+    changes=[
+        "إضافة رسالة قاضي أريحا في دفتر المهمة ٧٣، ومقارنة ذكر عبد الرحمن الشافعي بتراجم العاري وذيب ورواية آل المفتي.",
+        "تعيين ثلاثة قيود من دفتر الأحكام المالية لسنة ١٦٨٤، مع مواضعها وصيغ أسماء القرى والمزارع والقراءات المتباينة.",
+        "ربط دراسة العينات النباتية بتل المسطومة ومقابلة اسم أورم الجوز بين معجم ياقوت والدفتر المالي وقائمة الغزي.",
+        "إضافة القرار المفهرس بشأن مجلس أريحا وسجلات المجالس سنة ٢٠١٧ إلى الخط الزمني.",
+    ],
+))

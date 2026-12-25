@@ -161,13 +161,16 @@ body+=section('قرائن نسب جديدة في النصوص المتأخرة',
 page('families.html','الأسر التاريخية','سبع أسر في نهر الذهب وأسماؤها البديلة والأعلام والإحالات.',body)
 body=heading('آل المفتي','الألقاب والروايات التاريخية بحسب مصدرها، مع مسار تحقق مستقل.')+familycard(d['families'][0])
 body+=section('محمد نوري أفندي في السالنامة والتقريظ',f'<p>{e(claims["C120"][4])}</p>'+refs('S130 S62 S66 S63')+claimlinks(['C56','C120']),'mufti-nuri')
+body+=section('شواهد على الإفتاء في أريحا',
+ f'<p>{e(claims["C167"][4])}</p><p>{e(claims["C171"][4])}</p><p>{e(claims["C176"][4])}</p>'+refs('S172 S174 S175 S180')+
+ '<div class="action-row">'+link('witnesses.html#W25','قارن الأمر السلطاني والترجمة ورواية الأسرة','button')+'</div>','mufti-witnesses')
 body+=section('السؤال البحثي',gaplinks(['G05','G04'])+notice('الخطوة التالية',e(gaps['G05']['next'])))
 page('family-mufti.html','آل المفتي عبر المصادر','ملف الأسرة: الأسماء والأعلام وشواهد محمد نوري أفندي وتاريخ الإفتاء في أريحا.',body,'families.html')
 # Names: static referral people + browser pagination for 500
 body=heading('فهرس الأسماء','قراءات منقولة من المدونة وليست تفريغًا محققًا من الأصل. كل بند له معرّف ثابت مستقل عن تشابه الأسماء.')
 body+=notice('حالة القائمة','أُتيح أصل دفتر ١٥٣٦. تنتظر الأسماء مقابلة السطر بقراءتين مستقلتين. توجد سبعة حقول للأب تختلف بين مقتطف المالك وبيانات النسخة السابقة. رقم الصفحة لكل بند تقديري بحسب ترتيب القائمة. '+link('td397.html#register-rows','دليل الأسطر والقراءات الأولية')+' · '+link('updates.html#reading-changes','عرض الاختلافات'),'warning')
 rows=[[e(p[0]),e(p[1]),e(p[2]),e(p[3]),badge(p[4])+refs(p[5])] for p in d['people']]
-body+=notice('سجل الأسماء المتأخرة (من 1724)',link('late-ottoman.html#late-names',f'{len(d["latePeople"])} موضع ذكر اسم في النصوص المتأخرة')+' · '+link('late-ottoman.html#relations','ثلاثة أجيال في حكم 191'))
+body+=notice('الأسماء في المصادر العثمانية',link('late-ottoman.html#late-names',f'{len(d["latePeople"])} موضع ذكر اسم')+' · '+link('late-ottoman.html#R20','أمر ١٥٩٤–١٥٩٥')+' · '+link('late-ottoman.html#relations','ثلاثة أجيال في الحكم ١٩١'))
 body+=section('أسماء وردت بإحالات تاريخية',table(['الاسم','الفترة','المكان','الصفة / حدود الدلالة','الإسناد'],rows,'أسماء وردت بإحالات؛ مستقلة عن قائمة 1536'),'people')
 body+=section('القراءات الاسمية لسنة 1536',controls('names',select('filterQuarter','المحلة',[(x,x) for x in dict.fromkeys(n['quarter'] for n in d['candidates'])])+select('filterFather','حالة الأب',[('disputed','مختلف عليه'),('unknown','غير مقروء'),('tentative','ترجيحي')]))+f'<div id="namesResults" role="region" aria-label="نتائج الأسماء"></div><div id="pager" class="action-row"><button id="prevNames">السابق</button><span id="pageInfo" role="status"></span><button id="nextNames">التالي</button><button id="printNames">طباعة كل المطابقات</button></div><noscript><p>يتطلب البحث تشغيل JavaScript. {link("readings.csv","تنزيل قائمة القراءات كاملة")}</p></noscript>', 'readings')
 page('names.html','فهرس الأسماء','بحث في 500 بند ترجيحي من قائمة 1536 وبيان حالة الاسم والأب والموضع.',body)
