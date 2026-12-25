@@ -935,3 +935,26 @@ d["releases"].append(dict(
         "ربط بطاقتَي التصوير الجوي لعين لاروز من ١٩٣٥ و١٩٣٨ وإضافة مواقع مشروع مياه الشرب لسنة ٢٠٢٠ في محيط أريحا.",
     ],
 ))
+
+from tomb_and_local_register_readings import add_tomb_and_local_register_readings
+
+add_tomb_and_local_register_readings(d, date)
+version = d["version"] = "3.9.33"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "تعيين حجرتي مغر رمضان في طبعة النقوش، وإضافة خبر تبعية سرجة في الدر المنتخب.",
+        "توثيق الاستثناء الصريح للبادهوا في بسامس وإضافة أعداد قصبة أريحا وقيد مفتي إدلب من سالنامة ١٣٠٦هـ.",
+        "إضافة ذكر مقبولة حلبي في جدول تعليم الإناث سنة ١٩٣٧ وتقرير معاينة فسيفساء البارة سنة ٢٠١٧.",
+    ],
+))

@@ -17,6 +17,7 @@ from parallel_registers_and_heritage import ABBREVIATED_LOCATORS, KAZCI, KKA3, K
 from place_research import WAQF
 from register_and_monument_research import CAKAR, OZTURK_CENSUS
 from source_collations_and_scans import HARRAN, HARRAN_FINDING
+from tomb_and_local_register_readings import GAZETTE_CATALOG, GAZETTE_FILE, SCHOOL
 from waqf_and_site_layers import LOISEAU_WAQF
 from waterworks_and_court_research import DAGTEKIN, KABACIK, KABACIK_PDF
 from yearbook_evidence import SAL1314, SAL1326
@@ -73,6 +74,16 @@ record('A28','النسخة الموازية لتحرير ٣٩٧ · مفصّل ح
 record('A29','إجمالات ريحا · دفاتر ٤٢٢ و٢٧٩ و٢٨٠',SUMMARY_PERIOD,'tahrir','catalog','2','الأرشيف العثماني، إسطنبول',ABBREVIATED_LOCATORS,'تعيّن مقدمة نشر تحرير ٣٩٧ مواضع ريحا في الإجمالات الثلاثة. الإجمال ٤٢٢ موازٍ لتحرير ٣٩٧ ونسخته، والإجمالان ٢٧٩ و٢٨٠ مرتبطان بقسم خواص السلطان من مفصّل ٤٥٤.','التعيين من الفهرس. تحتاج مبالغ الإيراد ووحداته إلى مقابلة صور القيود.','اطلب الصفحات المذكورة والصفحات المجاورة وحدد هل السطر للبلدة أم للناحية، وأثبت الفئة والوحدة والمبلغ.',[(SUMMARY_422,'فهرس ٤٢٢ و٢٨٠'),(SUMMARY_279,'فهرس ٢٧٩')],'S04 S262',['G03','G08'],[('archives.html#td422','بطاقة ٤٢٢'),('archives.html#td279','بطاقة ٢٧٩'),('archives.html#td280','بطاقة ٢٨٠')]),
 ]
 add_access_cards(records)
+records.append(record(
+    'A32', 'الجريدة الرسمية · مدرسة إناث أريحا', '١٩٣٧م', 'education', 'catalog', '2',
+    'الأرشيف العسكري الفرنسي (Service historique de la Défense)',
+    GAZETTE_FILE + '؛ الجريدة الرسمية للجمهورية السورية، العدد ٤، ص٦٠–٦٢',
+    'يفهرس الحافظ ملفًا للجريدة من ١ كانون الثاني إلى ٢٤ حزيران ١٩٣٧. وتسمي صفحة إعادة النشر مقبولة حلبي في سطر أريحا المخصص للإناث.',
+    'يصف الفهرس نطاق الملف دون قائمة مفردة بأعداده، وصورة العدد ٤ مطلوبة.',
+    'اطلب التحقق من وجود العدد ٤ وصورة الغلاف وصفحات ٦٠–٦٢ مع رأس القرار الملحق بها، ورقمه وتاريخه.',
+    [(GAZETTE_CATALOG, 'فهرس الأرشيف العسكري الفرنسي، ص٣٨'), (SCHOOL, 'جدول الأسماء في إعادة النشر')],
+    'S309 S307', ['G15'], [('evidence.html#D72', 'شاهد مدرسة الإناث'), ('timeline.html#T243', 'بطاقة ١٩٣٧')],
+))
 records[0]["links"].append((YILDIRIM_CATALOG, "رقم الرسالة وفهرسها 460618"))
 records[0]["known"] += " وتحيل الأطروحة إلى ص١٢٦ من سجل عينتاب الشرعي ١٤٤ لأمر بدء تعداد حلب وتوابعها."
 records[0]["known"] += " ويقابل نقل قازجي ص١٠٧ و١٠٨ من دفتر ٣٧٢٤ في قسم عينتاب؛ صفحات أريحا تحتاج تعيينًا."
@@ -82,6 +93,10 @@ order_access = next(entry for entry in records if entry["id"] == "A12")
 order_access["known"] += " " + HARRAN_FINDING
 order_access["links"].append((HARRAN, "بطاقة النسخة الورقية في جامعة حرّان"))
 order_access["refs"] += " S298"
+mufti_access = next(entry for entry in records if entry["id"] == "A20")
+mufti_access["known"] += " وتسمّي سالنامة ١٣٠٦هـ محمد طاهر أفندي مفتيًا لقضاء إدلب في ص١٤٩."
+mufti_access["related"].append(("late-ottoman.html#R49", "السالنامة التي تسمّي مفتي إدلب"))
+mufti_access["refs"] += " S306"
 waqf_access = next(entry for entry in records if entry["id"] == "A15")
 waqf_access["refs"] += " S258"
 waqf_access["related"].append(("archive-access.html#A26", "رقم دفتر الأوقاف لدى الحافظ"))
@@ -151,4 +166,4 @@ def export():
  with open('archive-access.csv','w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f,lineterminator='\n')
   w.writerow(['معرف','العنوان','الفترة','نوع المادة','حالة الوصول','الأولوية','الحافظ / المسار','رقم الحفظ','المعروف','القيد','الطلب','الروابط','المصادر','الفجوات','تاريخ التحديث'])
-  for r in records:w.writerow([r['id'],r['title'],r['period'],types[r['kind']],states[r['state']],priorities[r['priority']],r['holder'],r['code'],r['known'],r['limit'],r['request'],' | '.join(l+': '+u for u,l in r['links']),r['refs'],' '.join(r['gaps']),'2026-12-25' if r['id'] in ('A01','A02','A04','A05','A08','A10','A11','A12','A14','A15','A16','A17','A18','A19','A20','A21','A22','A23','A24','A30','A31') else '2026-12-23'])
+  for r in records:w.writerow([r['id'],r['title'],r['period'],types[r['kind']],states[r['state']],priorities[r['priority']],r['holder'],r['code'],r['known'],r['limit'],r['request'],' | '.join(l+': '+u for u,l in r['links']),r['refs'],' '.join(r['gaps']),'2026-12-25' if r['id'] in ('A01','A02','A04','A05','A08','A10','A11','A12','A14','A15','A16','A17','A18','A19','A20','A21','A22','A23','A24','A30','A31','A32') else '2026-12-23'])
