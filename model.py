@@ -796,3 +796,26 @@ d["releases"].append(dict(
         "إضافة مسقط قلعة أبي سفيان وذكر بئر جب علّون ومقابلة وصف الترميم برصد الزلزال.",
     ],
 ))
+
+from archival_dates_and_ariha_administration import add_archival_dates_and_ariha_administration
+
+add_archival_dates_and_ariha_administration(d, date)
+version = d["version"] = "3.9.27"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "مقابلة وصف كنيسة دللوزة عند بتلر وإضافة رسم برج البارة وقراءة فوردران لتأريخ تحصيناته.",
+        "تعيين رقم دفتر أوقاف حلب ٥٥٦ لدى الحافظ وإظهار فرق التأريخ بين الفهرس والنشر التحقيقي.",
+        "إضافة ٦٥٣ خانة و٤٬١٥٠ نسمة من سالنامة ١٣٠٥هـ ومقابلتها بأعداد النشرات اللاحقة.",
+        "تعيين قرار نقل مدير ناحية أريحا في ١٩٣٧ ومصدر نطاق مشروع المياه المشترك عام ٢٠٢٣.",
+    ],
+))

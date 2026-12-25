@@ -37,9 +37,9 @@ const v31=parse(header+'G15,no_results,4,ariha_search,3.1\nG01,has_results,7,ari
 console.log('PASS: atlas coordinates, no fabricated geometry, historical references, timeline cross-links and versioned report');
 console.log('PASS: dataset counts, 5 normalization pairs, gap links, duplicate name records, field disputes, 7 report checks, no trackers on operator page');
 
-assert.equal(d.evidence.length,38);assert.equal(d.villages.length,11);assert.equal(d.farms.length,14);assert.equal(d.villages.reduce((s,r)=>s+r.households,0),397);assert.equal(d.villages.reduce((s,r)=>s+(r.bachelors??0),0),46);assert.equal(d.villages.reduce((s,r)=>s+r.imams,0),13);assert.equal(d.villages.find(r=>r.id==='V04').bachelors,null);assert.ok(d.evidence.every(r=>r.refs.split(' ').every(id=>idsBy.sources.has(id))));assert.equal(d.claims.find(c=>c[0]==='C22')[5],'verified');assert.ok(ids('بسرفوث').includes('F04'));assert.ok(ids('كفرلاتا').includes('V09'));assert.ok(ids('D09').startsWith('D09'));assert.equal(parse(header+'G16,no_results,2,ariha_search,3.2\n',false,'3.2').total,2);console.log('PASS: evidence catalog, village and farm extraction, total counts, search, source references and 3.2 measurements');
+assert.equal(d.evidence.length,41);assert.equal(d.villages.length,11);assert.equal(d.farms.length,14);assert.equal(d.villages.reduce((s,r)=>s+r.households,0),397);assert.equal(d.villages.reduce((s,r)=>s+(r.bachelors??0),0),46);assert.equal(d.villages.reduce((s,r)=>s+r.imams,0),13);assert.equal(d.villages.find(r=>r.id==='V04').bachelors,null);assert.ok(d.evidence.every(r=>r.refs.split(' ').every(id=>idsBy.sources.has(id))));assert.equal(d.claims.find(c=>c[0]==='C22')[5],'verified');assert.ok(ids('بسرفوث').includes('F04'));assert.ok(ids('كفرلاتا').includes('V09'));assert.ok(ids('D09').startsWith('D09'));assert.equal(parse(header+'G16,no_results,2,ariha_search,3.2\n',false,'3.2').total,2);console.log('PASS: evidence catalog, village and farm extraction, total counts, search, source references and 3.2 measurements');
 
-assert.equal(d.latePeople.length,67);assert.equal(d.lateRecords.length,40);assert.equal(d.lateRelations.length,4);assert.equal(d.lateStats.length,12);
+assert.equal(d.latePeople.length,67);assert.equal(d.lateRecords.length,41);assert.equal(d.lateRelations.length,4);assert.equal(d.lateStats.length,13);
 assert.ok(d.latePeople.every(p=>d.lateRecords.some(r=>r.id===p.record)&&p.refs.split(' ').every(id=>idsBy.sources.has(id))));
 assert.ok(d.lateRelations.every(rel=>[rel.parent,rel.child].every(id=>d.latePeople.some(p=>p.id===id&&p.record===rel.record))));
 assert.ok(d.latePeople.find(p=>p.id==="P05").scope.includes("غير مثبتة"));
@@ -51,6 +51,7 @@ assert.ok(d.lateStats.some(r=>r.record==="R09"&&r.scope==="بلدة أريحا"&
 assert.ok(d.lateStats.some(r=>r.record==="R09"&&r.scope==="ناحية أريحا"&&r.value==="90 قرية"));
 assert.ok(d.lateStats.some(r=>r.record==="R40"&&r.scope==="بلدة أريحا"&&r.value.includes("4,106")));
 assert.ok(d.lateStats.some(r=>r.record==="R40"&&r.scope==="ناحية أريحا"&&r.value==="51 قرية"));
+assert.ok(d.lateStats.some(r=>r.record==="R41"&&r.scope==="بلدة أريحا"&&r.value==="653 خانة؛ 4,150 نسمة"));
 assert.ok(ids("3724").includes("nfs3724"));assert.ok(ids("محمد نجيب").includes("P11"));assert.ok(ids("أحمد فهمي").includes("P16"));assert.ok(ids("الحكم 191").includes("R01"));
 assert.equal(parse(header+'G17,no_results,2,ariha_search,3.3\n').total,2);
 console.log('PASS: late Ottoman register, mentions vs identity, relationship and source references, archival search, 3.3 report');
@@ -62,7 +63,7 @@ for(const record of d.articles){
  assert.ok(index.some(r=>r.kind==="articles"&&r.id===record.id&&r.href==="history.html#"+record.id));
  assert.ok(record.text.every(([,refs])=>refs.split(" ").every(id=>idsBy.sources.has(id))));
 }
-for(let i=1;i<=25;i++){
+for(let i=1;i<=27;i++){
  const id="A"+String(i).padStart(2,"0");
  assert.equal(search(id,index)[0].href,"archive-access.html#"+id);
 }
@@ -75,7 +76,7 @@ assert.ok(correctionPage.includes("form-action &apos;none&apos;"));
 assert.ok(correctionPage.includes("connect-src &apos;none&apos;"));
 assert.ok(correctionPage.includes("site.js?v="));
 assert.doesNotMatch(correctionPage,/\/issues\/new|metrics\.js|cloudflareinsights\.com|private-contribute\.html/);
-console.log("PASS: five research articles, source references, twenty-five access cards and saved editorial reviews");
+console.log("PASS: five research articles, source references, archival access cards and saved editorial reviews");
 
 const {readPeriod,matchesPeriod,appendPeriod}=require("./period-filter");
 const event=id=>d.timeline.find(t=>t.id===id);
@@ -105,9 +106,9 @@ assert.equal(d.relationships.find(r=>r.id==="K06").level,"pending");
 console.log("PASS: filtered Arabic search, separate suggestions and evidence-linked relationships");
 
 const witnesses=fs.readFileSync("witnesses.html","utf8");
-assert.equal(d.comparisons.length,47);
+assert.equal(d.comparisons.length,48);
 for(const comparison of d.comparisons){
- assert.equal(comparison.sides.length,({W01:3,W02:3,W09:3,W10:4,W11:5,W13:4,W14:4,W15:5,W16:6,W17:3,W18:4,W19:3,W20:3,W22:3,W23:8,W24:3,W25:4,W27:8,W29:3,W30:4,W31:5,W32:3,W33:3,W35:3,W37:3,W39:4,W40:3,W42:4,W43:3,W44:5,W46:3,W47:3})[comparison.id]??2);
+ assert.equal(comparison.sides.length,({W01:3,W02:4,W09:3,W10:4,W11:5,W13:4,W14:4,W15:5,W16:6,W17:3,W18:4,W19:3,W20:3,W22:3,W23:8,W24:3,W25:4,W27:8,W29:3,W30:4,W31:5,W32:3,W33:3,W35:3,W37:3,W39:4,W40:3,W42:4,W43:3,W44:5,W46:4,W47:3})[comparison.id]??2);
  assert.ok(comparison.sides.every(([id,locator,status])=>idsBy.sources.has(id)&&locator&&status));
  assert.equal(search(comparison.id,index)[0].href,"witnesses.html#"+comparison.id);
  assert.ok(witnesses.includes('id="'+comparison.id+'"'));
@@ -115,6 +116,16 @@ for(const comparison of d.comparisons){
 assert.ok(witnesses.includes("قراءات قائمة ١٥٣٦"));
 assert.ok(witnesses.includes("الأصل غير متاح للمقابلة"));
 console.log("PASS: comparison locators, stable citations, and original-access distinctions");
+
+const waqfRegister=d.archives.find(item=>item.id==="tk-kka556");
+assert.match(waqfRegister.number,/TKG\. KK\.TTd\.389/);
+assert.match(waqfRegister.description,/٩٩٢هـ.*٩٥٧هـ/);
+assert.equal(waqfRegister.originalReviewed,false);
+assert.match(d.evidence.find(item=>item.id==="D39").limit,/خربة حاس/);
+assert.equal(event("T199").level,"indirect");
+assert.equal(event("T200").era,"modern");
+assert.match(event("T200").description,/العدد المعلن ٣٤٬٠٠٠ مستفيد للمشروع بمجمله/);
+assert.ok(d.articles.every(item=>item.text.some(([,refs])=>refs.split(" ").some(id=>Number(id.slice(1))>=255))));
 
 const memoryPage=fs.readFileSync("memory.html","utf8");
 assert.equal(d.memory.length,9);
@@ -153,9 +164,9 @@ assert.match(d.claims.find(claim=>claim[0]==="C67")[4],/١٨٬٠٠٠/);
 assert.match(d.timeline.find(item=>item.id==="T38").description,/٩٣٢/);
 assert.equal(d.timeline.find(item=>item.id==="T48").places,"L14");
 assert.equal(d.timeline.find(item=>item.id==="T51").places,"L01");
-assert.deepEqual(Array.from(d.comparisons.find(c=>c.id==="W02").sides,([id])=>id),["S251","S62","S63"]);
+assert.deepEqual(Array.from(d.comparisons.find(c=>c.id==="W02").sides,([id])=>id),["S259","S251","S62","S63"]);
 assert.deepEqual(Object.fromEntries(d.articles.map(a=>[a.id,a.refs.split(" ").filter(id=>Number(id.slice(1))>=59)])),{
- ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113","S123","S129","S81","S136","S144","S154","S160","S162","S166","S164","S165","S176","S184","S193","S199","S198","S206","S207","S216","S226","S232","S241","S245","S248"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114","S124","S128","S134","S137","S131","S143","S151","S155","S145","S161","S162","S167","S171","S177","S185","S182","S183","S194","S195","S201","S208","S217","S225","S224","S232","S230","S231","S236","S237","S244","S249"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118","S122","S126","S127","S130","S135","S138","S146","S147","S142","S143","S150","S152","S157","S158","S172","S173","S174","S175","S180","S181","S189","S191","S190","S202","S209","S210","S211","S218","S219","S223","S224","S229","S235","S250","S251","S252","S253"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119","S133","S139","S148","S142","S154","S159","S164","S178","S186","S131","S203","S206","S218","S227","S233","S234","S238","S242","S246","S247"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120","S125","S131","S132","S140","S137","S141","S145","S149","S156","S142","S163","S168","S169","S170","S179","S187","S196","S197","S205","S214","S220","S221","S222","S228","S226","S232","S239","S240","S243","S249"]
+ ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113","S123","S129","S81","S136","S144","S154","S160","S162","S166","S164","S165","S176","S184","S193","S199","S198","S206","S207","S216","S226","S232","S241","S245","S248","S255"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114","S124","S128","S134","S137","S131","S143","S151","S155","S145","S161","S162","S167","S171","S177","S185","S182","S183","S194","S195","S201","S208","S217","S225","S224","S232","S230","S231","S236","S237","S244","S249","S256","S257","S259"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118","S122","S126","S127","S130","S135","S138","S146","S147","S142","S143","S150","S152","S157","S158","S172","S173","S174","S175","S180","S181","S189","S191","S190","S202","S209","S210","S211","S218","S219","S223","S224","S229","S235","S250","S251","S252","S253","S258","S259"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119","S133","S139","S148","S142","S154","S159","S164","S178","S186","S131","S203","S206","S218","S227","S233","S234","S238","S242","S246","S247","S260"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120","S125","S131","S132","S140","S137","S141","S145","S149","S156","S142","S163","S168","S169","S170","S179","S187","S196","S197","S205","S214","S220","S221","S222","S228","S226","S232","S239","S240","S243","S249","S261"]
 });
 assert.equal(d.gaps.find(gap=>gap.id==="G02").status,"partial");
 assert.equal(d.gaps.find(gap=>gap.id==="G16").status,"resolved");
