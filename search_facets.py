@@ -3,6 +3,7 @@
 
 def search_metadata(data, records):
     events = data["timeline"]
+    register_samples = {sample["id"] for sample in data["registerSamples"]}
     objects = {
         "places": {item["id"]: item for item in data["places"]},
         "timeline": {item["id"]: item for item in events},
@@ -49,7 +50,7 @@ def search_metadata(data, records):
             eras = ["late"]
             level = {"original": "verified", "published": "verified", "text": "indirect",
                      "secondary": "indirect", "catalog": "missing"}.get(item["state"], "")
-        elif category == "names":
+        elif category == "names" or ident in register_samples:
             eras, places = ["early"], ["L01"]
             level = "verified" if hit.get("reviewed") else "pending"
         elif category in ("settlements",):

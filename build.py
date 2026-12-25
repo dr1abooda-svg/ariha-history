@@ -165,7 +165,7 @@ body+=section('السؤال البحثي',gaplinks(['G05','G04'])+notice('الخ
 page('family-mufti.html','آل المفتي عبر المصادر','ملف الأسرة: الأسماء والأعلام وشواهد محمد نوري أفندي وتاريخ الإفتاء في أريحا.',body,'families.html')
 # Names: static referral people + browser pagination for 500
 body=heading('فهرس الأسماء','قراءات منقولة من المدونة وليست تفريغًا محققًا من الأصل. كل بند له معرّف ثابت مستقل عن تشابه الأسماء.')
-body+=notice('حالة القائمة','أُتيح أصل دفتر ١٥٣٦. تنتظر الأسماء مقابلة السطر بقراءتين مستقلتين. توجد سبعة حقول للأب تختلف بين مقتطف المالك وبيانات النسخة السابقة. رقم الصفحة لكل بند تقديري بحسب ترتيب القائمة. '+link('td397.html#register-rows','دليل الأسطر وأربعة أمثلة أولية')+' · '+link('updates.html#reading-changes','عرض الاختلافات'),'warning')
+body+=notice('حالة القائمة','أُتيح أصل دفتر ١٥٣٦. تنتظر الأسماء مقابلة السطر بقراءتين مستقلتين. توجد سبعة حقول للأب تختلف بين مقتطف المالك وبيانات النسخة السابقة. رقم الصفحة لكل بند تقديري بحسب ترتيب القائمة. '+link('td397.html#register-rows','دليل الأسطر والقراءات الأولية')+' · '+link('updates.html#reading-changes','عرض الاختلافات'),'warning')
 rows=[[e(p[0]),e(p[1]),e(p[2]),e(p[3]),badge(p[4])+refs(p[5])] for p in d['people']]
 body+=notice('سجل الأسماء المتأخرة (من 1724)',link('late-ottoman.html#late-names',f'{len(d["latePeople"])} موضع ذكر اسم في النصوص المتأخرة')+' · '+link('late-ottoman.html#relations','ثلاثة أجيال في حكم 191'))
 body+=section('أسماء وردت بإحالات تاريخية',table(['الاسم','الفترة','المكان','الصفة / حدود الدلالة','الإسناد'],rows,'أسماء وردت بإحالات؛ مستقلة عن قائمة 1536'),'people')
@@ -300,6 +300,9 @@ for t in d['timeline']:rec('timeline',t['id'],t['title'],t['period']+' · '+d['l
 for p in d['latePeople']:rec('latepeople',p['id'],p['name'],p['period']+' · '+p['role']+' · '+p['scope'],'late-ottoman.html#'+p['id'],' '.join(p.values()))
 for r in d['lateRecords']:rec('laterecords',r['id'],r['title'],r['period']+' · '+d['lateStates'][r['state']],'late-ottoman.html#'+r['id'],' '.join(r.values()))
 for r in d['evidence']:rec('evidence',r['id'],r['title'],r['period']+' · '+d['evidenceStates'][r['state']],'evidence.html#'+r['id'],' '.join(r.values()))
+for sample in d['registerSamples']:
+ rec('evidence',sample['id'],sample['reading'],'قراءة أولية · تحرير ١٥٣٦ · '+sample['row'],
+     'td397.html#'+sample['id'],' '.join(sample.values()))
 for r in d['urbanSurvey']:
  rec('evidence',r['id'],r['name'],'معالم البلدة القديمة · مسح ٢٠٢٢','evidence.html#'+r['id'],
      ' '.join((r['name'],r['kind'],r['note'],'أريحا S142')))

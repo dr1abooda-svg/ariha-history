@@ -525,3 +525,24 @@ d["releases"].append(dict(
         "توثيق ذكر ريحا بين مواضع زراعة الزيتون في شمال سورية في دليل سنة ١٩١٩.",
     ],
 ))
+
+from name_and_landscape_research import add_name_and_landscape_research
+
+add_name_and_landscape_research(d, date)
+version = d["version"] = "3.9.15"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    evidenceRecords=len(d["evidence"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "إضافة أربع قراءات أولية معيّنة الموضع في صور تحرير ١٥٣٦، وإتاحة البحث عن قراءات الأسطر وربطها بالمقابلة مع ١٥٢٦.",
+        "مقابلة تعيين Magarataricha عند دوسو ودليل أطلس بارينغتون، وإضافة شاهد ريحا وجبل الزاوية في رسم منشور سنة ١٩٢٨.",
+        "ربط الرويحة بمسح ٢٣ بيتًا وإضافة وصف زاوية البارة وحصنها وبساتينها عند ياقوت.",
+        "توثيق خبر بدء تجهيز سوق أريحا الوقفي سنة ٢٠٢٢ وتكليفات أربعة مجالس محلية سنة ٢٠٢٥.",
+    ],
+))
