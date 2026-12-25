@@ -1,6 +1,6 @@
 "use strict";
 (()=>{
- const A=window.ARIHA, D=A.data, {normalize,match,search}=window.ArihaSearch;
+ const A=window.ARIHA, D=A.data, {normalize,match,filteredSearch}=window.ArihaSearch;
  const $=id=>document.getElementById(id), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const page=document.body.dataset.page;
  const signal=(event,detail)=>document.dispatchEvent(new CustomEvent("ariha:"+event,{detail}));
@@ -30,36 +30,52 @@
  function announce(s){const a=$("actionStatus");if(a){a.textContent=s;a.classList.remove("sr");a.classList.add("status");a.style.position="fixed";a.style.bottom="12px";a.style.left="12px";a.style.zIndex="5";a.style.background="#fff";a.style.padding="8px 12px";setTimeout(()=>a.classList.add("sr"),2600)}}
  async function copy(text){try{await navigator.clipboard.writeText(text);announce("تم نسخ النص")}catch{const x=document.createElement("textarea");x.value=text;document.body.append(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch{};x.remove();announce(ok?"تم نسخ النص":"تعذر النسخ التلقائي؛ يمكنك تحديد النص ونسخه.")}}
  document.addEventListener("click",e=>{let x=e.target.closest("[data-copy], [data-copy-target]");if(x)copy(x.dataset.copy??$(x.dataset.copyTarget)?.textContent??"")});
- const labels={articles:"تاريخ أريحا عبر العصور",access:"دليل الوصول إلى الوثائق",latepeople:"الأسماء في السجلات المتأخرة",laterecords:"السجلات المتأخرة",evidence:"الوثائق والخرائط",settlements:"قيود القرى والمزارع",sources:"المصادر",archives:"الدفاتر",claims:"المعلومات",families:"الأسر",gaps:"الفجوات والتساؤلات",people:"أعلام في الإحالات",names:"القراءات الاسمية",places:"المواضع الجغرافية",timeline:"الخط الزمني"};
+ const labels={relationships:"العلاقات بين السجلات",articles:"تاريخ أريحا عبر العصور",access:"دليل الوصول إلى الوثائق",latepeople:"الأسماء في السجلات المتأخرة",laterecords:"السجلات المتأخرة",evidence:"الوثائق والخرائط",settlements:"قيود القرى والمزارع",sources:"المصادر",archives:"الدفاتر",claims:"المعلومات",families:"الأسر",gaps:"الفجوات والتساؤلات",people:"أعلام في الإحالات",names:"القراءات الاسمية",places:"المواضع الجغرافية",timeline:"الخط الزمني"};
  const global=$("globalForm");
  if(global){
-   let activeQuery="",activeCount=0,opened=false,serial=0;
-   function renderGlobal(q,record=true){
-    q=q.trim();if(!normalize(q))return;
-    activeQuery=q;opened=false;serial++;
-    const results=search(q,A.index);activeCount=results.length;
-    $("searchResults").hidden=false;
-    $("searchCount").textContent=results.length+" نتيجة مطابقة · جميع النتائج متاحة حسب النوع";
-    const by=new Map();for(const r of results){if(!by.has(r.kind))by.set(r.kind,[]);by.get(r.kind).push(r)}
-    $("searchGroups").innerHTML="";
-    for(const [kind,list] of by){
-     const box=document.createElement("section");box.className="result-group";const heading=document.createElement("h3");heading.textContent=labels[kind]+" ("+list.length+")";box.append(heading);
+   const controls={kind:"searchKind",era:"searchEra",place:"searchPlace",level:"searchLevel"};
+   const filterState=()=>Object.fromEntries(Object.entries(controls).map(([key,id])=>[key,$(id).value]));
+   const clearFilters=()=>Object.values(controls).forEach(id=>cf(id,""));
+   let activeQuery="",opened=false;
+   function resultGroup(title,list,mode){
+     const box=document.createElement("section");box.className="result-group";const heading=document.createElement("h3");heading.textContent=title+" ("+list.length+")";box.append(heading);
      const listBox=document.createElement("div");box.append(listBox);let limit=0,button;
-     function more(){const start=limit;limit=Math.min(list.length,limit+20);for(let i=start;i<limit;i++){let r=list[i],a=document.createElement("a");a.className="result-link";a.href=r.href;a.dataset.result=r.kind;a.dataset.rank=String(i+1);a.dataset.id=r.id;const b=document.createElement("strong");b.textContent=r.title;const s=document.createElement("span");s.textContent=r.id+" · "+r.desc;a.append(b,s);listBox.append(a)}if(limit===list.length)button.hidden=true;else button.textContent="عرض "+Math.min(20,list.length-limit)+" أخرى ("+limit+" من "+list.length+")"}
+     function more(){const start=limit;limit=Math.min(list.length,limit+20);for(let i=start;i<limit;i++){let r=list[i],a=document.createElement("a");a.className="result-link";a.href=r.href;a.dataset.result=r.kind;a.dataset.mode=mode;a.dataset.rank=String(i+1);a.dataset.id=r.id;const b=document.createElement("strong");b.textContent=r.title;const s=document.createElement("span");s.textContent=r.id+" · "+r.desc;a.append(b,s);listBox.append(a)}if(limit===list.length)button.hidden=true;else button.textContent="عرض "+Math.min(20,list.length-limit)+" أخرى ("+limit+" من "+list.length+")"}
      button=document.createElement("button");button.type="button";button.addEventListener("click",more);box.append(button);more();$("searchGroups").append(box)
+   }
+   function renderGlobal(q,record=true,scroll=true){
+    q=q.trim();const filters=filterState();
+    if(!normalize(q)&&!Object.values(filters).some(Boolean)){$("searchResults").hidden=true;return}
+    activeQuery=q;opened=false;
+    const {exact,suggestions}=filteredSearch(q,A.index,filters);
+    $("searchResults").hidden=false;
+    $("searchCount").textContent=exact.length+" نتيجة مطابقة"+(suggestions.length?"، مع اقتراحات منفصلة":"");
+    const by=new Map();for(const r of exact){if(!by.has(r.kind))by.set(r.kind,[]);by.get(r.kind).push(r)}
+    $("searchGroups").replaceChildren();
+    for(const [kind,list] of by)resultGroup(labels[kind],list,"match");
+    if(suggestions.length)resultGroup("اقتراحات تحتوي كلمات البحث",suggestions,"suggestion");
+    if(!exact.length&&!suggestions.length){
+     $("searchGroups").innerHTML='<div class="empty"><p>لا توجد مطابقة. جرّب إزالة المرشّحات أو ابحث بكلمة أقصر أو برقم السجل.</p><button type="button" id="emptyClear">مسح المرشّحات</button> <a class="button" href="research.html">تصفح الفجوات</a></div>';
+     $("emptyClear").addEventListener("click",()=>{clearFilters();renderGlobal($("globalQ").value,false);$("globalQ").focus()});
     }
-    if(!results.length)$("searchGroups").innerHTML='<div class="empty"><p>لا توجد مطابقة في الفهرس الحالي. جرّب اسمًا أقصر أو رقمًا أو افتح سجل الفجوات. لا يعني ذلك أن الشخص أو المصدر غير موجود تاريخيًا.</p><a class="button" href="research.html">تصفح الفجوات</a></div>';
-    if(record){signal("search",{q,scope:"global",count:activeCount});$("searchResults").scrollIntoView({block:"start"})}
+    if(record&&q)signal("search",{q,scope:"global",count:exact.length});
+    if(scroll)$("searchResults").scrollIntoView({block:"start"});
    }
    global.addEventListener("submit",e=>{e.preventDefault();renderGlobal($("globalQ").value)});
+   Object.values(controls).forEach(id=>$(id).addEventListener("change",()=>renderGlobal($("globalQ").value,false,false)));
+   $("clearSearchFilters").addEventListener("click",()=>{clearFilters();renderGlobal($("globalQ").value,false,false)});
    document.querySelectorAll("[data-query]").forEach(el=>el.addEventListener("click",()=>{cf("globalQ",el.dataset.query);renderGlobal(el.dataset.query)}));
-   $("closeSearch").addEventListener("click",()=>{$("searchResults").hidden=true;activeQuery="";cf("globalQ","");try{sessionStorage.removeItem("ariha-return")}catch{};$("globalQ").focus()});
+   $("closeSearch").addEventListener("click",()=>{$("searchResults").hidden=true;activeQuery="";cf("globalQ","");clearFilters();try{sessionStorage.removeItem("ariha-return")}catch{};$("globalQ").focus()});
    $("searchGroups").addEventListener("click",e=>{const a=e.target.closest("[data-result]");if(!a)return;
-     if(!opened){opened=true;signal("result",{scope:"global",kind:a.dataset.result,rank:+a.dataset.rank})}
+     if(!opened&&a.dataset.mode==="match"){opened=true;signal("result",{scope:"global",kind:a.dataset.result,rank:+a.dataset.rank})}
      // Local tab only, used just for browser Back. No query in URLs.
-     try{sessionStorage.setItem("ariha-return",JSON.stringify({q:activeQuery,scroll:scrollY,time:Date.now()}))}catch{}
+     try{sessionStorage.setItem("ariha-return",JSON.stringify({q:activeQuery,filters:filterState(),scroll:scrollY,time:Date.now()}))}catch{}
    });
-   try{const saved=JSON.parse(sessionStorage.getItem("ariha-return")||"null");if(saved&&Date.now()-saved.time<1800000&&(performance.getEntriesByType("navigation")[0]?.type==="back_forward"||anchor()==="search")){cf("globalQ",saved.q);renderGlobal(saved.q,false);requestAnimationFrame(()=>scrollTo(0,saved.scroll));sessionStorage.removeItem("ariha-return")}}catch{}
+   try{const saved=JSON.parse(sessionStorage.getItem("ariha-return")||"null");if(saved&&Date.now()-saved.time<1800000&&(performance.getEntriesByType("navigation")[0]?.type==="back_forward"||anchor()==="search")){
+    cf("globalQ",saved.q);for(const [key,id] of Object.entries(controls))cf(id,saved.filters?.[key]||"");
+    $("searchOptions").open=Object.values(filterState()).some(Boolean);renderGlobal(saved.q,false,false);
+    requestAnimationFrame(()=>scrollTo(0,saved.scroll));sessionStorage.removeItem("ariha-return")
+   }}catch{}
  }
  if(!global&&page!=="operator.html"){
   try{if(sessionStorage.getItem("ariha-return")){const a=document.createElement("a");a.className="button return";a.href="index.html#search";a.textContent="العودة إلى البحث السابق";$("main").prepend(a)}}catch{}

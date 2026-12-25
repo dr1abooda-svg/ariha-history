@@ -75,3 +75,29 @@ body[data-page="history.html"] .article-contents {
 .atlas-witnesses li {
   margin-block-end: .4rem;
 }
+
+.global-form {
+  flex-wrap: wrap;
+}
+
+.search-options {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  margin-block-start: .4rem;
+}
+
+.search-options summary {
+  min-block-size: 44px;
+  padding-block: .55rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.search-options .filters {
+  margin-block: 0;
+}
+
+.search-options select {
+  inline-size: 100%;
+  min-inline-size: 0;
+}

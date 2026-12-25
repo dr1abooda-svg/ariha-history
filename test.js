@@ -77,3 +77,15 @@ assert.equal(dateLink.toString(),"from=1536&to=1536");
 assert.ok(event("T08").places.includes("L18"));
 assert.equal(d.places.find(p=>p.id==="L18").lat,null);
 console.log("PASS: overlapping periods, Arabic years, approximate dates and undetermined geography");
+
+const {filteredSearch}=require("./search-core");
+const selected=filteredSearch("عبدالرحيم",index,{kind:"relationships",era:"early",place:"L17",level:"indirect"});
+assert.equal(selected.exact.map(r=>r.id).join(","),"K05");
+assert.equal(filteredSearch("عبدالرحيم",index,{kind:"relationships",era:"modern"}).exact.length,0);
+assert.equal(filteredSearch("",index,{kind:"relationships",level:"pending"}).exact[0].id,"K06");
+const reordered=filteredSearch("صباح عليم",index,{kind:"relationships"});
+assert.equal(reordered.exact.length,0);
+assert.ok(reordered.suggestions.some(r=>r.id==="K05"));
+assert.ok(d.relationships.every(r=>r.refs.split(" ").every(id=>idsBy.sources.has(id))));
+assert.equal(d.relationships.find(r=>r.id==="K06").level,"pending");
+console.log("PASS: filtered Arabic search, separate suggestions and evidence-linked relationships");

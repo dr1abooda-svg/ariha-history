@@ -1,13 +1,15 @@
 """Static publishing. Run from the repository root with python3 build.py."""
 from model import *
 from ariha_articles import render_articles
+from record_relationships import render_relationships
+from search_facets import search_metadata
 from access_guide import records as access_records
 import html, re, urllib.parse
 def e(s):return html.escape(str(s if s is not None else ''),quote=True)
 def js(s):return json.dumps(s,ensure_ascii=False,separators=(',',':')).replace('</',r'<\/')
 URL='https://dr1abooda-svg.github.io/ariha-history/'
 GITHUB='https://github.com/dr1abooda-svg/ariha-history'
-nav=[('index.html','الرئيسية'),('history.html','تاريخ أريحا'),('sources.html','المصادر'),('archive-access.html','دليل الوصول'),('evidence.html','الوثائق والخرائط'),('archives.html','الدفاتر'),('late-ottoman.html','السجلات المتأخرة'),('names.html','الأسماء'),('families.html','الأسر'),('claims.html','المعلومات'),('map.html','الخريطة'),('timeline.html','الخط الزمني'),('research.html','الفجوات'),('updates.html','التحديثات')]
+nav=[('index.html','الرئيسية'),('history.html','تاريخ أريحا'),('sources.html','المصادر'),('archive-access.html','دليل الوصول'),('evidence.html','الوثائق والخرائط'),('archives.html','الدفاتر'),('late-ottoman.html','السجلات المتأخرة'),('names.html','الأسماء'),('families.html','الأسر'),('relationships.html','العلاقات'),('claims.html','المعلومات'),('map.html','الخريطة'),('timeline.html','الخط الزمني'),('research.html','الفجوات'),('updates.html','التحديثات')]
 paths=[]
 def link(url,label,cls=''):
  return f'<a href="{e(url)}"'+(f' class="{e(cls)}"' if cls else '')+f'>{e(label)}</a>'
@@ -65,12 +67,29 @@ def page(path,title,desc,body,navkey=None,tracked=True,exclude=False):
  pageSearch='<a href="index.html#search" class="top-search">بحث شامل</a>' if tracked else ''
  Path(path).write_text(f'''<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | أرشيف أريحا</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(title)} | أرشيف أريحا"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}">{verification}{csp}{'<meta name="robots" content="noindex, nofollow">' if exclude else ''}<link rel="stylesheet" href="platform.css?v={version}"><script type="application/ld+json">{js({'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':canonical,'inLanguage':'ar','dateModified':date,'isPartOf':{'@type':'WebSite','name':'أرشيف أريحا','url':URL}})}</script>{data.format(version=version)}{metrics.format(version=version)}</head><body data-page="{e(path)}"><a class="skip" href="#main">انتقل للمحتوى</a><header><div class="shell top"><a class="brand" href="index.html"><span class="seal">أ</span><span>أرشيف أريحا<small>الذاكرة التاريخية · إدلب، سوريا</small></span></a>{pageSearch}<nav aria-label="التنقل الرئيسي">{menu}</nav></div></header>{consentbar}<main id="main" class="shell">{body}<p id="actionStatus" role="status" class="sr"></p></main><footer><div class="shell foot"><div><strong>أرشيف أريحا</strong><p>منصة بحثية منشأة بالذكاء الاصطناعي. لا تمثل جهة أرشيفية رسمية، ولا تثبت الأنساب المعاصرة.</p><small>الإصدار {version} · {date}</small></div><div class="footlinks">{link('method.html','المنهج والخصوصية')} {link('contribute.html','المساهمة والتصحيح')} {link('updates.html','سجل التغييرات')} {link(GITHUB,'GitHub')} {'<button type="button" class="quiet" id="privacySettings">خيارات التحليلات</button>' if tracked else ''}</div></div></footer>{cf}</body></html>''',encoding='utf-8')
+def search_filters():
+ kinds=[
+  ('articles','مقالات التاريخ'),('sources','المصادر'),('access','دليل الوصول'),
+  ('archives','الدفاتر'),('names','قراءات الأسماء'),('people','أعلام في الإحالات'),
+  ('latepeople','الأسماء المتأخرة'),('laterecords','السجلات المتأخرة'),('families','الأسر'),
+  ('relationships','العلاقات'),('claims','المعلومات'),('gaps','أسئلة البحث'),
+  ('places','المواضع'),('timeline','الخط الزمني'),('evidence','الوثائق والخرائط'),
+  ('settlements','القرى والمزارع'),
+ ]
+ return ('<details id="searchOptions" class="search-options"><summary>مرشّحات البحث</summary><div class="filters">'
+  + select('searchKind','نوع المادة',kinds)
+  + select('searchEra','الحقبة',list(d['eras'].items()))
+  + select('searchPlace','الموضع',[(p['id'],p['name']) for p in d['places']])
+  + select('searchLevel','درجة الاستناد',[(key,value[0]) for key,value in d['levels'].items()])
+  + '<button type="button" id="clearSearchFilters">مسح المرشّحات</button></div>'
+  + '<p class="muted">تستخدم المرشّحات المواضع والحقب المثبتة في السجلات. تظل السجلات التي لا تحمل هذه البيانات متاحة في البحث العام.</p></details>')
+
 # Home
 cats=[]
 for t in d['sourceTypes']:
  count=sum(s['type']==t['id'] for s in sources.values())
  cats.append(f'<a class="category" href="sources.html#type-{t["id"]}"><span class="category-icon" aria-hidden="true">{e(t["icon"])}</span><span><strong>{e(t["label"])}</strong><small>{e(t["desc"])}</small></span><b>{count}</b></a>')
-home=f'''<section class="hero" id="search"><div class="hero-copy"><p class="eyebrow">المكتبة التاريخية لأريحا السورية</p><h1>ذاكرة أريحا<br><em>من الوثيقة إلى المعرفة</em></h1><p>اقرأ تاريخ أريحا من أقدم الشواهد إلى الحياة المعاصرة، وتتبّع كل معلومة إلى مصدرها.</p><form id="globalForm" class="global-form" role="search"><label class="sr" for="globalQ">البحث الشامل</label><input type="search" id="globalQ" autocomplete="off" placeholder="ابحث عن اسم أو رقم دفتر أو مصدر…"><button class="primary" type="submit">بحث</button></form><p><a class="button" href="history.html">تصفّح تاريخ أريحا عبر العصور</a></p><div class="examples"><span>جرّب</span><button data-query="1040">دفتر 1040</button><button data-query="عبد الرحيم">عبد الرحيم</button><button data-query="آل المفتي">آل المفتي</button></div><div class="hero-disclosure">منشأة بالذكاء الاصطناعي · <a href="method.html">منهج التحقق وحدود الدلالة</a></div></div><div class="hero-side"><p class="eyebrow">حالة الأرشيف اليوم</p><div class="kpis"><a href="sources.html"><strong>{len(sources)}</strong><span>بطاقة مرجع ووصول</span></a><a href="archives.html"><strong>{len(d['archives'])}</strong><span>دفترًا وسجلًا</span></a><a href="names.html"><strong>{len(d['candidates'])}</strong><span>بندًا ترجيحيًا</span></a><a href="research.html"><strong>{sum(g['status'] != 'resolved' for g in gaps.values())}</strong><span>سؤالًا مفتوحًا</span></a></div><p class="hero-limit"><b>{d['releases'][-1]['verifiedNames']} أسماء محققة من الأصل في قائمة 1536.</b><br>وجود اسم في الفهرس لا يثبت نسبًا.</p></div></section><section class="block" id="searchResults" hidden><div class="section-head"><h2>نتائج البحث</h2><button id="closeSearch">إغلاق</button></div><p role="status" id="searchCount"></p><div id="searchGroups"></div><p>تبحث عن صورة وثيقة أو رقم حفظ؟ <a href="archive-access.html">دليل الحصول على الوثائق</a>.</p></section>'''
+home=f'''<section class="hero" id="search"><div class="hero-copy"><p class="eyebrow">المكتبة التاريخية لأريحا السورية</p><h1>ذاكرة أريحا<br><em>من الوثيقة إلى المعرفة</em></h1><p>اقرأ تاريخ أريحا من أقدم الشواهد إلى الحياة المعاصرة، وتتبّع كل معلومة إلى مصدرها.</p><form id="globalForm" class="global-form" role="search"><label class="sr" for="globalQ">البحث الشامل</label><input type="search" id="globalQ" autocomplete="off" placeholder="ابحث عن اسم أو رقم دفتر أو مصدر…"><button class="primary" type="submit">بحث</button>{search_filters()}</form><p><a class="button" href="history.html">تصفّح تاريخ أريحا عبر العصور</a></p><div class="examples"><span>جرّب</span><button data-query="1040">دفتر 1040</button><button data-query="عبد الرحيم">عبد الرحيم</button><button data-query="آل المفتي">آل المفتي</button></div><div class="hero-disclosure">منشأة بالذكاء الاصطناعي · <a href="method.html">منهج التحقق وحدود الدلالة</a></div></div><div class="hero-side"><p class="eyebrow">حالة الأرشيف اليوم</p><div class="kpis"><a href="sources.html"><strong>{len(sources)}</strong><span>بطاقة مرجع ووصول</span></a><a href="archives.html"><strong>{len(d['archives'])}</strong><span>دفترًا وسجلًا</span></a><a href="names.html"><strong>{len(d['candidates'])}</strong><span>بندًا ترجيحيًا</span></a><a href="research.html"><strong>{sum(g['status'] != 'resolved' for g in gaps.values())}</strong><span>سؤالًا مفتوحًا</span></a></div><p class="hero-limit"><b>{d['releases'][-1]['verifiedNames']} أسماء محققة من الأصل في قائمة 1536.</b><br>وجود اسم في الفهرس لا يثبت نسبًا.</p></div></section><section class="block" id="searchResults" hidden><div class="section-head"><h2>نتائج البحث</h2><button id="closeSearch">إغلاق</button></div><p role="status" id="searchCount"></p><div id="searchGroups"></div><p>تبحث عن صورة وثيقة أو رقم حفظ؟ <a href="archive-access.html">دليل الحصول على الوثائق</a>.</p></section>'''
 home+=section('مكتبة المصادر','<div class="categories">'+''.join(cats)+'</div><p class="muted">الأعداد لبطاقات المراجع وقنوات الوصول. قد يرد العمل الواحد في أكثر من بطاقة.</p>', 'library','تصفّح حسب نوع المادة وحالة وصولها.')
 home+=section('أين نجد الوثائق الأصلية؟',grid([card(link('archive-access.html','دليل الوصول إلى الوثائق والأرشيفات'),'<p>14 بطاقة منظمة: أرقام الحفظ، مؤسسات الأرشيف، روابط الفهارس والنسخ، الصفحات المطلوبة، شروط الوصول ونماذج المراسلة.</p>'+link('archive-access.html','افتح دليل الوصول','primary')),card(link('archive-access.html#priority','الوثائق ذات الأولوية'),'<p>نفوس أريحا 1849، تحرير 1040، الجزء المصور من 397، وسجلات المحاكم الشرعية. لكل وثيقة قيد واضح وخطوة للحصول عليها.</p>'+link('archive-access.html#repositories','أماكن الحفظ والتواصل','button'))]),'archive-guide')
 home+=section('استكشف التاريخ عبر المكان والزمن','<div class="explore-grid">'+
@@ -87,6 +106,7 @@ home+=section('مسارات البحث' ,grid([
 home+=section('ما الجديد؟',notice(f'الإصدار {version} · {date}',e(d['releases'][-1]['changes'][0])+' '+link('updates.html','عرض تفاصيل التغيير'))+'<div class="action-row">'+link('research.html','عرض الفجوات وطرق الوصول','primary')+link('contribute.html','ساهم بتصحيح موثق','button')+'</div>','progress')
 page('index.html','ذاكرة أريحا','أرشيف تاريخي لأريحا في إدلب، الدفاتر العثمانية والأسماء والأسر والمصادر والفجوات مع بيان درجات التحقق.',home)
 page('history.html','تاريخ أريحا عبر العصور','مدخل إلى تاريخ أريحا السورية، مع مواضع الشواهد وأسئلة التحقيق لكل فترة.',render_articles(heading, section, refs, link, e))
+page('relationships.html','العلاقات بين السجلات','الأشخاص والأسر والأماكن والوثائق، مع دليل الصلة ودرجة تحققها.',render_relationships(d,heading,section,card,refs,badge,link,e))
 # Sources
 body=heading('مكتبة المصادر','تصنيف المادة والإتاحة وموضع الاستناد، مع ربط كل مرجع بما يستند إليه وما ينقصه.')
 body+=notice('دليل الحصول على الوثائق',link('archive-access.html','دليل الوصول: الأرقام والمؤسسات والروابط والقيود ونماذج الطلب')+' · '+link('archive-access.html#repositories','جهات الحفظ')+' · '+link('archive-access.html#yearbooks','أعداد السالنامات'))
@@ -269,10 +289,14 @@ for a in access_records:
 for article in d['articles']:
  rec('articles',article['id'],article['title'],article['period'],'history.html#'+article['id'],
      article['period']+' '+' '.join(text for text, _ in article['text']))
+for relation in d['relationships']:
+ rec('relationships',relation['id'],relation['title'],relation['kind']+' · '+d['levels'][relation['level']][0],
+     'relationships.html#'+relation['id'],' '.join((relation.get('searchNames',''),relation['description'],relation['caveat'],relation['refs'])))
 for i,p in enumerate(d['people']):rec('people',f'P{i+1}',p[0],p[3],'names.html#people',' '.join(p))
 for n in d['candidates']:
  father=n['father'] or 'غير مقروء'
- rec('names',n['key'],n['name']+' · الأب: '+father,n['quarter']+' · '+n['fatherState'],'names.html#'+n['key'],f'{n["key"]} {n["name"]} {n["father"]} {n["name"]} بن {n["father"]} {n["quarter"]} {n.get("alternativeFather","")}')
+ rec('names',n['key'],n['name']+' · الأب: '+father,n['quarter']+' · '+n['fatherState'],'names.html#'+n['key'],f'{n["key"]} {n["name"]} {n["father"]} {n["name"]} بن {n["father"]} {n["quarter"]} {n.get("alternativeFather","")}', {"reviewed":n["originalReviewed"]})
+search_metadata(d,index)
 # exports
 import csv
 with open('readings.csv','w',encoding='utf-8-sig',newline='') as f:
