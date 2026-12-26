@@ -1100,3 +1100,23 @@ d["releases"].append(dict(
         "تعيين بطاقة سالنامة حلب ١٣١٩هـ وورقة معرة النعمان ١٩٤٥م، وإضافة يومية بيل وتقرير يعيّن أربع مدارس في ريف أريحا.",
     ],
 ))
+
+from kafr_lata_names_and_fiscal_terms import add_kafr_lata_names_and_fiscal_terms
+
+add_kafr_lata_names_and_fiscal_terms(d)
+version = d["version"] = "3.9.40"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق اسم كفرلاتا في إحالة النقوش، ونقش جنائزي في الرويحة، وخبري الحصن عند ابن العديم وذكر البارة عند اليعقوبي.",
+        "مقابلة بند باشخانة ريحا بمدلوله في سجلات حماة وأنطاكية، وتوضيح نطاق دفاتر النفوس المشار إليها في دليل الوصول.",
+        "معاينة خريطتَي عين لاروز وأريحا لسنتي ١٩٨٠ و١٩٨٤، وإضافة وصف حديث لموضع ضريح بيزوس وإعلان مشروع مائي.",
+    ],
+))

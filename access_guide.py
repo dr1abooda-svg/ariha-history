@@ -10,6 +10,7 @@ from late_ottoman import TDBB as TDBB_PDF
 from facsimile_research import TD397_IMAGE
 from dating_research import AVARIZ, TD397_TEXT
 from inscription_research import SAL1284, SAL1285, SAL1290
+from kafr_lata_names_and_fiscal_terms import MAP_IDLIB as IDLIB_SHEET, MAP_LARUZ, NUFUS, POPULATION
 from kafr_lata_and_riha_sources import CNRS_MAP, YEARBOOK_29, YEARBOOK_29_NOTE, YEARBOOK_LOCATOR
 from library_and_place_research import LIBRARY_SUMMARY, MAARIF_REFS, MAARIF_WITNESSES
 from maps_and_administration_sources import add_access_cards
@@ -164,6 +165,17 @@ map_access["limit"] += " تغطية عين لاروز في CA281 تحتاج إل
 map_access["links"].append((CNRS_MAP, "ورقة معرة النعمان CA281 · ص١٥٥"))
 map_access["refs"] += " S362"
 map_access["statusDate"] = REVIEW_DATE
+map_access["period"] = "١٩٤٣–١٩٨٤م، أوراق المقارنة"
+map_access["code"] += "؛ CA281؛ I-37-001؛ I-37-002"
+map_access["known"] += " تظهر عين لاروز في ورقة I-37-001 لسنة ١٩٨٠، وأريحا في ورقة I-37-002 لسنة ١٩٨٤."
+map_access["links"].extend([(MAP_LARUZ, "ورقة عين لاروز ١٩٨٠"), (IDLIB_SHEET, "ورقة إدلب ١٩٨٤")])
+map_access["refs"] += " S375 S376"
+map_access["related"].append(("witnesses.html#W64", "مقابلة أوراق ١٩٤٣ و١٩٨٠ و١٩٨٤"))
+nufus_access = next(entry for entry in records if entry["id"] == "A01")
+nufus_access["known"] += " " + POPULATION
+nufus_access["links"].append((NUFUS + "#page=4", "نطاق سجل مركز حلب ٣٧٢٦"))
+nufus_access["refs"] += " S372"
+nufus_access["statusDate"] = REVIEW_DATE
 tahrir_access = next(entry for entry in records if entry["id"] == "A14")
 tahrir_access["known"] += " يعيّن تفريغ إجمال حلب ١٢٥ ص١٠٢–١٠٣ لقيدي تيمار جبل بني عليم."
 tahrir_access["known"] += " تحيل حاشية بسرفوث إلى ص٨٧٥ من ١٠٤٠، وتحيل حاشية انتاف إلى ص٤١١ من ٤٥٤ وص٤٧٧ من ٤٩٣."
