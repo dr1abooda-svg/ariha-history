@@ -10,6 +10,7 @@ from late_ottoman import TDBB as TDBB_PDF
 from facsimile_research import TD397_IMAGE
 from dating_research import AVARIZ, TD397_TEXT
 from inscription_research import SAL1284, SAL1285, SAL1290
+from kafr_lata_and_riha_sources import CNRS_MAP, YEARBOOK_29, YEARBOOK_29_NOTE, YEARBOOK_LOCATOR
 from library_and_place_research import LIBRARY_SUMMARY, MAARIF_REFS, MAARIF_WITNESSES
 from maps_and_administration_sources import add_access_cards
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
@@ -145,6 +146,24 @@ yearbook_access["related"].extend([
 yearbook_access["refs"] += " S314 S319 S320 S321 S338 S339 S347 S348 S349"
 yearbook_access["gaps"].append("G05")
 yearbook_access["statusDate"] = REVIEW_DATE
+yearbook_access["refs"] += " S361"
+yearbook_access["related"].append(("archive-access.html#A36", "العدد ٢٩ من المكتبة الوطنية التركية"))
+records.append(record(
+    "A36", "سالنامة حلب ١٣١٩هـ · العدد ٢٩", "١٣١٩هـ / ١٩٠١–١٩٠٢م",
+    "yearbook", "catalog", "2", "المكتبة الوطنية التركية، أنقرة", "1960 SA 135 · 3713",
+    YEARBOOK_LOCATOR, "قُرئت بطاقة المجلد وفهرس الأعداد. صور قسم إدلب تحتاج إلى الوصول إلى المعرض.",
+    "افتح المجلد بصفة باحث وراجع الغلاف وفهرس قضاء إدلب وقيد مدير ناحية أريحا ووصف القصبة.",
+    [(YEARBOOK_29, "بطاقة العدد ٢٩"), (YEARBOOK_29_NOTE, "تعيين سنة النشرة في فهرس الأعداد")],
+    "S361 S321 S338", ["G04", "G05", "G06", "G15"],
+    [("timeline.html#T289", "قيد الوصول"), ("archive-access.html#A10", "أعداد إسام المقابلة")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+map_access = next(entry for entry in records if entry["id"] == "A34")
+map_access["known"] += " يعيّن فهرس Maison des Sciences de l’Homme Mondes ورقة معرة النعمان CA281 لعام ١٩٤٥ بمقياس ١:٥٠٬٠٠٠ ولغة عربية."
+map_access["limit"] += " تغطية عين لاروز في CA281 تحتاج إلى معاينة الورقة."
+map_access["links"].append((CNRS_MAP, "ورقة معرة النعمان CA281 · ص١٥٥"))
+map_access["refs"] += " S362"
+map_access["statusDate"] = REVIEW_DATE
 tahrir_access = next(entry for entry in records if entry["id"] == "A14")
 tahrir_access["known"] += " يعيّن تفريغ إجمال حلب ١٢٥ ص١٠٢–١٠٣ لقيدي تيمار جبل بني عليم."
 tahrir_access["known"] += " تحيل حاشية بسرفوث إلى ص٨٧٥ من ١٠٤٠، وتحيل حاشية انتاف إلى ص٤١١ من ٤٥٤ وص٤٧٧ من ٤٩٣."

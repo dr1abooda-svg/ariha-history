@@ -1080,3 +1080,23 @@ d["releases"].append(dict(
         "إضافة خبر ألبرت الآخي عن ثلاثة مواضع وصورة باب بازيليكا بيزوس وتقرير التعاون بين أريحا والمسطومة لتوزيع المياه.",
     ],
 ))
+
+from kafr_lata_and_riha_sources import add_kafr_lata_and_riha_sources
+
+add_kafr_lata_and_riha_sources(d)
+version = d["version"] = "3.9.39"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة قيدَي قرية كفرلاتا ومزرعتها في صور تحرير حلب ٣٩٧ وتعيين حصص كل حاصل.",
+        "توثيق نقشي بيزوس وعتب دار مؤرخ في الرويحة، ومقابلة ريحا في معجم البلدان ومراصد الاطلاع.",
+        "تعيين بطاقة سالنامة حلب ١٣١٩هـ وورقة معرة النعمان ١٩٤٥م، وإضافة يومية بيل وتقرير يعيّن أربع مدارس في ريف أريحا.",
+    ],
+))
