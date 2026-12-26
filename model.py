@@ -2319,3 +2319,24 @@ d["releases"].append(dict(
         "توثيق تقريظَي محمد نوري الريحاوي وأحمد مظهر أريحاوي في قلادة النحر، ومقابلة الاسم بقيد قاضي الجسر.",
     ],
 ))
+
+
+from mufti_insaf_and_local_witnesses import add_mufti_insaf_and_local_witnesses
+
+add_mufti_insaf_and_local_witnesses(d)
+version = d["version"] = "3.9.95"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "إضافة تقريظ محمد نوري ابن الحاج مصطفى المفتي الريحاوي سنة ١٣٠٦هـ وأرقام حفظ نسخ نور الإنصاف.",
+        "تعيين مواضع العثور على نقوش تل آفس في المنطقتين A وG، وقراءة خبرَي مسح جبل بني عُلَيم وكتابة نحلة.",
+        "إضافة ثلاث قراءات أولية من دفتر التحرير ٣٩٧ ومقابلة عددي أبواب أريحا وتوثيق توسعة طريق المسطومة.",
+    ],
+))
