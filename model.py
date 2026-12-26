@@ -1902,3 +1902,26 @@ d["releases"].append(dict(
         "توثيق تصنيف طريق المعرة–أريحا سنة ١٩٤٧ ومراحل تأهيل طريق إدلب–أريحا في ٢٠٢٦.",
     ],
 ))
+
+
+from excavation_and_route_witnesses import add_excavation_and_route_witnesses
+
+add_excavation_and_route_witnesses(d)
+version = d["version"] = "3.9.76"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين مخطط حفريات قميناس عند الحافة الشمالية للقرية ومقابلته برسم تل قميناس على لوحة ١٩٤٣.",
+        "مقابلة رواية اللوح القبلي في أورم الجوز في صورة طبعة القزويني لسنة ١٨٤٨.",
+        "تعيين رقم رسالة متسلّم حلب التي تذكر ريحا بين الأقضية سنة ١٨٢٩، وتوثيق عين آسية في وصف الجندي.",
+        "إدراج تصريح تشرين الأول عن مقاطع طريق أريحا وإعلان إنجاز تأهيل طريق كفرنبل–أورم الجوز.",
+    ],
+))

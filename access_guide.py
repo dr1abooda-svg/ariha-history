@@ -5,6 +5,7 @@ from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER
 from mastuma_inscription_and_service import FARMS, FARMS_TEXT
 from qminas_and_istamak_witnesses import QMINAS_REGISTER, QMINAS_TRANSCRIPT
 from qminas_and_road_witnesses import ROAD_GAZETTE, ROAD_LAW, ROAD_MICROFILM
+from excavation_and_route_witnesses import EFE_REFERENCE, EFE_RIHA
 from historical_names_and_road_records import WRIGHT_PAGE
 from manuscript_and_map_witnesses import BRITISH_LIBRARY, CHABOT_INDEX, SYRIAC_CATALOGUE, SYRIAC_DATES, SYRIAC_NAMES
 from como_and_waqf_records import FAKRU_ORIGINAL, WAQF, WAQF_DEED_REF, WAQF_PLAN, WAQF_SYRIA
@@ -387,6 +388,19 @@ records.append(record(
     [(ROAD_GAZETTE, "بطاقة مجلد الأعداد"), (ROAD_MICROFILM, "فهرس الميكروفيلم"),
      (ROAD_LAW, "نص القانون المنشور")],
     "S622 S614", ["G15"], [("witnesses.html#W123", "مقابلة نص القانون ووصف الطريق")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+
+records.append(record(
+    "A51", "رسالة متسلّم حلب وفيها ذكر قضاء ريحا", "٨ تشرين الأول ١٨٢٩م، تاريخ الرسالة في الدراسة",
+    "petition", "text", "2", "الأرشيف العثماني، إسطنبول",
+    "BOA HAT 1232/48006-G؛ أيدن أفه، ص١٢٧ الحاشية ٤٦٧",
+    "يضع التفريغُ ريحا مع الشغور وإدلب في آخر ص١٢٥، ويستمر النص حتى ص١٢٧، حيث عيّن الباحث رقم الحفظ.",
+    "قُرئ المقتطف والحاشية في الدراسة. صورة الأصل مطلوبة لضبط تسمية القضاء والسياق الكامل.",
+    "اطلب صورة HAT 1232/48006-G بوجهيها، وقابل قراءة ريحا وصفتها وتاريخ المراسلة.",
+    [(BOA, "فهرس الأرشيف العثماني"), (EFE_RIHA, "ذكر ريحا في المقتطف"),
+     (EFE_REFERENCE, "موضع رقم الحفظ في الحاشية ٤٦٧")],
+    "S627 S491 S546", ["G04", "G06", "G15"], [("evidence.html#D173", "بطاقة المقتطف المنشور")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 
