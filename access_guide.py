@@ -9,6 +9,7 @@ from corona_and_ariha_avariz import AVARIZ_FINDING, AVARIZ_NUMBER, AVARIZ_PAGES,
 from court_and_place_research import AHKAM, AHKAM_TEXT, GUIDE
 from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
 from directory_and_court_catalogues import AHKAM5, AKTURK, KARASU, KARASU_FINDING, YUNSU
+from shnan_baserfout_and_census_sources import CATALOGUE, CINII, TOYO
 from late_ottoman import TDBB as TDBB_PDF
 from mastuma_and_ariha_routes import GUIDE_FINDING, TIMAR_CODE, TIMAR_GUIDE, TIMAR_THESIS
 from facsimile_research import TD397_IMAGE
@@ -264,6 +265,18 @@ records.append(record(
      (AKTURK + "#page=3", "وصف السلسلة ودراسة أحكام حلب ٩")],
     "S506 S507 S511", ["G06"],
     [("archives.html#halep-ahkam-5", "بطاقة الدفتر"), ("witnesses.html#W86", "نطاق كل تفريغ ودراسة")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+records.append(record(
+    "A43", "دليل التقسيمات الإدارية السورية لسنة ١٩٦٨", "١٩٦٨م، تاريخ النشر", "yearbook", "catalog", "2",
+    "مكتبة تويو بونكو وفهرس المكتبات الجامعية اليابانية", "A-G-228؛ BA72302235",
+    CATALOGUE,
+    "قُرئت بطاقتا النسخة المطبوعة. تحديد تبعية القرى يحتاج إلى صور صفحات إدلب.",
+    "استعلم عن فهرس الأجزاء وصفحات أريحا وإحسم ومحمبل ومركز إدلب، مع صور رأس الجدول والصفحات المجاورة.",
+    [(TOYO, "تويو بونكو · رقم الحفظ"), (CINII, "CiNii · بطاقة الطبعة وحامل النسخة")],
+    "S527 S508 S518", ["G15"],
+    [("map.html#ariha-1952-2004", "مقابلة دليل ١٩٥٢ وتعداد ٢٠٠٤"),
+     ("witnesses.html#W92", "تعداد ١٩٧٠ المنشور")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 map_access = next(entry for entry in records if entry["id"] == "A34")

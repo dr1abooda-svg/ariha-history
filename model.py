@@ -1552,3 +1552,27 @@ d["releases"].append(dict(
         "توثيق النطاق الجغرافي لطلب عروض توريد مياه الشرب في ناحية إحسم سنة ٢٠٢٢.",
     ],
 ))
+
+
+from shnan_baserfout_and_census_sources import add_shnan_baserfout_and_census_sources
+
+add_shnan_baserfout_and_census_sources(d)
+version = d["version"] = "3.9.61"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين صفَّي مدينة أريحا ومنطقتها في تعداد ١٩٧٠ وربطهما بصور الجداول، وإضافة بطاقة دليل ١٩٦٨ المطبوع.",
+        "توثيق مبنى شنان الشرقي وبعض واجهات المدافن المؤرخة في دير سنبل والمغارة والبارة.",
+        "إضافة رسم بسرفوث في وثيقة ١١٦٨ ومقارنة فرضية بزابور بالشواهد العربية والعثمانية.",
+        "مقابلة قيد الرامي وبسامس وجوزف في ناحية الزاوية وتعيين اختلاف عنوانها في إحالتين إلى تحرير ١٠٤٠.",
+        "توثيق محاور توسيع المخطط التنظيمي ومنطقة أريحا الصناعية المقترحة سنة ٢٠٢٦.",
+    ],
+))

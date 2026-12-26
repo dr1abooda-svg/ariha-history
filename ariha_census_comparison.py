@@ -102,6 +102,7 @@ def render_comparison(e, ext, link, refs, section, table, sources):
         + link("#" + DIRECTORY_SECTION, "دليل ١٩٥٢", "button")
         + link(DOWNLOAD, "تنزيل المقابلة CSV", "button")
         + link("witnesses.html#W87", "قراءة الشواهد", "button")
+        + link("witnesses.html#W92", "سكان أريحا في تعداد ١٩٧٠", "button")
         + '</div><p>قوبلت الأسماء بنواحي مركز أريحا وإحسم ومحمبل ومركز إدلب في تعداد ٢٠٠٤. '
         'تُعلَّم الصيغ غير المحققة والأسماء التي تختلف حروفها أو تظهر في قيد مركب بعبارة «اسم محتمل». '
         'وتعني عبارة «بلا مقابل معيّن» أن المقابلة اقتصرت على الجداول الأربعة. '
