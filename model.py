@@ -1436,3 +1436,27 @@ d["releases"].append(dict(
         "تحديد رقمَي مقتنيات خرائط إدلب ومعرة النعمان في جامعة طوكيو، وتوثيق مياه الشرب في ناحية أريحا في تقييم ٢٠٢١.",
     ],
 ))
+
+
+from kafr_haya_and_census_witnesses import add_kafr_haya_and_census_witnesses
+
+add_kafr_haya_and_census_witnesses(d)
+version = d["version"] = "3.9.56"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    mappedPlaces=sum(place["lat"] is not None for place in d["places"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة قيدَي كفر حايا في جبل بني عليم والباب وإضافة القرية الحديثة إلى الأطلس.",
+        "توثيق دانيث ودانيث البقل في خبرَي ٥٠٩ و٥١٣هـ وإضافة دراسة آثار الحصاد في قميناس.",
+        "تعيين رقم مقتنى المجلد الذي يشمل سجل عينتاب ١٤٤، وتوثيق رواية بركهارت عن إدارة ريحا سنة ١٨١٢.",
+        "إضافة إطلالة جبل الأربعين المؤرخة في ٢٠١٠ وصور مقارنة العمران في كفر حايا ونحلة وكفرلاتا.",
+    ],
+))

@@ -18,6 +18,7 @@ from dating_research import AVARIZ, TD397_TEXT
 from inscription_research import SAL1284, SAL1285, SAL1290
 from kafr_lata_names_and_fiscal_terms import MAP_IDLIB as IDLIB_SHEET, MAP_LARUZ, NUFUS, POPULATION
 from kafr_lata_and_riha_sources import CNRS_MAP, YEARBOOK_29, YEARBOOK_29_NOTE, YEARBOOK_LOCATOR
+from kafr_haya_and_census_witnesses import QADIRI_FINDING, QADIRI_INDEX, SICIL_CATALOG, SICIL_CODE
 from library_and_place_research import LIBRARY_SUMMARY, MAARIF_REFS, MAARIF_WITNESSES
 from maps_and_administration_sources import add_access_cards
 from nuri_and_ariha_appointments import (
@@ -249,6 +250,14 @@ map_access["links"].extend([
 map_access["refs"] += " S476 S477"
 nufus_access = next(entry for entry in records if entry["id"] == "A01")
 nufus_access["known"] += " " + POPULATION
+nufus_access["known"] += (
+    " توجد نسخة ورقية من المجلد الذي يشمل سجل عينتاب ١٤٤ في مكتبة بلدية قاضي كوي، "
+    "رقم المقتنى T59668. يفيد الرقم في طلب مقابلة نص أمر التعداد."
+)
+nufus_access["code"] += "؛ سجل عينتاب ١٤٤ ص١٢٦؛ " + SICIL_CODE
+nufus_access["request"] += " عيّن موضع أمر التعداد في المجلد المطبوع أو اطلب صورة ص١٢٦ من أصل السجل ١٤٤."
+nufus_access["links"].append((SICIL_CATALOG, "بطاقة مجلد سجلات عينتاب ١٤٤–١٥٢ · T59668"))
+nufus_access["refs"] += " S484"
 nufus_access["links"].append((NUFUS + "#page=4", "نطاق سجل مركز حلب ٣٧٢٦"))
 nufus_access["refs"] += " S372"
 nufus_access["statusDate"] = REVIEW_DATE
@@ -302,6 +311,10 @@ waqf_register_access["links"].extend([
     (REGISTER_INDEX, "نقل الوصف الفهرسي للنظير الرقمي"),
 ])
 waqf_register_access["refs"] += " S465 S466"
+waqf_register_access["known"] += " " + QADIRI_FINDING
+waqf_register_access["request"] += " اطلب الورقة ١٤٧ب لقيد زاوية الشيخ عيسى القادري قرب سرجة."
+waqf_register_access["links"].append((QADIRI_INDEX, "زاوية الشيخ عيسى القادري · الحاشية ١٠٤٥"))
+waqf_register_access["refs"] += " S482"
 waqf_access["refs"] += " S289"
 waqf_access["links"].append((SUYUTI, "شرط فائض الوقف في سؤال السيوطي"))
 waqf_access["known"] += " " + MUBARAK_FINDING
