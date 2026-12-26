@@ -2043,3 +2043,25 @@ d["releases"].append(dict(
         "توثيق تداول رواية الجامع والسباطات في مطوية محافظة إدلب لسنة ٢٠٢٦.",
     ],
 ))
+
+
+from maarrat_ulya_and_maatrem import add_maarrat_ulya_research
+
+add_maarrat_ulya_research(d)
+version = d["version"] = "3.9.82"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة خبر وقف جامع تغري بردي في معرة العليا بصورة تحرير ١٥٣٦ وتدوين حصص الأوقاف وفرق الجمع.",
+        "تمييز معرة العليا ومعلتاية ومعترم بخرائط ١٩٤٣ ودليلَي ١٩٤٥ و١٩٥٢.",
+        "إضافة نقطتي معارة عليا ومعترم الحديثتين وتدقيق تابعَي معترم في دليل ١٩٥٢.",
+        "مقابلة وصف قلعة معترم في تقريرَي ٢٠١١ و٢٠٢٦ ببحث تحديد نخاشِّه في العصر البرونزي.",
+    ],
+))
