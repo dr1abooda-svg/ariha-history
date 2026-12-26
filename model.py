@@ -2532,3 +2532,24 @@ d["releases"].append(dict(
         "توثيق مكتب أريحا ومسار النسخ الفرعية والمركزية في دراسة إدلب وشاهد على معاملة عقار موروث.",
     ],
 ))
+
+
+from kafr_lata_sources_and_water_maps import add_kafr_lata_sources_and_water_maps
+
+add_kafr_lata_sources_and_water_maps(d)
+version = d["version"] = "3.9.105"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين شواهد كفرلاتا في دراسة نقوش كوريكوس وأطلس بارنغتون وقراءة خبر كفرلاثا في صورة طبعة ابن العديم.",
+        "إضافة قراءتين أوليتين من محلة عليم وتعيين رقم ورقة آثار إدلب وإحالتها إلى خرائط طبوغرافية من سنة ١٩٣٨.",
+        "توثيق محطات معترم وكورين وأورم الجوز في جدول سنة ٢٠٢٠ وقراءة خرائط رصد مياه الشرب المنشورة سنة ٢٠٢٥.",
+    ],
+))
