@@ -2129,3 +2129,25 @@ d["releases"].append(dict(
         "مقابلة تواريخ وقف قانباي بين الفهرس ودراستَي إيغاراشي وتحديث مسار طلب حجة الوقف.",
     ],
 ))
+
+
+from mufti_family_collation import add_mufti_family_collation
+
+add_mufti_family_collation(d)
+version = d["version"] = "3.9.86"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة اسم أحمد مظهر أفندي شيخ ديب من صورة الطبعة الأولى للطباخ ومقابلته بشواهد محمد مظهر.",
+        "تعيين رضوان في غَرزان ومقابلة اختلاف المواضع والنيابة والإفتاء في ترجمتَي محمد نوري.",
+        "تعيين رقمي نسختي الفرقان الدامغ في مكتبة أتاتورك لطلب الصفحات عن زاوية أريحا.",
+        "تتبّع تداول خبر الأسرة في دراسة ٢٠٢٠ وتوثيق الإفتاء والتعليم وزاوية الكيالي في القرن العشرين.",
+    ],
+))

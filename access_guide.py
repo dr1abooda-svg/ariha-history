@@ -48,6 +48,7 @@ from maps_and_administration_sources import add_access_cards
 from nuri_and_ariha_appointments import (
     APPOINTMENT_CODES, DIRECTORS_PERIOD, EFE_PAGE, NURI_FACSIMILE, NUR_IMAGES, NUR_LOCATOR, URKMEZ,
 )
+from mufti_family_collation import FURQAN_ISTANBUL
 from mufti_family_dossier import FURQAN_CATALOGUE, FURQAN_EXCERPT, MECLIS_1767, MECLIS_EDITION
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
 from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILDIRIM_CATALOG
@@ -516,6 +517,22 @@ records.extend([
 ])
 for access_record in records[-8:]:
     access_record["statusDate"] = REVIEW_DATE
+
+furqan_access = record(
+    "A60", "الفرقان الدامغ لأبي الهدى الصيادي · نسختا مكتبة أتاتورك", "١٩٠٦م، سنة الطبعة المفهرسة",
+    "education", "catalog", "1", "مكتبة أتاتورك، بلدية إسطنبول، مجموعة عثمان أرغين",
+    "مدخل الفهرس ١١٨٧، النسختان ٦٠٨ و٦٤٧، ص١٦٤ (الملف ص١٩٠)",
+    "يسجل الفهرس نسختين لطبعة الهلال بمصر سنة ١٩٠٦، في ٩٧ صفحة.",
+    "تحتاج مطابقة صفحات ٨٣–٨٥ مع النص المتداول عن زاوية أريحا إلى صورة الطبعة؛ وحجة الوقف أصل مستقل.",
+    "اطلب الغلاف وصفحة العنوان وصفحات ٨٣–٨٥ من أي نسخة، وصورة ما يثبت رقم الحفظ.",
+    [(FURQAN_ISTANBUL, "صورة المدخل في الفهرس"), (FURQAN_EXCERPT, "المقتطف المنشور عن الزاوية")],
+    "S700 S651 S650", ["G05", "G06"],
+    [("evidence.html#D209", "بطاقة الفهرس"), ("family-mufti.html#mufti-lodge", "الزاوية في ملف الأسرة")],
+)
+furqan_access["statusDate"] = REVIEW_DATE
+records.append(furqan_access)
+petition_access = next(entry for entry in records if entry["id"] == "A58")
+petition_access["related"].append(("archive-access.html#A60", "رقما نسختي الفرقان الدامغ"))
 
 avariz_access = next(entry for entry in records if entry["id"] == "A17")
 avariz_access["known"] += " ويغطي قيد قضاء أريحا في الفهرس ص٣٠٤–٣٤٧."
