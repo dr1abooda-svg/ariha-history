@@ -2775,3 +2775,23 @@ d["releases"].append(dict(
         "توثيق بدء تأهيل محطة البالعة ومقابلته بإعلان التشغيل ونطاقات الري في سهل الروج.",
     ],
 ))
+
+from nasim_kerkh_and_local_water import add_nasim_kerkh_and_local_water
+
+add_nasim_kerkh_and_local_water(d)
+version = d["version"] = "3.9.117"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة طبعات أختام تل الكرخ بقطعة المدفن، ومراجعة رواية الأغيلي في صورة طبعة ١٨٦٦.",
+        "إضافة قراءة من محلة عليم وقراءة شهادة محمد نوري عن لقائه بأبي الهدى الصيادي في نسيم الصبا.",
+        "توسعة توثيق تشغيل محطة مياه أريحا وكلفته بين ٢٠١٦ و٢٠١٨ ومقابلة التصريحات المحلية.",
+    ],
+))
