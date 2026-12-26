@@ -23,28 +23,40 @@ assert.equal(merge(a,b).find(x=>x.id==='G05').current,null);assert.equal(merge(a
 assert.throws(()=>parse('Gap ID,Result state,Event count\nG01,no_results,2\n'),/الإصدار/);
 assert.equal(parse('Gap ID,Result state,Event count\nG01,no_results,2\n',true).total,2);
 assert.ok(fs.readFileSync('operator.html','utf8').includes('noindex'));assert.ok(!fs.readFileSync('operator.html','utf8').match(/metrics\.js|cloudflareinsights|googletagmanager/));
-assert.equal(d.places.length,50);assert.equal(d.places.filter(p=>p.lat!=null).length,20);
+assert.equal(d.places.length,61);assert.equal(d.places.filter(p=>p.lat!=null).length,32);
 for(let i=1;i<=37;i++)assert.ok(d.timeline.some(t=>t.id==="T"+String(i).padStart(2,"0")));
 const idsBy={sources:new Set(d.sources.map(x=>x.id)),claims:new Set(d.claims.map(x=>x[0])),gaps:new Set(d.gaps.map(x=>x.id)),places:new Set(d.places.map(x=>x.id)),archives:new Set(d.archives.map(x=>x.id))};
 for(const r of [...d.places,...d.timeline]){for(const [key,group] of [['refs','sources'],['claims','claims'],['gaps','gaps'],['places','places'],['archive','archives']])for(const id of (r[key]||'').split(' ').filter(Boolean))assert.ok(idsBy[group].has(id),r.id+': '+id)}
-const geo=JSON.parse(fs.readFileSync('places.geojson'));assert.equal(geo.features.length,20);
+const geo=JSON.parse(fs.readFileSync('places.geojson'));assert.equal(geo.features.length,32);
 assert.ok(geo.features.every(f=>f.geometry.type==='Point'&&f.geometry.coordinates[0]>36.4&&f.geometry.coordinates[0]<36.8&&f.geometry.coordinates[1]>35.6&&f.geometry.coordinates[1]<36&&f.properties.coordURL));
 assert.ok(d.places.filter(p=>p.kind==='unknown').every(p=>p.lat===null&&p.lon===null));
 assert.ok(!geo.features.some(feature=>feature.properties.id==="L39"));
 assert.deepEqual(geo.features.find(feature=>feature.properties.id==="L40").geometry.coordinates,[36.58217,35.69633]);
 const registration=JSON.parse(fs.readFileSync("ariha-survey-registration.json","utf8"));
 assert.equal(registration.fit.matchingPoints.length,23);
-for(const [id,label] of [["L43",13],["L44",14],["L45",15]]){
- const site=registration.sites.find(item=>item.figureLabel===label);
+const surveyIds=["L31","L51","L52","L53","L54","L55","L56","L57","L58","L59","L60","L61","L43","L44","L45"];
+assert.deepEqual(registration.sites.map(site=>site.figureLabel),surveyIds.map((_,i)=>i+1));
+const {extent,width,height}=registration.reference;
+const degrees=180/Math.PI;
+for(const [i,site] of registration.sites.entries()){
+ const id=surveyIds[i];
  const feature=geo.features.find(item=>item.properties.id===id);
- assert.equal(feature.properties.name,site.name);
+ assert.equal(d.urbanSurvey[i].placeId,id);
+ assert.equal(d.urbanSurvey[i].name,site.name);
+ const [x,y]=site.figurePoint;
+ const [px,py]=registration.fit.matrix.map(([a,b,c])=>a*x+b*y+c);
+ const lon=(extent.xmin+(extent.xmax-extent.xmin)*px/width)/6378137*degrees;
+ const lat=Math.atan(Math.sinh((extent.ymax-(extent.ymax-extent.ymin)*py/height)/6378137))*degrees;
+ assert.deepEqual(site.location,{lat:Number(lat.toFixed(4)),lon:Number(lon.toFixed(4))});
  assert.deepEqual(feature.geometry.coordinates,[site.location.lon,site.location.lat]);
- assert.equal(feature.properties.state,"inferred");
+ assert.equal(feature.properties.state,i===0?"verified":"inferred");
  assert.equal(feature.properties.coordURL,registration.figure.url);
  assert.equal(feature.properties.coordPrecision,4);
  assert.ok(feature.properties.focusZoom>4);
 }
 assert.equal(d.places.find(place=>place.id==="L21").lat,null);
+assert.equal(d.places.find(place=>place.id==="L22").lat,null);
+assert.equal(d.places.find(place=>place.id==="L37").lat,null);
 for(const id of ["L46","L47","L48","L49"]){
  const place=d.places.find(item=>item.id===id);
  assert.equal(place.lat,null);
@@ -128,7 +140,7 @@ console.log("PASS: filtered Arabic search, separate suggestions and evidence-lin
 const witnesses=fs.readFileSync("witnesses.html","utf8");
 assert.equal(d.comparisons.length,74);
 for(const comparison of d.comparisons){
- assert.equal(comparison.sides.length,({W01:3,W02:4,W05:6,W09:3,W10:5,W11:5,W13:4,W14:4,W15:5,W16:10,W17:4,W18:4,W19:4,W20:3,W22:3,W23:8,W24:4,W25:4,W27:8,W29:3,W30:4,W31:5,W32:3,W33:3,W35:3,W37:3,W39:5,W40:3,W42:4,W43:3,W44:5,W46:4,W47:5,W49:3,W50:12,W52:3,W54:3,W55:4,W56:7,W58:3,W61:3,W62:6,W63:3,W64:3,W66:6,W67:5,W68:8,W69:4,W70:3,W71:4,W73:7})[comparison.id]??2);
+ assert.equal(comparison.sides.length,({W01:3,W02:4,W05:6,W09:3,W10:5,W11:5,W13:4,W14:4,W15:5,W16:10,W17:4,W18:4,W19:4,W20:3,W22:3,W23:9,W24:4,W25:4,W27:8,W29:3,W30:5,W31:5,W32:3,W33:3,W35:3,W37:3,W39:5,W40:3,W42:4,W43:3,W44:5,W46:4,W47:5,W49:3,W50:12,W52:3,W54:3,W55:4,W56:7,W58:3,W61:3,W62:6,W63:3,W64:3,W65:4,W66:6,W67:5,W68:8,W69:4,W70:3,W71:4,W73:7,W74:3})[comparison.id]??2);
  assert.ok(comparison.sides.every(([id,locator,status])=>idsBy.sources.has(id)&&locator&&status));
  assert.equal(search(comparison.id,index)[0].href,"witnesses.html#"+comparison.id);
  assert.ok(witnesses.includes('id="'+comparison.id+'"'));
@@ -204,7 +216,7 @@ assert.equal(d.timeline.find(item=>item.id==="T48").places,"L14");
 assert.equal(d.timeline.find(item=>item.id==="T51").places,"L01");
 assert.deepEqual(Array.from(d.comparisons.find(c=>c.id==="W02").sides,([id])=>id),["S259","S251","S62","S63"]);
 assert.deepEqual(Object.fromEntries(d.articles.map(a=>[a.id,a.refs.split(" ").filter(id=>Number(id.slice(1))>=59)])),{
- ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113","S123","S129","S81","S136","S144","S154","S160","S162","S166","S164","S165","S176","S184","S193","S199","S198","S206","S207","S216","S226","S232","S241","S245","S248","S255","S265","S271","S279","S268","S287","S296","S302","S310","S322","S327","S328","S329","S341","S350","S351","S356","S357","S366","S367","S379","S380","S384","S385","S395","S399","S407","S414","S422"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114","S124","S128","S134","S137","S131","S143","S151","S155","S145","S161","S162","S167","S171","S177","S185","S182","S183","S194","S195","S201","S208","S217","S225","S224","S232","S230","S231","S236","S237","S244","S249","S256","S257","S259","S264","S272","S280","S283","S288","S289","S297","S303","S311","S323","S335","S337","S325","S346","S353","S358","S368","S369","S378","S386","S394","S400","S408","S415","S421","S423","S424"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118","S122","S126","S127","S130","S135","S138","S146","S147","S142","S143","S150","S152","S157","S158","S172","S173","S174","S175","S180","S181","S189","S191","S190","S202","S209","S210","S211","S218","S219","S223","S224","S229","S235","S250","S251","S252","S253","S258","S259","S262","S263","S267","S273","S274","S275","S281","S282","S290","S291","S292","S295","S298","S304","S305","S306","S312","S313","S153","S314","S315","S319","S320","S316","S324","S321","S330","S333","S334","S340","S338","S339","S352","S347","S348","S349","S359","S360","S361","S370","S371","S372","S381","S383","S387","S388","S389","S393","S396","S406","S401","S409","S410","S411","S416","S417","S425"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119","S133","S139","S148","S142","S154","S159","S164","S178","S186","S131","S203","S206","S218","S227","S233","S234","S238","S242","S246","S247","S260","S266","S216","S268","S276","S277","S284","S283","S293","S113","S232","S299","S300","S307","S309","S317","S325","S331","S332","S342","S354","S59","S363","S364","S362","S375","S376","S377","S390","S391","S397","S402","S412","S418","S426","S427"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120","S125","S131","S132","S140","S137","S141","S145","S149","S156","S142","S163","S168","S169","S170","S179","S187","S196","S197","S205","S214","S220","S221","S222","S228","S226","S232","S239","S240","S243","S249","S261","S269","S255","S270","S278","S285","S286","S294","S301","S308","S318","S326","S336","S343","S344","S345","S355","S365","S373","S374","S382","S392","S398","S403","S404","S405","S413","S419","S420","S428"]
+ ancient:["S59","S68","S72","S71","S79","S80","S84","S92","S100","S105","S106","S113","S123","S129","S81","S136","S144","S154","S160","S162","S166","S164","S165","S176","S184","S193","S199","S198","S206","S207","S216","S226","S232","S241","S245","S248","S255","S265","S271","S279","S268","S287","S296","S302","S310","S322","S327","S328","S329","S341","S350","S351","S356","S357","S366","S367","S379","S380","S384","S385","S395","S399","S407","S414","S422","S430"],medieval:["S60","S69","S72","S71","S81","S79","S85","S86","S93","S101","S107","S114","S124","S128","S134","S137","S131","S143","S151","S155","S145","S161","S162","S167","S171","S177","S185","S182","S183","S194","S195","S201","S208","S217","S225","S224","S232","S230","S231","S236","S237","S244","S249","S256","S257","S259","S264","S272","S280","S283","S288","S289","S297","S303","S311","S323","S335","S337","S325","S346","S353","S358","S368","S369","S378","S386","S394","S400","S408","S415","S421","S423","S424","S431"],ottoman:["S61","S62","S63","S66","S67","S76","S71","S74","S75","S78","S87","S88","S89","S94","S95","S96","S104","S108","S112","S115","S121","S116","S117","S118","S122","S126","S127","S130","S135","S138","S146","S147","S142","S143","S150","S152","S157","S158","S172","S173","S174","S175","S180","S181","S189","S191","S190","S202","S209","S210","S211","S218","S219","S223","S224","S229","S235","S250","S251","S252","S253","S258","S259","S262","S263","S267","S273","S274","S275","S281","S282","S290","S291","S292","S295","S298","S304","S305","S306","S312","S313","S153","S314","S315","S319","S320","S316","S324","S321","S330","S333","S334","S340","S338","S339","S352","S347","S348","S349","S359","S360","S361","S370","S371","S372","S381","S383","S387","S388","S389","S393","S396","S406","S401","S409","S410","S411","S416","S417","S425","S429","S432"],modern:["S64","S61","S71","S80","S81","S90","S97","S98","S102","S109","S119","S133","S139","S148","S142","S154","S159","S164","S178","S186","S131","S203","S206","S218","S227","S233","S234","S238","S242","S246","S247","S260","S266","S216","S268","S276","S277","S284","S283","S293","S113","S232","S299","S300","S307","S309","S317","S325","S331","S332","S342","S354","S59","S363","S364","S362","S375","S376","S377","S390","S391","S397","S402","S412","S418","S426","S427","S433","S429"],contemporary:["S65","S70","S77","S82","S91","S99","S103","S110","S111","S120","S125","S131","S132","S140","S137","S141","S145","S149","S156","S142","S163","S168","S169","S170","S179","S187","S196","S197","S205","S214","S220","S221","S222","S228","S226","S232","S239","S240","S243","S249","S261","S269","S255","S270","S278","S285","S286","S294","S301","S308","S318","S326","S336","S343","S344","S345","S355","S365","S373","S374","S382","S392","S398","S403","S404","S405","S413","S419","S420","S428","S434"]
 });
 assert.equal(d.gaps.find(gap=>gap.id==="G02").status,"partial");
 assert.equal(d.gaps.find(gap=>gap.id==="G16").status,"resolved");
@@ -303,6 +315,7 @@ assert.deepEqual(Array.from(d.urbanSurvey,item=>item.number),Array.from({length:
 for(const entry of d.urbanSurvey){
  assert.ok(urbanPage.includes('id="'+entry.id+'"'));
  assert.equal(search(entry.id,index)[0].href,"evidence.html#"+entry.id);
+ if(entry.placeId)assert.ok(urbanPage.includes('href="map.html#'+entry.placeId+'">'+entry.name+'</a>'));
 }
 assert.match(d.urbanSurvey[12].name,/خان السوق/);
 assert.equal(d.claims.find(item=>item[0]==="C136")[5],"inferred");
@@ -375,7 +388,7 @@ for(const id of ["L36","L37"]){
  const fountain=d.places.find(item=>item.id===id);
  assert.equal(fountain.lat,null);
  assert.equal(fountain.state,"indirect");
- assert.equal(fountain.refs,"S218");
+ assert.equal(fountain.refs,id==="L36"?"S218":"S218 S429");
 }
 const novemberOpening=d.timeline.find(item=>item.id==="T169");
 assert.equal(novemberOpening.places,"L30");
@@ -433,6 +446,9 @@ assert.equal(d.latePeople.find(item=>item.id==="P79").scope,"قضاء إدلب")
 assert.equal(d.sources.find(item=>item.id==="S307").accessCode,"partial");
 assert.equal(d.evidence.find(item=>item.id==="D72").state,"text-only");
 assert.ok(search("4 H 172",index).some(item=>item.href==="archive-access.html#A32"));
+assert.ok(search("طلعت 2083",index).some(item=>item.href==="archive-access.html#A37"));
+assert.equal(d.sources.find(item=>item.id==="S432").accessCode,"partial");
+assert.equal(d.claims.find(item=>item[0]==="C417")[5],"indirect");
 assert.match(event("T244").description,/٨ آب ٢٠١٧.*توصية بنقلها/);
 assert.equal(d.sources.find(source=>source.id==="S319").workKey,"S314");
 assert.equal(d.comparisons.find(item=>item.id==="W54").sides[1][0],"S319");

@@ -1292,3 +1292,22 @@ d["releases"].append(dict(
         "تدقيق موضع إبراهيم في تحرير ٣٩٧ وتسجيل قراءة أولية لداود في السطر الأول من ص٥٣٧.",
     ],
 ))
+
+from urban_survey_and_talat import add_urban_survey_and_talat
+
+add_urban_survey_and_talat(d)
+version = d["version"] = "3.9.49"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "تعيين ١٢ نقطة تقريبية إضافية لمساجد أريحا القديمة وحماماتها وزواياها وساحاتها من رسم مسح ٢٠٢٢.",
+        "فتح بطاقة وصول لمخطوط تعطير النادي بإحالة منقولة إلى تاريخ – طلعت 2083 والورقة ٧/ب.",
+        "توسيع مقابلة Megara وRugia، وإضافة تقرير عن تأهيل أزقة الجامع الكبير وإفادة عن أسواق الحرف.",
+    ],
+))

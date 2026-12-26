@@ -28,6 +28,7 @@ from quarters_and_ain_laruz import SAL1320, SAL1321
 from register_and_monument_research import CAKAR, OZTURK_CENSUS
 from source_collations_and_scans import HARRAN, HARRAN_FINDING
 from tomb_and_local_register_readings import GAZETTE_CATALOG, GAZETTE_FILE, SCHOOL
+from urban_survey_and_talat import TALAT, TALAT_CODE, TALAT_HOLDER, TALAT_POST, TALAT_TITLE
 from waqf_and_site_layers import LOISEAU_WAQF
 from waterworks_and_court_research import DAGTEKIN, KABACIK, KABACIK_PDF
 from yearbook_evidence import SAL1314, SAL1326
@@ -179,6 +180,18 @@ records.append(record(
     [("timeline.html#T289", "قيد الوصول"), ("archive-access.html#A10", "أعداد إسام المقابلة")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
+records.append(record(
+    "A37", TALAT_TITLE, "تاريخ النسخة قيد التحقيق", "education", "lead", "2",
+    "دار الكتب المصرية، مجموعة أحمد طلعت بحسب الإحالة", TALAT_CODE + " · الورقة ٧/ب",
+    TALAT, "المتاح إحالة منشورة ووصف عام للمجموعة. صورة الورقة والبطاقة المفردة قيد الوصول.",
+    "طابق رقم الحفظ ببطاقة المخطوط. اطلب أول النسخة وآخرها والورقة ٧/ب لتدقيق اسم المؤلف والعنوان والتاريخ.",
+    [(TALAT_POST, "الإحالة إلى الورقة ٧/ب"), (TALAT_HOLDER, "وصف مجموعات المخطوطات لدى دار الكتب")],
+    "S432 S130", ["G05"], [("witnesses.html#W30", "شواهد محمد نوري"), ("archive-access.html#A22", "طبعة نور الإنصاف")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+next(entry for entry in records if entry["id"] == "A22")["related"].append(
+    ("archive-access.html#A37", "إحالة تعطير النادي إلى مجموعة طلعت"),
+)
 map_access = next(entry for entry in records if entry["id"] == "A34")
 map_access["known"] += " يعيّن فهرس Maison des Sciences de l’Homme Mondes ورقة معرة النعمان CA281 لعام ١٩٤٥ بمقياس ١:٥٠٬٠٠٠ ولغة عربية."
 map_access["limit"] += " تغطية عين لاروز في CA281 تحتاج إلى معاينة الورقة."

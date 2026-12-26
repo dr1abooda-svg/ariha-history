@@ -279,7 +279,7 @@ page('operator.html','تقرير الاهتمامات المحلي','أداة م
 # Historical atlas. A coordinate grid (not a historical basemap); labels are local and no tiles are loaded.
 kinds=d['placeKinds']; places=d['places']; chronology=d['timeline']
 mapbody=heading('الخريطة التاريخية','استكشف أريحا وجبل الزاوية والقرى المحيطة، وتتبّع الشواهد من كل موضع إلى دفتره ومصدره.')
-mapbody+=notice('حدود الخريطة','يعرض الأطلس نقاطًا حديثة من المعاجم ومركز التراث العالمي، ومواضع تقريبية لبعض المعالم التاريخية مع مصدر كل تعيين. يشمل دليل المواضع مواقع لم تُحدّد إحداثياتها بعد. '+link('witnesses.html#W65','مطابقة مواقع الخانات الثلاثة'))
+mapbody+=notice('حدود الخريطة','يعرض الأطلس نقاطًا حديثة من المعاجم ومركز التراث العالمي، ومواضع تقريبية لبعض المعالم التاريخية مع مصدر كل تعيين. يشمل دليل المواضع مواقع لم تُحدّد إحداثياتها بعد. '+link('witnesses.html#W65','مطابقة ١٥ علامة من مسح البلدة القديمة'))
 mapbody+=notice('خرائط تاريخية مرتبطة','اطلع على الخرائط الأصلية لدى الحافظ وإعادة البناء الإدارية من طبعة 2010. الخريطة التفاعلية أدناه لا تضع هذه الخرائط فوق إحداثيات اليوم. '+link('evidence.html','مكتبة الوثائق والخرائط','button'))
 mapbody+='<div class="action-row">'+link('timeline.html','الخط الزمني','button atlas-switch')+link('places.geojson','تنزيل GeoJSON','button')+link('research.html#G15','فجوة تحديد المواضع','button')+'</div>'
 mapbody+=f'<div class="filters atlas-controls">{searchbox("placeQuery","ابحث عن موضع","أريحا، كفرلاتا، بسرفوث…")}{select("placeKind","طبقة الخريطة",list(kinds.items()))}{period_controls()}<button id="placeReset" type="button">مسح التصفية</button></div><p id="placeCount" role="status" class="status"></p>'

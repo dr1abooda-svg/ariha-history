@@ -67,6 +67,8 @@ def add_heritage_survey_and_waqf(data):
     survey = registration["figure"]["url"]
     for site in registration["sites"]:
         label = site["figureLabel"]
+        if label not in KHAN_IDS:
+            continue
         data["places"].append(dict(
             id=KHAN_IDS[label], name=site["name"], **site["location"], kind="candidate", state="inferred",
             coordSource="S377", coordURL=survey, coordPrecision=4, focusZoom=135,

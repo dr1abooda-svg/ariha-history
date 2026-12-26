@@ -181,6 +181,150 @@
   },
   "sites": [
     {
+      "figureLabel": 1,
+      "name": "الجامع الكبير",
+      "figurePoint": [
+        143,
+        88
+      ],
+      "location": {
+        "lat": 35.8129,
+        "lon": 36.6112
+      }
+    },
+    {
+      "figureLabel": 2,
+      "name": "جامع الشيباني",
+      "figurePoint": [
+        225.5,
+        101.3
+      ],
+      "location": {
+        "lat": 35.813,
+        "lon": 36.6135
+      }
+    },
+    {
+      "figureLabel": 3,
+      "name": "جامع التكية",
+      "figurePoint": [
+        173.5,
+        131
+      ],
+      "location": {
+        "lat": 35.812,
+        "lon": 36.6123
+      }
+    },
+    {
+      "figureLabel": 4,
+      "name": "الحمام الصغير",
+      "figurePoint": [
+        175.8,
+        94.7
+      ],
+      "location": {
+        "lat": 35.8129,
+        "lon": 36.6121
+      }
+    },
+    {
+      "figureLabel": 5,
+      "name": "الحمام الوسطاني",
+      "figurePoint": [
+        168,
+        120
+      ],
+      "location": {
+        "lat": 35.8123,
+        "lon": 36.6121
+      }
+    },
+    {
+      "figureLabel": 6,
+      "name": "الحمام الفوقاني",
+      "figurePoint": [
+        51,
+        186
+      ],
+      "location": {
+        "lat": 35.8101,
+        "lon": 36.6093
+      }
+    },
+    {
+      "figureLabel": 7,
+      "name": "الزاوية البيانية",
+      "figurePoint": [
+        176,
+        110
+      ],
+      "location": {
+        "lat": 35.8125,
+        "lon": 36.6122
+      }
+    },
+    {
+      "figureLabel": 8,
+      "name": "زاوية الشيخ دويك",
+      "figurePoint": [
+        120,
+        126
+      ],
+      "location": {
+        "lat": 35.8119,
+        "lon": 36.6108
+      }
+    },
+    {
+      "figureLabel": 9,
+      "name": "زاوية الشيخ محمد",
+      "figurePoint": [
+        169,
+        90.4
+      ],
+      "location": {
+        "lat": 35.813,
+        "lon": 36.6119
+      }
+    },
+    {
+      "figureLabel": 10,
+      "name": "ساحة الأرموتية (Al-Armoutia)",
+      "figurePoint": [
+        158.3,
+        125.9
+      ],
+      "location": {
+        "lat": 35.8121,
+        "lon": 36.6118
+      }
+    },
+    {
+      "figureLabel": 11,
+      "name": "ساحة الدباغة",
+      "figurePoint": [
+        283.2,
+        75.2
+      ],
+      "location": {
+        "lat": 35.8139,
+        "lon": 36.6149
+      }
+    },
+    {
+      "figureLabel": 12,
+      "name": "ساحة السوق القديمة",
+      "figurePoint": [
+        180.7,
+        88.3
+      ],
+      "location": {
+        "lat": 35.8131,
+        "lon": 36.6122
+      }
+    },
+    {
       "figureLabel": 13,
       "name": "خان السوق",
       "figurePoint": [

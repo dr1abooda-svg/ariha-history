@@ -12,13 +12,14 @@ def render_evidence(ctx):
  card(e(r['title']),f'<span class="badge {("partial" if r["state"]=="linked-scan" else "restricted" if r["state"]=="blocked" else "read" if r["state"]=="text-only" else "indirect")}">{e(d["evidenceStates"][r["state"]])}</span><p>{e(r["detail"])}</p><dl><dt>موضع الحفظ / الصفحة</dt><dd>{e(r["locator"])}</dd><dt>حدود الاستناد</dt><dd>{e(r["limit"])}</dd><dt>إعادة الاستخدام</dt><dd>{e(r["rights"])}</dd></dl>'+refs(r['refs'])+'<div class="action-row">'+ext(r['url'],'فتح العارض / المرجع لدى الحافظ')+copybtn(r['title']+' | '+r['locator']+' | '+r['url']+' | '+URL+'evidence.html#'+r['id'])+correction(r['id'])+'</div>',r['id'],attrs('evidence',' '.join(r.values()),{'category':r['category'],'state':r['state']}),r['id']+' · '+r['period']+' · '+d['evidenceCategories'][r['category']]) for r in d['evidence']]),'items','بحسب نوع المادة والإتاحة. لا تتساوى المواد في درجة الإثبات.')
  survey_pdf=sources['S142']['url']
  urban_rows=[
-  [f'<span id="{r["id"]}">{r["number"]}</span>',e(r['name']),e(r['kind']),e(r['note']),
+  [f'<span id="{r["id"]}">{r["number"]}</span>',
+   link('map.html#'+r['placeId'],r['name']) if r.get('placeId') else e(r['name']),e(r['kind']),e(r['note']),
    ext(f'{survey_pdf}#page={r["page"]}',f'الجدول ١، ص{r["page"]+50}')]
   for r in d['urbanSurvey']
  ]
  body+=section('معالم أريحا القديمة في مسح ٢٠٢٢',
                notice('٢١ بندًا في جدول الدراسة',
-                      'يطابق رقم كل بند رقم المعلم أو المثال في خريطة الباحثين. تخص أوصاف الحالة وقت الرصد. '
+                      'يطابق رقم كل بند رقم المعلم أو المثال في خريطة الباحثين. تربط أسماء المعالم ١–١٥ بمراكز علاماتها التقريبية على الأطلس. تخص أوصاف الحالة وقت الرصد. '
                       +refs('S142')+link('evidence.html#D16','بطاقة الخريطة','ref')+' '
                       +ext(survey_pdf+'#page=10','فتح الشكل ٥ لدى الناشر'))
                +table(['رقم الشكل','المعلم','النوع','ما يورده المسح','موضع الشاهد'],urban_rows,
