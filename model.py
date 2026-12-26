@@ -2553,3 +2553,44 @@ d["releases"].append(dict(
         "توثيق محطات معترم وكورين وأورم الجوز في جدول سنة ٢٠٢٠ وقراءة خرائط رصد مياه الشرب المنشورة سنة ٢٠٢٥.",
     ],
 ))
+
+
+from fountain_calendar_and_regional_records import add_fountain_calendar_and_regional_records
+
+add_fountain_calendar_and_regional_records(d)
+version = d["version"] = "3.9.106"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "إتاحة صورة شرح تأريخ نقش عين كفرلاتا إلى أيلول ٤٤٩م ومقابلة سياق الصلح وخبر الحصن في طبعتين لابن العديم.",
+        "تعيين قراءتين أوليتين في السطر الخامس من محلة عليم ومراجع الخرائط في رسم إدلب المؤرخ سنة ١٩٤٢.",
+        "مقابلة إفادة عن مجرى صرف أريحا سنة ٢٠٢٢ بصف التصريف المنشور في جدول جايكا سنة ٢٠٠٨.",
+    ],
+))
+
+from mufti_leiden_and_ridvan import add_mufti_leiden_and_ridvan
+
+add_mufti_leiden_and_ridvan(d)
+version = d["version"] = "3.9.107"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين مخطوط نور الإنصاف في لايدن وربطه بصور التقريظ المطبوع باسم محمد نوري ابن الحاج مصطفى.",
+        "مقابلة سالنامات دياربكر والدولة وبدليس في قضية نيابة رضوان وتمييز اسم النائب من اسم القائمقام.",
+        "تتبّع مؤلفات محمد بن سليمان الريحاوي وإجازاته في الأزهر وإحالاتها في مصر وإسطنبول وكيوتو والموصل.",
+    ],
+))
