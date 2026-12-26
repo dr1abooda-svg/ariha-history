@@ -2151,3 +2151,24 @@ d["releases"].append(dict(
         "تتبّع تداول خبر الأسرة في دراسة ٢٠٢٠ وتوثيق الإفتاء والتعليم وزاوية الكيالي في القرن العشرين.",
     ],
 ))
+
+
+from jarade_avariz_and_road import add_jarade_avariz_and_road
+
+add_jarade_avariz_and_road(d)
+version = d["version"] = "3.9.87"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق ساحة الرويحة وتمييز برج جرادة المدني من برج الكنيسة بالصور والمخطط التاريخي.",
+        "ضبط مواضع ست علامات إحالة إضافية في تحرير ريحا ومقابلة بنية دفتر عوارض ٦٧٨.",
+        "توثيق تاريخ الجاهزية الفنية وإعادة فتح محور اللاذقية–أريحا عند جسر القساطل.",
+    ],
+))

@@ -50,6 +50,7 @@ from nuri_and_ariha_appointments import (
 )
 from mufti_family_collation import FURQAN_ISTANBUL
 from mufti_family_dossier import FURQAN_CATALOGUE, FURQAN_EXCERPT, MECLIS_1767, MECLIS_EDITION
+from jarade_avariz_and_road import GUNDUZ
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
 from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILDIRIM_CATALOG
 from objects_maps_and_appointments import EFE, HAMA_MAP, MAP_IDLIB, MAP_INDEX, MAP_MAARRET
@@ -537,6 +538,10 @@ petition_access["related"].append(("archive-access.html#A60", "رقما نسخت
 avariz_access = next(entry for entry in records if entry["id"] == "A17")
 avariz_access["known"] += " ويغطي قيد قضاء أريحا في الفهرس ص٣٠٤–٣٤٧."
 avariz_access["request"] += " وللريف اطلب عناوين الأقسام ومواضع القرى بعد ص٣١١ حتى ص٣٤٧."
+avariz_access["known"] += " توثّق دراسة غوندوز أنواع الحقول والحواشي في قسم أنطاكية من الدفتر نفسه."
+avariz_access["links"].append((GUNDUZ, "دراسة قسم أنطاكية من دفتر ٦٧٨"))
+avariz_access["related"].append(("witnesses.html#W148", "حقول الأسماء في التحرير والعوارض"))
+avariz_access["refs"] += " S707"
 avariz_access["statusDate"] = REVIEW_DATE
 
 waqf_access = next(entry for entry in records if entry["id"] == "A26")
