@@ -1145,3 +1145,28 @@ d["releases"].append(dict(
     lateRecords=len(d["lateRecords"]),
     latePeople=len(d["latePeople"]),
 ))
+
+from water_landmarks_and_yearbooks import add_water_landmarks_and_yearbooks
+
+add_water_landmarks_and_yearbooks(d)
+version = d["version"] = "3.9.42"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    mappedPlaces=sum(place["lat"] is not None for place in d["places"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    changes=[
+        "تقييد المواضع النسبية لخان المنزل وخان الشعارين وقسطل السوق وقسطل البازار، وتعيين خبر وقف منزل الضيوف في وصف الغزي.",
+        "قراءة صورة مادة ريحاء في طبعة ١٨٦٧ ومقابلة شاهد كوريكوس ٤٤٥ بجمع النقوش الأربعة.",
+        "قراءة بندَي باشخانة وقبّان أنطاكية في تفريغ تحرير ٣٩٧، وقيدَي الإدارة والإفتاء من سالنامتي ١٣٠٢ و١٣٠٥هـ.",
+        "توثيق ورشة تعليم الخط العربي في البارة في شباط ٢٠١٩.",
+    ],
+))

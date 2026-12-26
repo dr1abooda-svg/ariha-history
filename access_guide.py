@@ -9,6 +9,7 @@ from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
 from late_ottoman import TDBB as TDBB_PDF
 from facsimile_research import TD397_IMAGE
 from heritage_survey_and_waqf import DEPUTY, MUBARAK_SCAN, SAL1299_IDLIB, WAQF as MUBARAK_FINDING
+from water_landmarks_and_yearbooks import SAL1302_IDLIB, SAL1305_ARIHA, SAL1305_IDLIB
 from dating_research import AVARIZ, TD397_TEXT
 from inscription_research import SAL1284, SAL1285, SAL1290
 from kafr_lata_names_and_fiscal_terms import MAP_IDLIB as IDLIB_SHEET, MAP_LARUZ, NUFUS, POPULATION
@@ -130,6 +131,14 @@ yearbook_access["known"] += " " + DEPUTY
 yearbook_access["links"].append((SAL1299_IDLIB, "١٢٩٩هـ · نائب قضاء إدلب"))
 yearbook_access["refs"] += " S383"
 yearbook_access["related"].append(("late-ottoman.html#R62", "قيد النائب من صورة سالنامة ١٢٩٩هـ"))
+yearbook_access["known"] += " قُرئ اسم مدير أريحا في ١٣٠٢هـ وقيد إفتاء إدلب في ١٣٠٥هـ."
+yearbook_access["refs"] += " S388 S389"
+yearbook_access["links"].extend([
+    (SAL1302_IDLIB, "١٣٠٢هـ · مدير أريحا"),
+    (SAL1305_IDLIB, "١٣٠٥هـ · إفتاء إدلب"),
+    (SAL1305_ARIHA, "١٣٠٥هـ · ذيل قيد قضاء إدلب"),
+])
+yearbook_access["related"].append(("witnesses.html#W68", "قيد الإدارة والإفتاء في ١٣٠٢–١٣٠٦هـ"))
 yearbook_access["known"] += " تثبت صفحة العنوان أن ذكر موسى فهمي أفندي في العدد ٢٧ سنة ١٣١٧هـ. تطابق صفحاته المقروءة في قسم إدلب الصفحات المقابلة في ملفين موسومين ١٣١٢ و١٣١٦هـ. ويرد عز الدين أفندي مديرًا في ١٣١٨ و١٣٢٠هـ، وحسن حسني أفندي في ١٣٢١هـ."
 yearbook_access["known"] += " يستمر ذكر حسن حسني أفندي في ١٣٢٢ و١٣٢٣هـ، ويظهر إبراهيم أدهم أفندي في ١٣٢٤هـ. وتبيّن جداول مجلس إدلب في الأعداد الثلاثة قيدي النيابة والإفتاء لمحمد نوري أفندي."
 yearbook_access["links"].extend([
