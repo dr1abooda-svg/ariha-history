@@ -20,6 +20,9 @@ from kafr_lata_names_and_fiscal_terms import MAP_IDLIB as IDLIB_SHEET, MAP_LARUZ
 from kafr_lata_and_riha_sources import CNRS_MAP, YEARBOOK_29, YEARBOOK_29_NOTE, YEARBOOK_LOCATOR
 from library_and_place_research import LIBRARY_SUMMARY, MAARIF_REFS, MAARIF_WITNESSES
 from maps_and_administration_sources import add_access_cards
+from nuri_and_ariha_appointments import (
+    APPOINTMENT_CODES, DIRECTORS_PERIOD, EFE_PAGE, NURI_FACSIMILE, NUR_IMAGES, NUR_LOCATOR, URKMEZ,
+)
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
 from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILDIRIM_CATALOG
 from objects_maps_and_appointments import EFE, HAMA_MAP, MAP_IDLIB, MAP_INDEX, MAP_MAARRET
@@ -204,6 +207,17 @@ records.append(record(
     "S440 S439 S32", ["G15"], [("evidence.html#D01", "لوحة دروموند المنشورة"), ("witnesses.html#W11", "مقارنة الطرق")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
+records.append(record(
+    "A39", "مراسلات تعيين مديرَي أريحا في سنة ١٨٦٠", DIRECTORS_PERIOD, "petition", "text", "2",
+    "الأرشيف العثماني، إسطنبول، بحسب إحالات أوركمز وإفه", APPOINTMENT_CODES,
+    "تسمّي الدراستان سعد الله بك وسعد الدين أفندي وتعيّنان إحالات الانتقال بين المديريات ومراسلة الوكالة.",
+    "ترد أوصاف الوثائق في الدراستين. صور الأصول وتاريخ المباشرة وصفة كل تكليف بحاجة إلى مقابلة.",
+    "قابل إرادة 431/18989 بمراسلات 757/48 و120/77 وما يجاورها، وميّز تاريخ التوصية من تاريخ نفاذ التكليف.",
+    [(URKMEZ + "#page=64", "إحالات أوركمز، ص٣٩"), (EFE_PAGE, "إحالات إفه، ص٨٠")],
+    "S460 S461 S39", ["G06"],
+    [("late-ottoman.html#R69", "مديرا أريحا سنة ١٨٦٠"), ("witnesses.html#W21", "عريضة سنة ١٨٦٧")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
 nufus_summary = next(entry for entry in records if entry["id"] == "A02")
 nufus_summary.update(title="مجمل نفوس حلب ٣٧٢٧", period="١٢٦٥هـ / ١٨٤٩م", statusDate=REVIEW_DATE)
 nufus_summary["known"] += " " + REGISTER_SUMMARY
@@ -283,7 +297,16 @@ waqf_access["links"].extend([
 waqf_access["refs"] += " S415 S421 S452"
 waqf_access["statusDate"] = "2026-12-26"
 nur_access=next(entry for entry in records if entry["id"]=="A22")
-nur_access["known"] += " وتقيد مكتبة الملّة نسختَي علي أميري عربي ١١٥٢ و١١٦٠ من طبعة ١٣٠٦هـ."
+nur_access.update(
+    state="original", statusDate=REVIEW_DATE,
+    code="DAF-Job:94127؛ " + NUR_LOCATOR,
+    known=NURI_FACSIMILE + " وتقيد مكتبة الملّة نسختَي علي أميري عربي ١١٥٢ و١١٦٠ من الطبعة.",
+    limit="يثبت التقريظ اللقب وسنة خاتمته. يظل منشور التعيين في إفتاء أريحا بحاجة إلى مصدر مستقل.",
+    request="قابل ص٣٩–٤٠ من النسخ الثلاث بملف الأحوال رقم ١٢٨/٩ لتثبيت تسلسل الوظائف، وتابع منشور التولية.",
+)
+nur_access["links"][:0] = NUR_IMAGES
+nur_access["refs"] += " S459"
+nur_access["related"].append(("late-ottoman.html#R70", "التقريظ في صور الطبعة"))
 nur_access["links"].append((NUR_YEK, "فهرس نسختَي مكتبة الملّة"))
 nur_access["refs"] += " S254"
 # Selected years in the ISAM catalog; Gregorian year not supplied where catalog discrepancy exists.

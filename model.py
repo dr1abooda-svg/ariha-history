@@ -1372,3 +1372,23 @@ d["releases"].append(dict(
         "توثيق مراحل حمّام البارة من القرن الخامس إلى العصر المملوكي، وإضافة صورة دير سوباط سنة ٢٠٠٧ وشاهدَي حالته في ٢٠١٨ و٢٠٢٣.",
     ],
 ))
+
+
+from nuri_and_ariha_appointments import add_nuri_and_ariha_appointments
+
+add_nuri_and_ariha_appointments(d)
+version = d["version"] = "3.9.53"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "إتاحة صدر تقريظ محمد نوري وخاتمته في صور ثلاث نسخ من نور الإنصاف، وتوثيق لقبه واسم والده وسنة ١٣٠٦هـ.",
+        "تعيين إحالات تعيين سعد الله بك وسعد الدين أفندي في أريحا سنة ١٨٦٠ وإضافتها إلى دليل الوصول والسجلات.",
+        "مقابلة مسقطَي حمّام البارة، وإضافة صورتين لدير سوباط من ١٩٩٦ وتوثيق أعمال الصون المحلية.",
+    ],
+))
