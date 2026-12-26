@@ -1077,3 +1077,23 @@ ariha_justice_access = record(
 for court_research_access in (kafr_lata_jerusalem_access, ariha_justice_access):
     court_research_access["statusDate"] = REVIEW_DATE
     records.append(court_research_access)
+
+
+from jerusalem_agencies_and_ariha_sewerage import REGISTER_69, REGISTER_149, REGISTER_155, WAQF_PAYMENTS
+
+kafr_lata_waqf_agencies_access = record(
+    "A80", "كفرلاثا · محاسبة الوقف ووكالتا الجباية", "٩٩٧–١٠٦٨هـ / ١٥٨٨–١٦٥٨م",
+    "court", "text", "1", "سجلات محكمة القدس الشرعية؛ صور ميكروفيلم في أبو ديس ومركز الوثائق بالجامعة الأردنية",
+    "القدس ٦٧ ص٣٨٧؛ القدس ٦٩ ص٧٨ ح٥ وص٩٨ ح١؛ القدس ١٤٩ ص١٩٥ ح٢؛ القدس ١٥٥ ص٢٣١ ح٣",
+    "تذكر فهارس المحاسبة والوكالات قرية «كفر لانا» وريعها في وقف الصخرة أو الأقصى. تجتمع القرية والنيرب في خبر المقطوع.",
+    "المقروء خلاصات وفهارس ودراسة للمقطوع. بقي رسم الاسم ومصرف الحصص في أصول السجلات بحاجة إلى مقابلة.",
+    "اطلب صور الصفحات المعيّنة وهوامشها وصفحة عنوان كل سجل. قابل اسم القرية والمصرف والأطراف بالقيدين ١٠٤ و١٦٠، "
+    "وميّز المبالغ المشتركة من الحصص المحددة عند المقابلة بتحرير ٣٩٧.",
+    [(REGISTER_155 + "#page=108", "جدول الوكالة في فهرس ربايعة"), (REGISTER_155 + "#page=192", "حواشي الفهرس"),
+     (REGISTER_69, "فهرس المحاسبة والوكالة الأقدم"), (REGISTER_149, "فهرس وكالة ١٦٥٤"),
+     (WAQF_PAYMENTS, "الدراسة التي تعيّن المقطوع المشترك"), (COURT_FONDS, "رصيد سجلات القدس")],
+    "S823 S824 S825 S826 S803 S359", ["G06", "G07", "G08"],
+    [("witnesses.html#W197", "مقابلة المحاسبة والوكالات"), ("archive-access.html#A78", "قيدا ١٠٤ و١٦٠")],
+)
+kafr_lata_waqf_agencies_access["statusDate"] = REVIEW_DATE
+records.append(kafr_lata_waqf_agencies_access)

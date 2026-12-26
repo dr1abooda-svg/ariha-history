@@ -2469,3 +2469,24 @@ d["releases"].append(dict(
         "قراءة أسماء أريحا والقرى من لوحة كيبرت وتوثيق تقرير الصهاريج وبطاقة تعميم المياه.",
     ],
 ))
+
+
+from jerusalem_agencies_and_ariha_sewerage import add_jerusalem_agencies_and_ariha_sewerage
+
+add_jerusalem_agencies_and_ariha_sewerage(d)
+version = d["version"] = "3.9.102"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين المحاسبة ووكالات جباية وقف كفرلاثا في فهارس القدس، ومقابلة المقطوع المشترك مع قيد التحرير.",
+        "توثيق مقارنة فخار المسطومة وآفس، وموضع مسجد البارة ونشر دراسة حفرياته.",
+        "مقابلة طبعتي كيبرت ١٩٠٧ و١٩١٦، وتعيين صفوف الصرف في مدينة أريحا والقرى سنة ٢٠٠٨.",
+    ],
+))
