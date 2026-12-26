@@ -1810,3 +1810,26 @@ d["releases"].append(dict(
         "توثيق تطور نتيجة تحقيق الأمم المتحدة في واقعة قميناس بين تقريرَي آب وتشرين الأول ٢٠١٦.",
     ],
 ))
+
+
+from como_and_waqf_records import add_como_and_waqf_records
+
+add_como_and_waqf_records(d)
+version = d["version"] = "3.9.72"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة نقش كومو المؤرخ إلى ٤٠١م بقراءة بيراغي وتعيين دوسو المحتمل لقميناس.",
+        "تعيين مرجع حجة قانباي الرماح المملوكية ومقابلة قيد وقف فقرو في أصل تحرير حلب.",
+        "إضافة رسم قيناس في ناحية سراقب ورسم المسطومة في ناحية أريحا من دليل ١٩٥٢.",
+        "إضافة إعلان الهيئة الوطنية للمفقودين بشأن بلاغ الرفات أثناء توسعة طريق أريحا–إدلب.",
+    ],
+))

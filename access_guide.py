@@ -4,6 +4,7 @@ from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
 from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER_TEXT
 from mastuma_inscription_and_service import FARMS, FARMS_TEXT
 from qminas_and_istamak_witnesses import QMINAS_REGISTER, QMINAS_TRANSCRIPT
+from como_and_waqf_records import FAKRU_ORIGINAL, WAQF, WAQF_DEED_REF, WAQF_PLAN, WAQF_SYRIA
 from archival_dates_and_ariha_administration import DECREE_386, KKA, KKA_CODE, REGISTER_PERIOD
 from ariha_yearbooks_and_landmarks import CANBAZ_ARIHA, CANBAZ_RECORD, NUR_YEK
 from comparative_plates_and_registers import SUYUTI
@@ -343,6 +344,20 @@ records.append(record(
     "S578 S573", ["G15"], [("witnesses.html#W106", "مقارنة خرائط تل كفر نجد")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
+records.append(record(
+    "A48", "حجة وقف قانباي قرا الرماح ومدرسته", "٩٢٠هـ / ١٥١٤م",
+    "waqf", "catalog", "1", "وزارة الأوقاف المصرية في القاهرة، بحسب إحالة دايسوكي إيغاراشي",
+    "وزارة الأوقاف، قديم ١٠١٩ (WA q1019)؛ Mamluk Descendants، ص١٧٨–١٨٠، حاشية ١٩",
+    WAQF,
+    "موضع الإحالة موثّق في الدراسة. تحتاج تسمية أعيان الشام ومصارف كل حصة إلى صور صفحات الحجة.",
+    "ابدأ بصفحة التعريف وأبواب أعيان الشام وشروط توزيع الإيراد. قابل تهجئة أسماء القرى وحصصها بقيدي أقميناس وكفر أنجد.",
+    [(WAQF_DEED_REF, "إحالة قديم ١٠١٩"), (WAQF_SYRIA, "وصف الحصة السورية في الدراسة"),
+     (WAQF_PLAN, "مسقط المدرسة وفهرس الرسم SL.1987.03.135"),
+     (QMINAS_REGISTER, "حصة المدرسة في قيد أقميناس"), (FAKRU_ORIGINAL, "قيد وقف فقرو")],
+    "S599 S594 S600 S580", ["G07"], [("witnesses.html#W117", "مقارنة الحجة والتحرير")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+
 avariz_access = next(entry for entry in records if entry["id"] == "A17")
 avariz_access["known"] += " ويغطي قيد قضاء أريحا في الفهرس ص٣٠٤–٣٤٧."
 avariz_access["request"] += " وللريف اطلب عناوين الأقسام ومواضع القرى بعد ص٣١١ حتى ص٣٤٧."
