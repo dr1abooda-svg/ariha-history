@@ -7,6 +7,7 @@ from witness_comparison import render_witnesses
 from local_memory import render_memory
 from register_positions import render_register_positions
 from access_guide import records as access_records
+from park_and_landscape import PARK_SECTION, render_park_summary
 from ariha_admin_1952 import DIRECTORY_SECTION, directory_rows, export_directory, render_directory
 from ariha_admin_boundaries import BOUNDARIES_SECTION, render_boundary_layer, render_boundary_section
 from ariha_census_comparison import SECTION as CENSUS_SECTION, comparison_rows, export_comparison, render_comparison
@@ -304,7 +305,7 @@ kinds=d['placeKinds']; places=d['places']; chronology=d['timeline']
 mapbody=heading('الخريطة التاريخية','استكشف أريحا وجبل الزاوية والقرى المحيطة، وتتبّع الشواهد من كل موضع إلى دفتره ومصدره.')
 mapbody+=notice('حدود الخريطة','يعرض الأطلس نقاطًا حديثة من المعاجم ومركز التراث العالمي، ومواضع تقريبية لبعض المعالم التاريخية مع مصدر كل تعيين. يشمل دليل المواضع مواقع لم تُحدّد إحداثياتها بعد. '+link('witnesses.html#W65','مطابقة ١٥ علامة من مسح البلدة القديمة'))
 mapbody+=notice('خرائط تاريخية مرتبطة','اطلع على الخرائط الأصلية لدى الحافظ وإعادة البناء الإدارية من طبعة 2010. وتُتاح في الأطلس طبقة مستقلة لحدود أربع نواحٍ من مجموعة أوتشا المرجعية. '+link('evidence.html','مكتبة الوثائق والخرائط','button'))
-mapbody+='<div class="action-row">'+link('timeline.html','الخط الزمني','button atlas-switch')+link('#'+DIRECTORY_SECTION,'قرى ناحية أريحا سنة ١٩٥٢','button')+link('#'+CENSUS_SECTION,'مقابلة دليل ١٩٥٢ وتعداد ٢٠٠٤','button')+link('#'+BOUNDARIES_SECTION,'حدود النواحي المرجعية','button')+link('places.geojson','تنزيل نقاط المواضع','button')+link('research.html#G15','فجوة تحديد المواضع','button')+'</div>'
+mapbody+='<div class="action-row">'+link('timeline.html','الخط الزمني','button atlas-switch')+link('#'+DIRECTORY_SECTION,'قرى ناحية أريحا سنة ١٩٥٢','button')+link('#'+CENSUS_SECTION,'مقابلة دليل ١٩٥٢ وتعداد ٢٠٠٤','button')+link('#'+BOUNDARIES_SECTION,'حدود النواحي المرجعية','button')+link('#'+PARK_SECTION,'متنزّه الرويحة وجرادة','button')+link('places.geojson','تنزيل نقاط المواضع','button')+link('research.html#G15','فجوة تحديد المواضع','button')+'</div>'
 mapbody+=f'<div class="filters atlas-controls">{searchbox("placeQuery","ابحث عن موضع","أريحا، كفرلاتا، بسرفوث…")}{select("placeKind","طبقة الخريطة",list(kinds.items()))}{period_controls()}<button id="placeReset" type="button">مسح التصفية</button></div><p id="placeCount" role="status" class="status"></p>'
 mapbody+='<div class="atlas-layout"><div class="map-panel"><div class="map-toolbar"><div class="map-tools"><button id="mapZoomIn" aria-label="تكبير الخريطة">+</button><button id="mapZoomOut" aria-label="تصغير الخريطة">−</button><button id="mapReset">عرض كامل</button></div><span id="mapZoom" class="muted"></span></div>'+render_boundary_layer(e)+'<div id="mapViewport" class="map-viewport" role="region" aria-label="خريطة المواضع على شبكة الإحداثيات"><canvas id="mapBoundaries" aria-hidden="true" hidden></canvas><div id="mapGrid" aria-hidden="true"></div><div id="mapMarkers"></div><div class="north" aria-hidden="true">↑ N</div><div class="map-scale" id="mapScale" aria-hidden="true"></div></div><div class="map-pan" aria-label="تحريك الخريطة"><button id="mapNorth" aria-label="الشمال">↑</button><button id="mapWest" aria-label="الغرب">←</button><button id="mapSouth" aria-label="الجنوب">↓</button><button id="mapEast" aria-label="الشرق">→</button><button id="mapCenter">ركّز على المحدد</button></div><div class="legend">'+''.join(f'<span><i class="map-dot {k}"></i>{e(v)}</span>' for k,v in kinds.items() if k!='unknown')+'</div><p class="muted">شبكة إحداثيات WGS84 تقريبية؛ الشمال أعلى الخريطة. تعرض طبقة أوتشا حدودًا مرجعية حديثة. اختر نقطة أو اسمًا لعرض الدليل.</p></div><aside class="map-side card"><h2>الموضع المحدد</h2><div id="mapSelected" aria-live="polite"></div><h3>المواضع المطابقة</h3><div id="mapList" class="map-list"></div></aside></div>'
 mapbody+=section('دليل المواضع', '<p class="muted">الإسناد التاريخي منفصل عن مصدر الإحداثيات. النقر على رابط موضع يفتح سجلًا قابلًا للمشاركة.</p>'+grid([
@@ -316,6 +317,7 @@ mapbody+=section('دليل المواضع', '<p class="muted">الإسناد ا�
 mapbody+=render_directory(e,ext,link,refs,section,table)
 mapbody+=render_comparison(e,ext,link,refs,section,table,sources)
 mapbody+=render_boundary_section(e,ext,link,refs,section,table)
+mapbody+=render_park_summary(e,ext,link,refs,section)
 mapbody+=render_community_codes(e,ext,link,refs,section,table,sources)
 page('map.html','الخريطة التاريخية','أطلس تفاعلي لنقاط جغرافية ومواضع تاريخية، مع مراجع كل تعيين.',mapbody)
 export_directory()

@@ -48,6 +48,7 @@ from maps_and_administration_sources import add_access_cards
 from nuri_and_ariha_appointments import (
     APPOINTMENT_CODES, DIRECTORS_PERIOD, EFE_PAGE, NURI_FACSIMILE, NUR_IMAGES, NUR_LOCATOR, URKMEZ,
 )
+from park_and_landscape import LAYER_ITEM, NAVIGATOR, PARK_MAP, PARK_RECORD, PARK_SECTION
 from mufti_ahdali_research import AARI_COPIES, AHDALI_ITEM, AHDALI_SAHYUN, AHDALI_STUDENTS, AHDALI_VARIANT, JUNDI_PDF
 from mufti_family_collation import FURQAN_ISTANBUL
 from mufti_family_dossier import FURQAN_CATALOGUE, FURQAN_EXCERPT, MECLIS_1767, MECLIS_EDITION
@@ -772,3 +773,19 @@ records.extend([
 ])
 for access_record in records[-2:]:
     access_record["statusDate"] = REVIEW_DATE
+
+
+park_access = record(
+    "A63", "الرسم الرقمي لمتنزه الرويحة وجرادة لدى اليونسكو", "٢٠١١م، الإدراج، ومعاينة الطبقة سنة ٢٠٢٦",
+    "map", "original", "1", "مركز التراث العالمي ومنصة UNESCO Sites Navigator",
+    "المكوّن 1348-005؛ طبقة الحدود 1؛ السجل 14039",
+    "يعرض الحافظ رسم المكوّن. مساحة الإدراج ٥٣٠ هكتارًا، وقياس الرسم العام نحو ٤٨٢ هكتارًا.",
+    "فرق المساحة والحدود الداخلية يحتاجان إلى خريطة الإدراج الأصلية وملاحق القرار ٥٥/أ.",
+    "اعرض المتنزه في خريطة الحافظ، واقرأ حقل المساحة في سجل المكوّن. قابل الرسم بخريطة الملف المعتمدة.",
+    [(PARK_MAP, "الخريطة العامة للمتنزه"), (PARK_RECORD, "سجل 1348-005"),
+     (LAYER_ITEM, "وصف الطبقة وشروط الاستعمال"), (NAVIGATOR, "منصة مركز التراث العالمي")],
+    "S714 S26 S660 S715", ["G15"],
+    [("map.html#" + PARK_SECTION, "المتنزه في الأطلس"), ("witnesses.html#W152", "مقابلة المساحات")],
+)
+park_access["statusDate"] = REVIEW_DATE
+records.append(park_access)

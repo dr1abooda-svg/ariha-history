@@ -2193,3 +2193,24 @@ d["releases"].append(dict(
         "ضبط اسم مفتي حلب أحمد الزويتيني وقراءة اسم محمد نوري آل المفتي الأريحاوي على غلاف طبعة النفحات سنة ٢٠٢٥.",
     ],
 ))
+
+
+from park_and_landscape import add_park_and_landscape
+
+add_park_and_landscape(d)
+version = d["version"] = "3.9.89"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين رسم متنزه الرويحة وجرادة في خريطة اليونسكو وقياس الفرق بين مساحة الرسم والمساحة المدرجة.",
+        "توثيق نطاق آثار الحقول القديمة وصورة عام ١٩٤٥ ومخطط المسح وقرار الصون لسنة ٢٠٢٦.",
+        "مقابلة روايات سيل وادي بني عليم وشنان سنة ٤٦٠هـ، وإضافة شاهد سرمين إلى بحث قياس الزيت في تحرير ريحا.",
+    ],
+))
