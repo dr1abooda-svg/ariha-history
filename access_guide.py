@@ -8,6 +8,7 @@ from comparative_editions_and_local_records import COURT, COURT_CODE, COURT_PERI
 from corona_and_ariha_avariz import AVARIZ_FINDING, AVARIZ_NUMBER, AVARIZ_PAGES, BAYRAKTAR, METU_PAGE
 from court_and_place_research import AHKAM, AHKAM_TEXT, GUIDE
 from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
+from directory_and_court_catalogues import AHKAM5, AKTURK, KARASU, KARASU_FINDING, YUNSU
 from late_ottoman import TDBB as TDBB_PDF
 from mastuma_and_ariha_routes import GUIDE_FINDING, TIMAR_CODE, TIMAR_GUIDE, TIMAR_THESIS
 from facsimile_research import TD397_IMAGE
@@ -251,6 +252,18 @@ records.append(record(
      (TIMAR_THESIS, "رسالة العبدالله · إحالة خبر ١٧٩٢")],
     "S500 S499", ["G06"],
     [("archives.html#halep-timar-616", "بطاقة التيمارات المفهرسة"), ("witnesses.html#W84", "المقارنة بين الإحالتين")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+records.append(record(
+    "A42", "أحكام حلب ٥ وسجل الأوامر ١٠ · التفريغات المفهرسة", "١٧٧١–١٧٩٧م، نطاقا السجلين", "court", "catalog", "2",
+    "الأرشيف العثماني وفهرس رسائل جامعة كلس", AHKAM5 + "؛ رسالتا ٢٩٧٩٤٧ و٨٧٣٤٤٧",
+    KARASU_FINDING,
+    "تحدد البطاقتان أعمال التفريغ ونطاقاتها. تعيين أحكام أريحا يحتاج إلى فحص النصوص.",
+    "افحص ص١–٩٩ من تفريغ أحكام حلب ٥ وفهرس سجل الأوامر ١٠. تابع بقية صفحات الدفتر ٥ إذا وقع القيد خارج نطاق التفريغ.",
+    [(KARASU, "أحكام حلب ٥ · فهرس التفريغ"), (YUNSU, "سجل أوامر حلب ١٠ · فهرس التفريغ"),
+     (AKTURK + "#page=3", "وصف السلسلة ودراسة أحكام حلب ٩")],
+    "S506 S507 S511", ["G06"],
+    [("archives.html#halep-ahkam-5", "بطاقة الدفتر"), ("witnesses.html#W86", "نطاق كل تفريغ ودراسة")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 map_access = next(entry for entry in records if entry["id"] == "A34")

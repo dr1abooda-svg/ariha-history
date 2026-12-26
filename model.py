@@ -1506,3 +1506,26 @@ d["releases"].append(dict(
         "تدقيق قراءة لوحة الطرق والقرى لحالة الأرض سنة ١٩٨١ وتوثيق دراسة تأهيل طريق جبل الأربعين وأولوية الموقع السياحية.",
     ],
 ))
+
+
+from directory_and_court_catalogues import add_directory_and_court_catalogues
+
+add_directory_and_court_catalogues(d)
+version = d["version"] = "3.9.59"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تفريغ خمسين قيدًا وتوابع القرى في ناحية أريحا سنة ١٩٥٢، وربطها بالأطلس والبحث وتنزيل CSV.",
+        "توثيق صور البارة من زيارة ١٩٩٨ وربط أسماء الحصون في خبر ابن عساكر بروايات جبل بني عليم.",
+        "تعيين مواضع تفريغ أحكام حلب ٥ وأوامر حلب ١٠ ومراجعة حدود دراسة الدفتر التاسع.",
+        "إضافة قرار المركز الثقافي سنة ١٩٧١ وقراءة خطة مسح مباني مدينة أريحا سنة ٢٠١٧.",
+    ],
+))

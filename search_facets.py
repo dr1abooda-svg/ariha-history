@@ -59,8 +59,8 @@ def search_metadata(data, records):
         elif category == "names":
             eras, places = ["early"], ["L01"]
             level = "verified" if hit.get("reviewed") else "pending"
-        elif category in ("settlements",):
-            eras = ["early"]
+        elif category == "settlements":
+            eras = hit.get("eras", ["early"])
         if associated:
             eras = list(dict.fromkeys(event["era"] for event in associated))
             if category != "places":
