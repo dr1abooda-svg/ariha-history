@@ -1273,3 +1273,22 @@ d["releases"].append(dict(
         "ربط صفحة النص والهامش المنشورَين ببطاقة الوصول وتصويب موضع طلب صورة بند أريحا.",
     ],
 ))
+
+from soubat_plans_and_rugia import add_soubat_plans_and_rugia
+
+add_soubat_plans_and_rugia(d)
+version = d["version"] = "3.9.48"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "إضافة بطاقة دير سوباط في الأطلس وربطها بالمخطط التاريخي وصورة ٢٠٠٩ وتقرير الواجهتين في ٢٠٢١.",
+        "توثيق اختلاف تعيين Rugia في مسار أنطاكية والبارة والمعرة بين حاشية بريهييه ودراسة فوردران.",
+        "تدقيق موضع إبراهيم في تحرير ٣٩٧ وتسجيل قراءة أولية لداود في السطر الأول من ص٥٣٧.",
+    ],
+))
