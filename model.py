@@ -1715,3 +1715,27 @@ d["releases"].append(dict(
         "تعيين صف كفر نجد في دليل ١٩٤٥ باسمها العربي واللاتيني وخانة السكان ومرجع الشبكة.",
     ],
 ))
+
+
+from ariha_and_kafr_ziba_witnesses import add_ariha_and_kafr_ziba_witnesses
+
+add_ariha_and_kafr_ziba_witnesses(d)
+version = d["version"] = "3.9.68"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "إضافة تل كفر نجد من خريطة المسح الأثري لسهل إدلب، مع مفتاح يميّز التل عن التجمع الحديث.",
+        "توثيق رسم أريحا وموقعها في خريطتي ترجمة ابن شداد المنشورتين لدى المعهد الفرنسي.",
+        "مقابلة قيد قرية Kefr-Zibv[a] في أصل تحرير ٣٩٧ بتفريغه، وتعيين إحالة تحرير ١٠٤٠ ص٩٠١.",
+        "تتبّع كفر زيبا بين دليل ١٩٤٥ ودليل ١٩٥٢ وتعداد ٢٠٠٤، وتوثيق جولة جامعة إدلب إلى جبل الأربعين وسرجيلا.",
+        "تحديث بطاقة تقرير أضرار دير سنبل وربطها بتعيين المنزل ١ المبني على مقابلة المخطط والصور.",
+    ],
+))
