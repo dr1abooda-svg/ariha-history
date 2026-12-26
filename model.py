@@ -1616,10 +1616,33 @@ d["releases"].append(dict(
     timelineEvents=len(d["timeline"]),
     evidenceRecords=len(d["evidence"]),
     changes=[
-        "ربط رسم مدفن دير سنبل في اللوحة ٨١ بنشر النقش المؤرخ سنة ٣٩٩م، ومقابلته بوصف الحجرة الصخرية.",
+        "إضافة رسم مدفن دير سنبل في اللوحة ٨١ ونشر نقوش المدافن. راجع تصحيح تأريخ اللوحة في الإصدار 3.9.64.",
         "تعيين اسم المقشاتية من رواية الطباخ وإضافة قيد مزرعة بديتا في يد أهالي القرية سنة ١٥٣٦.",
         "مطابقة مرجع قرية بزابور في دليل ١٩٤٥ بلوحة اللاذقية–حماة بعد تمييز رمز القرية عن علامة الارتفاع، وربطه بفرضية موضع بسرفوث.",
         "إتاحة مقابلة أسماء جداول تعداد ٢٠٠٤ وسبعة مواضع إضافية من دليل ١٩٥٢ بسجل رموز التجمعات لعام ٢٠١٨.",
         "مقابلة بيان مؤسسة وطن وتقرير فرش عن مشروع تجهيز محطتي المياه في أريحا بالطاقة الشمسية.",
+    ],
+))
+
+
+from tomb_documents_and_conservation import add_tomb_documents_and_conservation
+
+add_tomb_documents_and_conservation(d)
+version = d["version"] = "3.9.64"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تصحيح تأريخ مدفن اللوحة ٨١ في دير سنبل إلى تموز ٤٢٠م بالرجوع إلى شرح دو فوغويه.",
+        "تعيين ترتيب بسرفوت وكفرلاثا وذكر جفري بلنك في صورتَي نص ابن العديم.",
+        "توثيق صف خانات إدلب وأريحا وسرمين ومعرة مصرين في صورة وثيقة سنة ١٨٨١.",
+        "تمييز قيدَي دير سنبل في دليل ١٩٤٥ بمربعي لامبرت وإضافة تقييم صون البارة في ٢٠٢٦.",
     ],
 ))
