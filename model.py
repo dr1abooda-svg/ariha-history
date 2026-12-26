@@ -2448,3 +2448,24 @@ d["releases"].append(dict(
         "تعيين الإحالة إلى تاريخ الفراغ من النفحات الهدائية ومقابلة بيانات تداول طبعتها في ٢٠٢٥.",
     ],
 ))
+
+
+from idlib_museum_and_kiepert_research import add_idlib_museum_and_kiepert_research
+
+add_idlib_museum_and_kiepert_research(d)
+version = d["version"] = "3.9.101"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين لقى المسطومة وآفس في وصف متحف إدلب وشواهد الإشغال الإسلامي في سرجيلا والبارة.",
+        "مقابلة رسوم الزيتون في قانون لواء حلب بموضع حساب الزيت في تحرير ريحا.",
+        "قراءة أسماء أريحا والقرى من لوحة كيبرت وتوثيق تقرير الصهاريج وبطاقة تعميم المياه.",
+    ],
+))
