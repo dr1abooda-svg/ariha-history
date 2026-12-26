@@ -46,17 +46,58 @@
   const home={lat:35.795,lon:36.59,zoom:1,maxZoom:4},state={...home};let selected=places[0],shown=[];
   const query=$("placeQuery"),kind=$("placeKind");
   const eventsByPlace=new Map(places.map(p=>[p.id,rows.filter(t=>parts(t.places).includes(p.id))]));
+  const boundaryCanvas=$("mapBoundaries"),boundaryToggle=$("mapShowBoundaries");
+  const boundaryLegend=$("mapBoundaryLegend"),boundaryContext=boundaryCanvas.getContext("2d");
+  const boundaryLayer=JSON.parse($("mapBoundaryData").textContent);
+  const vertices=boundaryLayer.flatMap(feature=>feature.polygons.flat(2));
+  const lons=vertices.map(([lon])=>lon),lats=vertices.map(([,lat])=>lat);
+  const minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);
+  function resetView(){
+   Object.assign(state,home);
+   if(boundaryToggle.checked){state.lat=(minLat+maxLat)/2;state.lon=(minLon+maxLon)/2}
+  }
   // Approximate local equirectangular projection, equal ground scales on both axes.
   const aspect=()=>Math.max(.65,vp.clientWidth/Math.max(1,vp.clientHeight));
   function bounds(){
-   const h=.34/state.zoom,w=h*aspect()/Math.cos(state.lat*Math.PI/180);
+   const cosine=Math.cos(state.lat*Math.PI/180);
+   const fit=Math.max(maxLat-minLat,(maxLon-minLon)*cosine/aspect())*1.12;
+   const h=(boundaryToggle.checked&&state.maxZoom===home.maxZoom?Math.max(.34,fit):.34)/state.zoom;
+   const w=h*aspect()/cosine;
    return {h,w,north:state.lat+h/2,west:state.lon-w/2};
   }
   const xy=(lat,lon,b)=>({x:(lon-b.west)/b.w*100,y:(b.north-lat)/b.h*100});
+  function drawBoundaries(b){
+   boundaryCanvas.hidden=boundaryLegend.hidden=!boundaryToggle.checked;
+   if(boundaryCanvas.hidden||!boundaryContext)return;
+   const width=vp.clientWidth,height=vp.clientHeight;
+   const scale=Math.min(window.devicePixelRatio||1,3);
+   boundaryCanvas.width=Math.round(width*scale);
+   boundaryCanvas.height=Math.round(height*scale);
+   boundaryContext.setTransform(scale,0,0,scale,0,0);
+   boundaryContext.lineWidth=1.25;
+   for(const feature of boundaryLayer){
+    boundaryContext.beginPath();
+    for(const polygon of feature.polygons)for(const ring of polygon){
+     for(const [index,[lon,lat]] of ring.entries()){
+      const {x,y}=xy(lat,lon,b);
+      if(index===0)boundaryContext.moveTo(width*x/100,height*y/100);
+      else boundaryContext.lineTo(width*x/100,height*y/100);
+     }
+     boundaryContext.closePath();
+    }
+    boundaryContext.fillStyle=feature.color;
+    boundaryContext.globalAlpha=.28;
+    boundaryContext.fill("evenodd");
+    boundaryContext.strokeStyle=feature.color;
+    boundaryContext.globalAlpha=1;
+    boundaryContext.stroke();
+   }
+  }
   function draw(){
    const b=bounds();
    const [step,decimals]=state.zoom>=95?[.0005,4]:state.zoom>=30?[.001,3]:state.zoom>=8?[.005,3]:[state.zoom>2?.02:.05,2];
    grid.replaceChildren();markers.replaceChildren();
+   drawBoundaries(b);
    for(let lon=Math.ceil(b.west/step)*step;lon<b.west+b.w;lon+=step){const {x}=xy(state.lat,lon,b),line=el("span",null,"grid-long");line.style.left=x+"%";line.append(el("small",lon.toFixed(decimals)));grid.append(line)}
    for(let lat=Math.ceil((b.north-b.h)/step)*step;lat<b.north;lat+=step){const {y}=xy(lat,state.lon,b),line=el("span",null,"grid-lat");line.style.top=y+"%";line.append(el("small",lat.toFixed(decimals)));grid.append(line)}
    for(const p of shown.filter(p=>p.lat!=null)){
@@ -141,21 +182,22 @@
    if(record&&query.value.trim())signal("search",{q:query.value,scope:"places",count:shown.length});
    details();renderList();draw()
   }
-  query.addEventListener("input",()=>filter());query.addEventListener("change",()=>filter(true));kind.addEventListener("change",()=>{Object.assign(state,home);filter()});
+  query.addEventListener("input",()=>filter());query.addEventListener("change",()=>filter(true));kind.addEventListener("change",()=>{resetView();filter()});
   [from,to,undated].forEach(input=>input.addEventListener("change",()=>{
    filter();
    if(read().valid)history.replaceState(null,"",atlasLink("map.html",{anchor:selected?.id}));
   }));
-  $("placeReset").addEventListener("click",()=>{query.value="";kind.value="";resetPeriod();selected=places[0];Object.assign(state,home);filter();history.replaceState(null,"","map.html")});
+  $("placeReset").addEventListener("click",()=>{query.value="";kind.value="";resetPeriod();selected=places[0];resetView();filter();history.replaceState(null,"","map.html")});
   $("mapZoomIn").addEventListener("click",()=>{state.zoom=Math.min(state.maxZoom,state.zoom*1.35);draw()});
   $("mapZoomOut").addEventListener("click",()=>{state.zoom=Math.max(1,state.zoom/1.35);draw()});
-  $("mapReset").addEventListener("click",()=>{Object.assign(state,home);draw()});
+  $("mapReset").addEventListener("click",()=>{resetView();draw()});
+  boundaryToggle.addEventListener("change",()=>{resetView();draw()});
   $("mapCenter").addEventListener("click",()=>{if(selected?.lat!=null)choose(selected,false,true)});
   for(const [id,dy,dx] of [["mapNorth",1,0],["mapSouth",-1,0],["mapWest",0,-1],["mapEast",0,1]])$(id).addEventListener("click",()=>{const b=bounds();state.lat=Math.max(35.55,Math.min(36.05,state.lat+dy*b.h*.2));state.lon=Math.max(36.35,Math.min(36.85,state.lon+dx*b.w*.2));draw()});
   // Keep entire dataset in scope: narrow phones use the same ground scale, with enough vertical range.
   const go=()=>{const p=places.find(x=>x.id===hash());if(p&&shown.includes(p)){choose(p,false,true);requestAnimationFrame(()=>$(p.id)?.scrollIntoView({block:"start"}))}};
   document.querySelectorAll("[data-map-select]").forEach(n=>n.addEventListener("click",()=>{choose(places.find(p=>p.id===n.dataset.mapSelect),true,true);vp.scrollIntoView({block:"center"})}));
-  filter();go();window.addEventListener("hashchange",go);if(window.ResizeObserver)new ResizeObserver(draw).observe(vp);
+  resetView();filter();go();window.addEventListener("hashchange",go);if(window.ResizeObserver)new ResizeObserver(draw).observe(vp);
  }
  if($("timeQuery")){
   const q=$("timeQuery"),era=$("timeEra"),topic=$("timeTopic"),level=$("timeLevel"),place=$("timePlace");

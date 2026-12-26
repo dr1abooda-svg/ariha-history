@@ -151,3 +151,21 @@ body[data-page="history.html"] .article-contents {
 .memory-photo h3 {
   margin-block: 0 .35rem;
 }
+
+#mapBoundaries {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#mapBoundaryLegend[hidden] {
+  display: none;
+}
+
+.map-boundary-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}

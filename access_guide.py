@@ -20,6 +20,7 @@ from waqf_index_and_village_rows import AMIN_ENTRY, SAL1300_IDLIB, WAQF_CATALOGU
 from soubat_and_archival_witnesses import WAQF_EDITION, WAQF_NOTE, WAQF_OMISSION, WAQF_TEXT
 from dating_research import AVARIZ, TD397_TEXT
 from inscription_research import SAL1284, SAL1285, SAL1290
+from inscriptions_waqf_and_reference_boundaries import WAQF_TEXT as BEDITA_WAQF_TEXT
 from kafr_lata_names_and_fiscal_terms import MAP_IDLIB as IDLIB_SHEET, MAP_LARUZ, NUFUS, POPULATION
 from kafr_lata_and_riha_sources import CNRS_MAP, YEARBOOK_29, YEARBOOK_29_NOTE, YEARBOOK_LOCATOR
 from kafr_haya_and_census_witnesses import QADIRI_FINDING, QADIRI_INDEX, SICIL_CATALOG, SICIL_CODE
@@ -279,6 +280,12 @@ records.append(record(
      ("witnesses.html#W92", "تعداد ١٩٧٠ المنشور")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
+waqf_access = next(entry for entry in records if entry["id"] == "A26")
+waqf_access["known"] += " وتحيل حاشية ١٠٢٥ من تحرير ٣٩٧ إلى الورقة ١٠٧أ لوقف خانقاه نور الدين."
+waqf_access["request"] += " ولوقف بديتا اطلب الورقة ١٠٧أ وما يجاورها."
+waqf_access["links"].append((BEDITA_WAQF_TEXT, "قيد بديتا وإحالة الورقة ١٠٧أ"))
+waqf_access["refs"] += " S532"
+waqf_access["statusDate"] = REVIEW_DATE
 map_access = next(entry for entry in records if entry["id"] == "A34")
 map_access["known"] += " يعيّن فهرس Maison des Sciences de l’Homme Mondes ورقة معرة النعمان CA281 لعام ١٩٤٥ بمقياس ١:٥٠٬٠٠٠ ولغة عربية."
 map_access["limit"] += " تغطية عين لاروز في CA281 تحتاج إلى معاينة الورقة."

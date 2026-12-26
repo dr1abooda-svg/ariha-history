@@ -1576,3 +1576,26 @@ d["releases"].append(dict(
         "توثيق محاور توسيع المخطط التنظيمي ومنطقة أريحا الصناعية المقترحة سنة ٢٠٢٦.",
     ],
 ))
+
+
+from inscriptions_waqf_and_reference_boundaries import add_inscriptions_waqf_and_reference_boundaries
+
+add_inscriptions_waqf_and_reference_boundaries(d)
+version = d["version"] = "3.9.62"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة نقشي مدفنَي دير سنبل والبارة وحجر حدّ الكنيسة في صور صفحات الطبعة النقشية.",
+        "ربط خبر بديثا العائد لأواخر العصور الوسطى بقيدها العثماني الصريح في وقف خانقاه نور الدين.",
+        "تعيين صفحة كلود كاهن في بحث موقع بسرفوث وإضافة موضع أريحا ضمن محافظة إدلب في خريطة سنة ١٩٦٧.",
+        "إتاحة طبقة اختيارية لحدود أربع نواحٍ من أوتشا وملف GeoJSON مع الرموز والمصدر والترخيص.",
+    ],
+))
