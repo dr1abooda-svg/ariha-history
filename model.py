@@ -1879,3 +1879,26 @@ d["releases"].append(dict(
         "توثيق مسار طريق معرة النعمان إلى أريحا نحو ١٩٤٧م وإفادة محمد أيهم سليمان عن ذاكرة النزوح.",
     ],
 ))
+
+
+from qminas_and_road_witnesses import add_qminas_and_road_witnesses
+
+add_qminas_and_road_witnesses(d)
+version = d["version"] = "3.9.75"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة قميناس وتلها بين لوحة اللاذقية–حماة لسنة ١٩٤٣ وتقرير شوقي شعث.",
+        "إتاحة صورة وصف عين كفر نجد في طبعة وُستنفلد لآثار البلاد لسنة ١٨٤٨.",
+        "مقابلة مجموعَي قيد أقميناس وصورة سطر مزرعة زيتوني في تحرير حلب ٣٩٧.",
+        "توثيق تصنيف طريق المعرة–أريحا سنة ١٩٤٧ ومراحل تأهيل طريق إدلب–أريحا في ٢٠٢٦.",
+    ],
+))

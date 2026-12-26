@@ -4,6 +4,7 @@ from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
 from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER_TEXT
 from mastuma_inscription_and_service import FARMS, FARMS_TEXT
 from qminas_and_istamak_witnesses import QMINAS_REGISTER, QMINAS_TRANSCRIPT
+from qminas_and_road_witnesses import ROAD_GAZETTE, ROAD_LAW, ROAD_MICROFILM
 from historical_names_and_road_records import WRIGHT_PAGE
 from manuscript_and_map_witnesses import BRITISH_LIBRARY, CHABOT_INDEX, SYRIAC_CATALOGUE, SYRIAC_DATES, SYRIAC_NAMES
 from como_and_waqf_records import FAKRU_ORIGINAL, WAQF, WAQF_DEED_REF, WAQF_PLAN, WAQF_SYRIA
@@ -372,6 +373,20 @@ records.append(record(
     [(BRITISH_LIBRARY, "بطاقة رقم الحفظ"), (SYRIAC_CATALOGUE, "تفريغ رايت وفهرسة البنود"),
      (WRIGHT_PAGE, "صورة فهرس رايت المطبوع"), (CHABOT_INDEX, "إحالة نشر الاتفاق الأول")],
     "S610 S603 S604 S591", ["G10", "G15"], [("witnesses.html#W119", "مقارنة التفريغ والتأريخ")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+
+records.append(record(
+    "A50", "الجريدة الرسمية · تصنيف طريق معرة النعمان وأريحا", "١٢ حزيران ١٩٤٧م، إحالة عدد النشر",
+    "yearbook", "catalog", "2", "المكتبة الشرقية، طوكيو؛ مشروع الميكروفيلم العربي، شيكاغو",
+    "BA77829898؛ A-NE-18 / 385561؛ مجلد أعداد ١٨–٣٧ لسنة ١٩٤٧",
+    "يحيل نص القانون ٣٥٥ إلى العدد ٢٧. يقع هذا العدد ضمن نطاق المجلد في فهرس المكتبة الشرقية، "
+    "ويغطي فهرس مشروع الميكروفيلم العربي سنة ١٩٤٧ مع استثناء الأعداد ١–٢٠.",
+    "عُيّن نطاق الحفظ من الفهارس. صورة العدد وصفحة القانون قيد الوصول.",
+    "اطلب العدد ٢٧ المؤرخ في ١٢ حزيران ١٩٤٧، وصفحة المادة السادسة مع ترويسة العدد؛ قابل اسم الطريق وطوله.",
+    [(ROAD_GAZETTE, "بطاقة مجلد الأعداد"), (ROAD_MICROFILM, "فهرس الميكروفيلم"),
+     (ROAD_LAW, "نص القانون المنشور")],
+    "S622 S614", ["G15"], [("witnesses.html#W123", "مقابلة نص القانون ووصف الطريق")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 
