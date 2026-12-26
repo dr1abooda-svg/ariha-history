@@ -1311,3 +1311,22 @@ d["releases"].append(dict(
         "توسيع مقابلة Megara وRugia، وإضافة تقرير عن تأهيل أزقة الجامع الكبير وإفادة عن أسواق الحرف.",
     ],
 ))
+
+from routes_and_heritage_witnesses import add_routes_and_heritage_witnesses
+
+add_routes_and_heritage_witnesses(d)
+version = d["version"] = "3.9.50"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "مقابلة مسلكَي ريحا إلى البارة على خريطة دروموند وفتح بطاقة للورقة ٧٦ في مكتبة فانسن.",
+        "إتاحة نص سترابون عن ميغارا وصورة صفحة رايموند داغيلير التي تورد Roiam، ومقابلة اقتراح المشيرفة.",
+        "ربط صور كنيسة بيزوس المؤرخة في ١٩٧٨ بمعاينة ١٩٩٨، وتوثيق اختلاف وصف الحمامات وجولة تقييم مسار سياحي.",
+    ],
+))

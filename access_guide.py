@@ -26,6 +26,7 @@ from place_research import WAQF
 from register_names_and_conservation import SAL1306_ARIHA
 from quarters_and_ain_laruz import SAL1320, SAL1321
 from register_and_monument_research import CAKAR, OZTURK_CENSUS
+from routes_and_heritage_witnesses import FRENCH_MAP_ACCESS, FRENCH_MAP_CATALOG, FRENCH_MAP_CODE, FRENCH_MAP_TITLE, MAP_CATALOG
 from source_collations_and_scans import HARRAN, HARRAN_FINDING
 from tomb_and_local_register_readings import GAZETTE_CATALOG, GAZETTE_FILE, SCHOOL
 from urban_survey_and_talat import TALAT, TALAT_CODE, TALAT_HOLDER, TALAT_POST, TALAT_TITLE
@@ -192,6 +193,15 @@ records[-1]["statusDate"] = REVIEW_DATE
 next(entry for entry in records if entry["id"] == "A22")["related"].append(
     ("archive-access.html#A37", "إحالة تعطير النادي إلى مجموعة طلعت"),
 )
+records.append(record(
+    "A38", "الورقة المنقولة لمقابلة خريطة دروموند", "القرن ١٨م، زمن اللوحة المقابلة",
+    "map", "catalog", "2", "مصلحة التاريخ الدفاعي الفرنسية، مكتبة فانسن", FRENCH_MAP_CODE,
+    MAP_CATALOG, "الورقة غير مؤرخة في الفهرس. يشير دليل المجموعة إلى إتاحة النسخ الرقمية في فانسن.",
+    f"اطلب مشاهدة الورقة «{FRENCH_MAP_TITLE}» برقمها. قارن عنوانها واتجاه الشمال ورسم المسلكين من ريحا إلى البارة.",
+    [(FRENCH_MAP_CATALOG, "فهرس المجموعة ٦٠، القيد ٧٦"), (FRENCH_MAP_ACCESS, "طريقة معاينة خرائط فانسن")],
+    "S440 S439 S32", ["G15"], [("evidence.html#D01", "لوحة دروموند المنشورة"), ("witnesses.html#W11", "مقارنة الطرق")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
 map_access = next(entry for entry in records if entry["id"] == "A34")
 map_access["known"] += " يعيّن فهرس Maison des Sciences de l’Homme Mondes ورقة معرة النعمان CA281 لعام ١٩٤٥ بمقياس ١:٥٠٬٠٠٠ ولغة عربية."
 map_access["limit"] += " تغطية عين لاروز في CA281 تحتاج إلى معاينة الورقة."
