@@ -2021,3 +2021,25 @@ d["releases"].append(dict(
         "توثيق قائمة المؤلفات وفروع البحث في محمد مظهر والأسماء المماثلة.",
     ],
 ))
+
+
+from jarade_and_earthquake_research import add_jarade_and_earthquake_research
+
+add_jarade_and_earthquake_research(d)
+version = d["version"] = "3.9.81"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة ذكر ريحا إدلب في قصيدة زلزال ١٨٢٢ ودراسة الأضرار وتمييزها من ريحا فلسطين في خبر ٤٢٥هـ.",
+        "إضافة بطاقة جرادة التي تربط وصف عمارتها بقيدها الإداري في دليل ١٩٥٢ وتقريرَي الصون لسنتَي ٢٠١٥ و٢٠٢٠.",
+        "مقابلة مساحة مكوّن الرويحة وجرادة مع النصين المنشورين لحدود مواقعه الأثرية.",
+        "توثيق تداول رواية الجامع والسباطات في مطوية محافظة إدلب لسنة ٢٠٢٦.",
+    ],
+))
