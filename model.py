@@ -1192,3 +1192,25 @@ d["releases"].append(dict(
         "ربط تقرير رصد سنة ٢٠٢٥ ببطاقات البارة وسرجيلا والرويحة.",
     ],
 ))
+
+from gazetteer_and_field_surveys import add_gazetteer_and_field_surveys
+
+add_gazetteer_and_field_surveys(d)
+version = d["version"] = "3.9.44"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    changes=[
+        "تعيين قيد أريحا وعدد السكان الوارد لها في دليل المواضع لسنة ١٩٤٥، ومقابلته بقيد كفرلاتا.",
+        "إضافة مخطط تل المسطومة في العصر الحديدي ومقابلة خبر حصن كفرلاثا في الروضتين.",
+        "إضافة ثلاث قراءات من تحرير ١٥٣٦ ومراجعة قراءة رابعة، وإتاحة خانة مدير أريحا في سالنامة ١٣٠٥هـ.",
+        "مقابلة توثيق سرجيلا المصوّر سنة ٢٠٢٠ بتقرير الصون عن ٢٠٢٥ ونتائج مشروع جبل الزاوية.",
+    ],
+))

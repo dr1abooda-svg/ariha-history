@@ -132,12 +132,12 @@ yearbook_access["known"] += " " + DEPUTY
 yearbook_access["links"].append((SAL1299_IDLIB, "١٢٩٩هـ · نائب قضاء إدلب"))
 yearbook_access["refs"] += " S383"
 yearbook_access["related"].append(("late-ottoman.html#R62", "قيد النائب من صورة سالنامة ١٢٩٩هـ"))
-yearbook_access["known"] += " قُرئ اسم مدير أريحا في ١٣٠٢هـ وقيد إفتاء إدلب في ١٣٠٥هـ، وورد مختار أفندي مديرًا لأريحا في ١٣٠٦هـ."
-yearbook_access["refs"] += " S388 S389 S396"
+yearbook_access["known"] += " قُرئ اسم مدير أريحا في ١٣٠٢هـ وقيد إفتاء إدلب في ١٣٠٥هـ. وفي ذيل قيد ١٣٠٥هـ ظهر الرسم المرجّح «حسن تحسين أفندي» في خانة المدير، وورد مختار أفندي مديرًا في ١٣٠٦هـ."
+yearbook_access["refs"] += " S388 S389 S396 S401"
 yearbook_access["links"].extend([
     (SAL1302_IDLIB, "١٣٠٢هـ · مدير أريحا"),
     (SAL1305_IDLIB, "١٣٠٥هـ · إفتاء إدلب"),
-    (SAL1305_ARIHA, "١٣٠٥هـ · ذيل قيد قضاء إدلب"),
+    (SAL1305_ARIHA, "١٣٠٥هـ · خانة مدير أريحا"),
     (SAL1306_ARIHA, "١٣٠٦هـ · مدير أريحا"),
 ])
 yearbook_access["related"].append(("witnesses.html#W68", "قيد الإدارة والإفتاء في ١٣٠٢–١٣٠٦هـ"))
