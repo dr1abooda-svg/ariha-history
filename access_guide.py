@@ -1318,3 +1318,21 @@ records.append(record(
     [("evidence.html#D309", "الشاهد المصوّر"), ("witnesses.html#W234", "مقابلة النسختين")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
+
+from bauda_register_and_road import BAUDA_MAP, BAUDA_PLAN, BAUDA_RECORD
+
+bauda_photo_access = next(entry for entry in records if entry["id"] == "A94")
+bauda_photo_access["links"].append((BAUDA_PLAN, "مخطط بعودا في ملف الترشيح، اللوحة ٨٤"))
+bauda_photo_access["limit"] = "قوبل المشهد العام بالمخطط. تبقى مطابقة عناصر العمارة ونقطة التصوير بحاجة إلى معاينة أدق."
+records.append(record(
+    "A95", "اليونسكو · رسم المتنزّه الرابع في جبل الزاوية", "إدراج ٢٠١١؛ معاينة الرسم ٢٠٢٦",
+    "map", "original", "2", "مركز التراث العالمي ومنصة UNESCO Sites Navigator",
+    "1348-004؛ مضلع السجل 14038؛ ملف الترشيح ص٨٠ وص٨٣",
+    "المساحة المدرجة ٣٬٢٠٠ هكتار. مساحة الرسم المحسوبة نحو ٣٬٥٥٠ هكتارًا. ينشر ملف الترشيح مخطط قرية بعودا على حدة.",
+    "مساحة الرسم المنشور تخص المتنزّه كاملًا، ويحتاج اختلافها عن رقم الإدراج إلى مقابلة الخريطة المعتمدة.",
+    "افتح طبقة المكوّن وحدد 1348-004. قابل حدوده بخريطة الإدراج؛ قارن مخطط قرية بعودا في ص٨٣ بصورة ١٩٣٨.",
+    [(BAUDA_RECORD, "الرسم الرقمي وحقول المساحة"), (BAUDA_MAP, "خريطة اليونسكو التفاعلية"), (BAUDA_PLAN, "خطة قرية بعودا")],
+    "S896 S892 S26", ["G15"],
+    [("witnesses.html#W239", "مقارنة مساحتي المتنزّه"), ("archive-access.html#A94", "لقطة ١٩٣٨")],
+))
+records[-1]["statusDate"] = REVIEW_DATE

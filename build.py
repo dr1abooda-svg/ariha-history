@@ -8,6 +8,7 @@ from local_memory import render_memory
 from register_positions import render_register_positions
 from access_guide import records as access_records
 from park_and_landscape import PARK_SECTION, render_park_summary
+from bauda_register_and_road import render_bauda_park
 from ariha_admin_1952 import DIRECTORY_SECTION, directory_rows, export_directory, render_directory
 from ariha_admin_boundaries import BOUNDARIES_SECTION, render_boundary_layer, render_boundary_section
 from ariha_census_comparison import SECTION as CENSUS_SECTION, comparison_rows, export_comparison, render_comparison
@@ -318,6 +319,7 @@ mapbody+=render_directory(e,ext,link,refs,section,table)
 mapbody+=render_comparison(e,ext,link,refs,section,table,sources)
 mapbody+=render_boundary_section(e,ext,link,refs,section,table)
 mapbody+=render_park_summary(e,ext,link,refs,section)
+mapbody+=render_bauda_park(e,ext,link,refs,section)
 mapbody+=render_community_codes(e,ext,link,refs,section,table,sources)
 page('map.html','الخريطة التاريخية','أطلس تفاعلي لنقاط جغرافية ومواضع تاريخية، مع مراجع كل تعيين.',mapbody)
 export_directory()

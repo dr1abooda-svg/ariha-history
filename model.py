@@ -2695,3 +2695,23 @@ d["releases"].append(dict(
         "مقابلة نطاق عقدَي صيانة طريق اللاذقية–أريحا وطول المقطع بين تقارير الجاهزية والافتتاح.",
     ],
 ))
+
+from bauda_register_and_road import add_bauda_register_and_road
+
+add_bauda_register_and_road(d)
+version = d["version"] = "3.9.113"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة لقطة ١٩٣٨ بمخطط بعودا، وتوثيق رسم المتنزّه الرابع لدى اليونسكو والفرق بين مساحته المقيسة والمدرجة.",
+        "تعيين موضع البركة والنافورة في مخططَي حمّام البارة، وإضافة ثلاث قراءات من محلة عليم.",
+        "إضافة قيد قبض القرى في سجل القدس ٦٧ ومراجعة إحالة المائة سلطاني، ومتابعة أعمال طريق إدلب–المسطومة–أريحا.",
+    ],
+))
