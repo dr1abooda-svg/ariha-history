@@ -2655,3 +2655,23 @@ d["releases"].append(dict(
         "مقابلة بدء تأهيل البالعة بإعلان تشغيلها وبيانات استطاعة المضخات ونطاق منظومة الري.",
     ],
 ))
+
+from mufti_pertsch import add_mufti_pertsch
+
+add_mufti_pertsch(d)
+version = d["version"] = "3.9.111"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مطابقة أرقام مخطوط الحدائق البديعية في غوتا، وقراءة لقب إبراهيم العاري وتاريخ الفراغ من نسخه.",
+        "توثيق تاريخَي منية الراغب، وموضع نسبة عبد الرحمن العاري إلى أريحا وسكنه حلب في وصف شرح أم البراهين.",
+        "تحديث ملف أسرة المفتي ومواضع طلب الأوراق، مع بيان ما يلزم لإثبات صلة النسب ببيت العاري.",
+    ],
+))
