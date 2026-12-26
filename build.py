@@ -8,6 +8,7 @@ from local_memory import render_memory
 from register_positions import render_register_positions
 from access_guide import records as access_records
 from ariha_admin_1952 import DIRECTORY_SECTION, directory_rows, export_directory, render_directory
+from ariha_census_comparison import SECTION as CENSUS_SECTION, comparison_rows, export_comparison, render_comparison
 from fiscal_subtotals_and_landscape import REVENUE_GROUPS, SUM_LIMIT
 import html, re, urllib.parse
 def e(s):return html.escape(str(s if s is not None else ''),quote=True)
@@ -282,7 +283,7 @@ kinds=d['placeKinds']; places=d['places']; chronology=d['timeline']
 mapbody=heading('الخريطة التاريخية','استكشف أريحا وجبل الزاوية والقرى المحيطة، وتتبّع الشواهد من كل موضع إلى دفتره ومصدره.')
 mapbody+=notice('حدود الخريطة','يعرض الأطلس نقاطًا حديثة من المعاجم ومركز التراث العالمي، ومواضع تقريبية لبعض المعالم التاريخية مع مصدر كل تعيين. يشمل دليل المواضع مواقع لم تُحدّد إحداثياتها بعد. '+link('witnesses.html#W65','مطابقة ١٥ علامة من مسح البلدة القديمة'))
 mapbody+=notice('خرائط تاريخية مرتبطة','اطلع على الخرائط الأصلية لدى الحافظ وإعادة البناء الإدارية من طبعة 2010. الخريطة التفاعلية أدناه لا تضع هذه الخرائط فوق إحداثيات اليوم. '+link('evidence.html','مكتبة الوثائق والخرائط','button'))
-mapbody+='<div class="action-row">'+link('timeline.html','الخط الزمني','button atlas-switch')+link('#'+DIRECTORY_SECTION,'قرى ناحية أريحا سنة ١٩٥٢','button')+link('places.geojson','تنزيل GeoJSON','button')+link('research.html#G15','فجوة تحديد المواضع','button')+'</div>'
+mapbody+='<div class="action-row">'+link('timeline.html','الخط الزمني','button atlas-switch')+link('#'+DIRECTORY_SECTION,'قرى ناحية أريحا سنة ١٩٥٢','button')+link('#'+CENSUS_SECTION,'مقابلة دليل ١٩٥٢ وتعداد ٢٠٠٤','button')+link('places.geojson','تنزيل GeoJSON','button')+link('research.html#G15','فجوة تحديد المواضع','button')+'</div>'
 mapbody+=f'<div class="filters atlas-controls">{searchbox("placeQuery","ابحث عن موضع","أريحا، كفرلاتا، بسرفوث…")}{select("placeKind","طبقة الخريطة",list(kinds.items()))}{period_controls()}<button id="placeReset" type="button">مسح التصفية</button></div><p id="placeCount" role="status" class="status"></p>'
 mapbody+='<div class="atlas-layout"><div class="map-panel"><div class="map-toolbar"><div class="map-tools"><button id="mapZoomIn" aria-label="تكبير الخريطة">+</button><button id="mapZoomOut" aria-label="تصغير الخريطة">−</button><button id="mapReset">عرض كامل</button></div><span id="mapZoom" class="muted"></span></div><div id="mapViewport" class="map-viewport" role="region" aria-label="خريطة المواضع على شبكة الإحداثيات"><div id="mapGrid" aria-hidden="true"></div><div id="mapMarkers"></div><div class="north" aria-hidden="true">↑ N</div><div class="map-scale" id="mapScale" aria-hidden="true"></div></div><div class="map-pan" aria-label="تحريك الخريطة"><button id="mapNorth" aria-label="الشمال">↑</button><button id="mapWest" aria-label="الغرب">←</button><button id="mapSouth" aria-label="الجنوب">↓</button><button id="mapEast" aria-label="الشرق">→</button><button id="mapCenter">ركّز على المحدد</button></div><div class="legend">'+''.join(f'<span><i class="map-dot {k}"></i>{e(v)}</span>' for k,v in kinds.items() if k!='unknown')+'</div><p class="muted">شبكة إحداثيات WGS84 تقريبية؛ الشمال أعلى الخريطة. لا طبقة طرق أو تضاريس ولا حدود تاريخية. اختر نقطة أو اسمًا لعرض الدليل.</p></div><aside class="map-side card"><h2>الموضع المحدد</h2><div id="mapSelected" aria-live="polite"></div><h3>المواضع المطابقة</h3><div id="mapList" class="map-list"></div></aside></div>'
 mapbody+=section('دليل المواضع', '<p class="muted">الإسناد التاريخي منفصل عن مصدر الإحداثيات. النقر على رابط موضع يفتح سجلًا قابلًا للمشاركة.</p>'+grid([
@@ -292,8 +293,10 @@ mapbody+=section('دليل المواضع', '<p class="muted">الإسناد ا�
  '<div class="refs">'+''.join(link('timeline.html#'+t['id'],t['period']+' · '+t['title'],'ref') for t in chronology if p['id'] in t['places'].split())+'</div>'+
  '<div class="action-row">'+copybtn(p['name']+' | '+p['period']+' | '+p['coordState']+' | '+p['refs']+' | '+URL+'map.html#'+p['id']+' | v'+version)+correction(p['id'])+'</div>',p['id'],f'data-place-card="{p["id"]}"',p['id']) for p in places]),'place-directory')
 mapbody+=render_directory(e,ext,link,refs,section,table)
+mapbody+=render_comparison(e,ext,link,refs,section,table,sources)
 page('map.html','الخريطة التاريخية','أطلس تفاعلي لنقاط جغرافية ومواضع تاريخية، مع مراجع كل تعيين.',mapbody)
 export_directory()
+export_comparison(sources)
 # Timeline: categorical eras; exact dates and ranges stay as recorded, no fabricated date axis.
 timelinebody=heading('الخط الزمني التاريخي','رحلة عبر الشواهد المؤرخة ومواضع الدفاتر، من التراث القديم إلى الحياة المعاصرة.')
 timelinebody+=notice('كيف تقرأ التسلسل؟','ترتيب موضوعي تقريبي داخل العصور، وليس مقياسًا زمنيًا تناسبيًا. بعض التواريخ تخص تحرير سجل أو نشر كتاب أو إدراج موقع، لا وقوع حادثة في أريحا. تُظهر تصفية السنوات كل سجل يتداخل مداه مع الفترة المختارة. لعرض التواريخ الهجرية التي لم تُحوّل والعبارات التقريبية بلا مدى ميلادي، اختر «بلا مدى ميلادي محدد».')
@@ -344,6 +347,10 @@ for r in d['villages']+d['farms']:rec('settlements',r['id'],r['name'],r['latin']
 for row in directory_rows():
  rec('settlements',row['id'],row['name'],'دليل ناحية أريحا ١٩٥٢ · ص'+str(row['printedPage']),
      'map.html#'+row['id'],' '.join((row['name'],row['dependencies'],'ناحية أريحا ١٩٥٢ 1952')),
+     {'eras':['modern']})
+for row in comparison_rows():
+ rec('settlements',row['id'],row['old'],'مقابلة ١٩٥٢ و٢٠٠٤'+(' · '+row['subdistrict'] if row['subdistrict'] else ''),
+     'map.html#'+row['id'],' '.join((row['old'],row['modern'],row['parent'],row['subdistrict'],'١٩٥٢ ٢٠٠٤ 1952 2004')),
      {'eras':['modern']})
 for r in d['placeCollations']:
  rec('settlements',r['id'],r['name'],'مقابلة الشواهد · ١٥٣٦م، ١٦١٦م، ١٣٢٦هـ','evidence.html#'+r['id'],

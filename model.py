@@ -1529,3 +1529,26 @@ d["releases"].append(dict(
         "إضافة قرار المركز الثقافي سنة ١٩٧١ وقراءة خطة مسح مباني مدينة أريحا سنة ٢٠١٧.",
     ],
 ))
+
+
+from administrative_comparison_and_local_witnesses import add_administrative_comparison_and_local_witnesses
+
+add_administrative_comparison_and_local_witnesses(d)
+version = d["version"] = "3.9.60"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة ٩٤ اسمًا من دليل ناحية أريحا لعام ١٩٥٢ بأربعة جداول من تعداد ٢٠٠٤ وإتاحة النتائج في الأطلس وملف CSV.",
+        "إضافة وصف مدفن دير سنبل، وخبر بديثا في أوقاف الخانقاه القديمة، وقراءة معرزاف في مصادر العصور الوسطى ودفتر التحرير.",
+        "تسجيل قانون إحداث محافظة إدلب سنة ١٩٥٧ ونقل مرسوم سنة ١٩٦٣ بشأن تبعية دير سنبل وشنان ومركيا.",
+        "توثيق النطاق الجغرافي لطلب عروض توريد مياه الشرب في ناحية إحسم سنة ٢٠٢٢.",
+    ],
+))
