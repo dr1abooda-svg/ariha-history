@@ -1120,3 +1120,28 @@ d["releases"].append(dict(
         "معاينة خريطتَي عين لاروز وأريحا لسنتي ١٩٨٠ و١٩٨٤، وإضافة وصف حديث لموضع ضريح بيزوس وإعلان مشروع مائي.",
     ],
 ))
+
+from heritage_survey_and_waqf import add_heritage_survey_and_waqf
+
+add_heritage_survey_and_waqf(d)
+version = d["version"] = "3.9.41"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    mappedPlaces=sum(place["lat"] is not None for place in d["places"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين المواضع التقريبية لخانات السوق والقيصرية والبازار وإتاحة بيانات مطابقة رسم المسح.",
+        "مقابلة قراءة اسم كفرلاتا في نقش كوريكوس وقراءة ملخّص وقفية المؤيد في طبعة بولاق.",
+        "مقارنة مقاطعتَي باشخانة والقبّان في ريحا وأنطاكية سنة ١٥٣٦ وتوثيق ورشة الموزاييك في البارة سنة ٢٠١٩.",
+        "قراءة اسم نائب إدلب في صورة سالنامة حلب لسنة ١٢٩٩هـ.",
+    ],
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+))

@@ -8,6 +8,7 @@ from court_and_place_research import AHKAM, AHKAM_TEXT, GUIDE
 from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
 from late_ottoman import TDBB as TDBB_PDF
 from facsimile_research import TD397_IMAGE
+from heritage_survey_and_waqf import DEPUTY, MUBARAK_SCAN, SAL1299_IDLIB, WAQF as MUBARAK_FINDING
 from dating_research import AVARIZ, TD397_TEXT
 from inscription_research import SAL1284, SAL1285, SAL1290
 from kafr_lata_names_and_fiscal_terms import MAP_IDLIB as IDLIB_SHEET, MAP_LARUZ, NUFUS, POPULATION
@@ -125,6 +126,10 @@ records.extend([
     ),
 ])
 yearbook_access = next(entry for entry in records if entry["id"] == "A10")
+yearbook_access["known"] += " " + DEPUTY
+yearbook_access["links"].append((SAL1299_IDLIB, "١٢٩٩هـ · نائب قضاء إدلب"))
+yearbook_access["refs"] += " S383"
+yearbook_access["related"].append(("late-ottoman.html#R62", "قيد النائب من صورة سالنامة ١٢٩٩هـ"))
 yearbook_access["known"] += " تثبت صفحة العنوان أن ذكر موسى فهمي أفندي في العدد ٢٧ سنة ١٣١٧هـ. تطابق صفحاته المقروءة في قسم إدلب الصفحات المقابلة في ملفين موسومين ١٣١٢ و١٣١٦هـ. ويرد عز الدين أفندي مديرًا في ١٣١٨ و١٣٢٠هـ، وحسن حسني أفندي في ١٣٢١هـ."
 yearbook_access["known"] += " يستمر ذكر حسن حسني أفندي في ١٣٢٢ و١٣٢٣هـ، ويظهر إبراهيم أدهم أفندي في ١٣٢٤هـ. وتبيّن جداول مجلس إدلب في الأعداد الثلاثة قيدي النيابة والإفتاء لمحمد نوري أفندي."
 yearbook_access["links"].extend([
@@ -205,6 +210,9 @@ waqf_access["refs"] += " S258"
 waqf_access["related"].append(("archive-access.html#A26", "رقم دفتر الأوقاف لدى الحافظ"))
 waqf_access["refs"] += " S289"
 waqf_access["links"].append((SUYUTI, "شرط فائض الوقف في سؤال السيوطي"))
+waqf_access["known"] += " " + MUBARAK_FINDING
+waqf_access["links"].append((MUBARAK_SCAN, "ملخّص الخطط التوفيقية، ج٥ ص١٢٥–١٢٨"))
+waqf_access["refs"] += " S378"
 nur_access=next(entry for entry in records if entry["id"]=="A22")
 nur_access["known"] += " وتقيد مكتبة الملّة نسختَي علي أميري عربي ١١٥٢ و١١٦٠ من طبعة ١٣٠٦هـ."
 nur_access["links"].append((NUR_YEK, "فهرس نسختَي مكتبة الملّة"))
