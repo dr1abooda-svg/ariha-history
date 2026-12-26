@@ -2086,3 +2086,25 @@ d["releases"].append(dict(
         "تتبّع طبعات النفحات في المكتبات والفهارس حتى ٢٠٢٥ وتعيين موضع إحالة تعطير النادي في دار الكتب المصرية.",
     ],
 ))
+
+
+from ruj_basin_research import add_ruj_basin_research
+
+add_ruj_basin_research(d)
+version = d["version"] = "3.9.84"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق مجمّع تلال الكرخ وتأريخ أقدم طبقات عين الكرخ من تقارير البعثة الأثرية.",
+        "ضبط كورة الروج عند ياقوت ومقابلة ناحية الروج وقيود الكرخ وحيلا والبالعة بتحرير ١٥٣٦.",
+        "قراءة ص٧٢١ من المقتبس ومقابلة ذكر عرى وحيلا في دليل التقسيمات الإدارية لسنة ١٩٥٢.",
+        "تتبّع بحيرة البالعة السابقة ونفق التصريف وخزان الري ومراحل تأهيله إلى ٢٠٢٦.",
+    ],
+))
