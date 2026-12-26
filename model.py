@@ -2214,3 +2214,24 @@ d["releases"].append(dict(
         "مقابلة روايات سيل وادي بني عليم وشنان سنة ٤٦٠هـ، وإضافة شاهد سرمين إلى بحث قياس الزيت في تحرير ريحا.",
     ],
 ))
+
+
+from mufti_office_and_family_research import add_mufti_office_and_family_research
+
+add_mufti_office_and_family_research(d)
+version = d["version"] = "3.9.90"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة اسم أحمد مظهر أفندي قاضي جسر الشغور في سالنامة المشيخة سنة ١٩١٦، ومقابلته بالصيغ التي أوردها الغزي والطباخ والأهدلي.",
+        "مقابلة تتابع محمد هلال والحاج أحمد وطاهر في إفتاء إدلب بالسالنامات ودفتر المشيخة المنقول.",
+        "تعيين شاهد برهان الدين في الإفتاء سنة ١٩١٦، ومراجعة رواية التعيين والنسب وحلقة محمد العاري وشيخه في إدلب.",
+    ],
+))

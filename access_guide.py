@@ -52,6 +52,7 @@ from park_and_landscape import LAYER_ITEM, NAVIGATOR, PARK_MAP, PARK_RECORD, PAR
 from mufti_ahdali_research import AARI_COPIES, AHDALI_ITEM, AHDALI_SAHYUN, AHDALI_STUDENTS, AHDALI_VARIANT, JUNDI_PDF
 from mufti_family_collation import FURQAN_ISTANBUL
 from mufti_family_dossier import FURQAN_CATALOGUE, FURQAN_EXCERPT, MECLIS_1767, MECLIS_EDITION
+from mufti_office_and_family_research import IDLIB_1916, ILMIYE_CATALOG, JISR_1916
 from jarade_avariz_and_road import GUNDUZ
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
 from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILDIRIM_CATALOG
@@ -789,3 +790,20 @@ park_access = record(
 )
 park_access["statusDate"] = REVIEW_DATE
 records.append(park_access)
+
+
+ilmiye_access = record(
+    "A64", "سالنامة المشيخة · قاضي جسر الشغور ومفتي إدلب", "١٣٣٤هـ / ١٩١٦م، سنة النشرة",
+    "yearbook", "original", "1", "مكتبة إسام، فهرس السالنامات",
+    "D03828، العدد ١؛ ص٢٢٧–٢٢٨ المطبوعة، الملف ص٢٥٢–٢٥٣",
+    "تسمي محمد برهان الدين مفتي إدلب وأحمد مظهر أفندي قاضي جسر الشغور في خانتين من صفحتين متتاليتين.",
+    "يظهر الاسم والوظيفة عند نشر العدد. اسم الأب وتاريخ مباشرة القاضي خارج الجدول.",
+    "ابدأ بصف الجسر في ص٢٢٨، ثم اطلب أمر تعيين أحمد مظهر أو سجل مباشرته وحكمًا موقّعًا باسمه من محكمة الجسر.",
+    [(ILMIYE_CATALOG, "فهرس سالنامة المشيخة"), (JISR_1916, "ص٢٢٨ · قضاء الجسر"),
+     (IDLIB_1916, "ص٢٢٧ · إفتاء إدلب")],
+    "S720 S721 S697 S710", ["G05", "G06"],
+    [("family-mufti.html#mufti-jisr-1916", "أحمد مظهر في ملف الأسرة"),
+     ("witnesses.html#W155", "مقابلة الاسم في الشواهد")],
+)
+ilmiye_access["statusDate"] = REVIEW_DATE
+records.append(ilmiye_access)
