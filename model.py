@@ -2895,3 +2895,23 @@ d["releases"].append(dict(
         "إضافة قراءة من المحلة الثانية وتوثيق شواهد انتقال كرز أريحا إلى أسواق المنطقة.",
     ],
 ))
+
+from serjilla_archives_and_qawl import add_serjilla_archives_and_qawl
+
+add_serjilla_archives_and_qawl(d)
+version = d["version"] = "3.9.123"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق ذكر آل المفتي بأريحا في القول الفصل سنة ١٣١٣هـ، ومقابلة ص٣٦ بإحالة الحكم البرهاني.",
+        "تعيين رصيد تنقيبات سرجيلا والبارة ورويحة، ومقابلة اسم الأطمين في تقويم البلدان بحاشية طبعة اليعقوبي.",
+        "إضافة قراءة من المحلة الثانية وشهادات عن تسويق كرز أريحا واستخدامه في موسم القطاف.",
+    ],
+))
