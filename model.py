@@ -2383,3 +2383,25 @@ d["releases"].append(dict(
         "إضافة مواضع طلب أصول السجلين وحجج الأوقاف، ومسار البحث عن عقود دائرة أريحا في القرن العشرين.",
     ],
 ))
+
+
+
+from ruweiha_and_local_research import add_ruweiha_and_local_research
+
+add_ruweiha_and_local_research(d)
+version = d["version"] = "3.9.98"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين البيوت المرقّمة في الرويحة ومقابلة تاريخ حصن كفرلاتا في طبعتين وموضعين من بغية الطلب.",
+        "إضافة عينتين من تحرير أريحا وإظهار رسم الإحالة تحت عثمان، مع بيان حدود القراءة.",
+        "إضافة شاهدَي التعليم في أريحا وتعز ووصف خط أريحا وبنش، وربط إحالات خبر العقود العقارية بمصدره الواحد.",
+    ],
+))
