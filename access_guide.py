@@ -9,6 +9,9 @@ from excavation_and_route_witnesses import EFE_REFERENCE, EFE_RIHA
 from inscription_and_district_witnesses import (
     HANNA_P293, HARAWI_1953, HARAWI_CATALOGUE, HARAWI_DIGITAL, MEKTUME_AUTHOR, MEKTUME_STUDY,
 )
+from ledger_and_administrative_witnesses import (
+    HALEP_FONDS, HALEP_LEDGER, SCHEFER_CATALOGUE, SCHEFER_PREFACE,
+)
 from historical_names_and_road_records import WRIGHT_PAGE
 from manuscript_and_map_witnesses import BRITISH_LIBRARY, CHABOT_INDEX, SYRIAC_CATALOGUE, SYRIAC_DATES, SYRIAC_NAMES
 from como_and_waqf_records import FAKRU_ORIGINAL, WAQF, WAQF_DEED_REF, WAQF_PLAN, WAQF_SYRIA
@@ -416,8 +419,10 @@ records.extend([
         "الفهرس يعين النسخة وتاريخها. ورقة خبر كفر نجد في نسخة باريس قيد التعيين والمقابلة.",
         "حدد قسم زيارات حلب في الصور، وعيّن الورقة والسطر لمدخل كفر نجد وقابل اللفظ بطبعتي ١٩٥٣ و٢٠٠٢.",
         [(HARAWI_CATALOGUE, "بطاقة الحفظ والوصف"), (HARAWI_DIGITAL, "إحالة صور غاليكا"),
-         (HARAWI_1953, "بيانات طبعة المعهد الفرنسي بدمشق")],
-        "S633 S561", ["G10", "G15"], [("witnesses.html#W27", "مقابلة أوصاف بئر كفر نجد")],
+         (HARAWI_1953, "بيانات طبعة المعهد الفرنسي بدمشق"),
+         (SCHEFER_PREFACE, "اسم الناسخ وتاريخ النسخ في مقدمة شِفِر"),
+         (SCHEFER_CATALOGUE, "وصف ديرنبورغ لرقم الحفظ")],
+        "S633 S561 S638", ["G10", "G15"], [("witnesses.html#W27", "مقابلة أوصاف بئر كفر نجد")],
     ),
     record(
         "A53", "دفتر المهمة المكتومة · ذكر ريحا والقلعة", "أوائل جمادى الأولى ١٢٠٨هـ",
@@ -441,7 +446,18 @@ records.extend([
         "S635 S517 S601", ["G15"], [("witnesses.html#W126", "مقابلة قانون الإحداث وإحالة البلاغ")],
     ),
 ])
-for access_record in records[-3:]:
+records.append(record(
+    "A55", "دفتر أوامر حلب ٢٣ · حساب مقاطعة أريحا وكفر نجد", "أواخر جمادى الأولى ١٢٠٧هـ",
+    "petition", "text", "2", "مركز الأبحاث الإسلامية İSAM، مجموعة سجلات أوامر حلب",
+    "Halep Evâmir-i Sultâniye 23؛ المجموعة İKA ŞS-228؛ الوثيقتان ٧١ و٧٢، ص١٢٥–١٢٨ في التفريغ",
+    "تفيد مقدمة رسالة تكين أن الدفتر طُلب من إسام على ميكروفيلم. يظهر حساب أريحا وكفر نجد في الوثيقة ٧٢.",
+    "التفريغ متاح في عرض الرسالة. يحتاج توزيع مبالغ الحساب وقراءة القناطر إلى صورة الجدول.",
+    "اطلب لقطة الوثيقتين ٧١ و٧٢ من ميكروفيلم دفتر أوامر حلب ٢٣، مع حواف الجدول وخاتمته وصفحة الفهرسة.",
+    [(HALEP_LEDGER, "عرض الرسالة والتفريغ"), (HALEP_FONDS, "فهرس المجموعة في إسام")],
+    "S639 S634", ["G06", "G10", "G15"],
+    [("evidence.html#D180", "موضع قيد أريحا وكفر نجد"), ("witnesses.html#W127", "مقابلة الحساب وخبر القلعة")],
+))
+for access_record in records[-4:]:
     access_record["statusDate"] = REVIEW_DATE
 
 avariz_access = next(entry for entry in records if entry["id"] == "A17")

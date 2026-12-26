@@ -1948,3 +1948,28 @@ d["releases"].append(dict(
         "توثيق وصول جولة تقييم مسار معرة النعمان السياحي إلى أريحا وجبل الأربعين.",
     ],
 ))
+
+
+from ledger_and_administrative_witnesses import add_ledger_and_administrative_witnesses
+
+add_ledger_and_administrative_witnesses(d)
+version = d["version"] = "3.9.78"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "ربط صور أدوات قميناس وتأريخها بعرض مقتنيات جامعة تسوكوبا.",
+        "تحديد ناسخ مخطوط الهروي وتاريخ فراغه من مقدمة شِفِر.",
+        "توثيق حساب مقاطعة أريحا وكفر نجد ومقابلته بخبر القلعة العثماني.",
+        "تعيين أريحا في صف نواحي قضاء إدلب عام ١٩٣٦ وتوثيق دراسة مسار جبل الأربعين.",
+    ],
+))
