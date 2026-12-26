@@ -1483,3 +1483,26 @@ d["releases"].append(dict(
         "تعيين رقم جرد ثقل تلّ دينيت وإضافة إعلان مبادرة مجلس أريحا لتنظيم الأرصفة والطرق سنة ٢٠٢٦.",
     ],
 ))
+
+
+from mastuma_and_ariha_routes import add_mastuma_and_ariha_routes
+
+add_mastuma_and_ariha_routes(d)
+version = d["version"] = "3.9.58"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق مخطط أثقال النول في تل المسطومة وإضافة قراءة ثانية لوظيفة المبنى الجنوبي.",
+        "تصحيح رابط ابن العديم إلى خبر عين الكرساني ومقابلة عينَي ريحا وكفرلاثا في طبعتين.",
+        "تسجيل إحالة جباية تيمارات أريحا سنة ١٧٩٢ وإضافة رقم دفتر تيمارات حلب المفهرس لسنة ١٢٠٨هـ.",
+        "تدقيق قراءة لوحة الطرق والقرى لحالة الأرض سنة ١٩٨١ وتوثيق دراسة تأهيل طريق جبل الأربعين وأولوية الموقع السياحية.",
+    ],
+))

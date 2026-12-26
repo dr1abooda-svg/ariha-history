@@ -9,6 +9,7 @@ from corona_and_ariha_avariz import AVARIZ_FINDING, AVARIZ_NUMBER, AVARIZ_PAGES,
 from court_and_place_research import AHKAM, AHKAM_TEXT, GUIDE
 from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
 from late_ottoman import TDBB as TDBB_PDF
+from mastuma_and_ariha_routes import GUIDE_FINDING, TIMAR_CODE, TIMAR_GUIDE, TIMAR_THESIS
 from facsimile_research import TD397_IMAGE
 from heritage_survey_and_waqf import DEPUTY, MUBARAK_SCAN, SAL1299_IDLIB, WAQF as MUBARAK_FINDING
 from water_landmarks_and_yearbooks import SAL1302_IDLIB, SAL1305_ARIHA, SAL1305_IDLIB
@@ -238,6 +239,18 @@ records.append(record(
      (BAYRAKTAR + "#page=7", "الإحالة المالية وتفسير خانة العوارض")],
     "S491 S492", ["G06", "G14", "G15"],
     [("archives.html#mad2985", "بطاقة دفتر ٢٩٨٥"), ("witnesses.html#W81", "مقارنة دفتر العوارض ووصف ريحا")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+records.append(record(
+    "A41", "تيمارات حلب في فهرس ١٢٠٨هـ · مسار البحث عن أريحا", "١٧٩٣–١٧٩٤م، تاريخ الدفتر", "tahrir", "catalog", "2",
+    "الأرشيف العثماني، إسطنبول، وفق دليل الأرشيف", TIMAR_CODE,
+    GUIDE_FINDING,
+    "يثبت العنوان نطاق حلب إجمالًا، ويستلزم تعيين قيد أريحا فحص صفحات الدفتر.",
+    "اطلب معرّف الفهرس الحالي وصور العنوان والفهرس الداخلي. وافحص نص الحاشية ٣١٤ لتحديد أصل خبر سنة ١٧٩٢.",
+    [(BOA, "فهرس الأرشيف العثماني"), (TIMAR_GUIDE, "سطر الدفتر ٦١٦ في الدليل، الملف ص١٦٠"),
+     (TIMAR_THESIS, "رسالة العبدالله · إحالة خبر ١٧٩٢")],
+    "S500 S499", ["G06"],
+    [("archives.html#halep-timar-616", "بطاقة التيمارات المفهرسة"), ("witnesses.html#W84", "المقارنة بين الإحالتين")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 map_access = next(entry for entry in records if entry["id"] == "A34")
