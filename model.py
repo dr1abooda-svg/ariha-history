@@ -1787,3 +1787,26 @@ d["releases"].append(dict(
         "إضافة شهادات تُبيّن نطاق خدمة محطة المسطومة لأريحا والقرى المجاورة، ومتابعة أزمة الضخ في ٢٠١٨.",
     ],
 ))
+
+
+from qminas_and_istamak_witnesses import add_qminas_and_istamak_witnesses
+
+add_qminas_and_istamak_witnesses(d)
+version = d["version"] = "3.9.71"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "إضافة ديري إصطمك وQWMYS MNSʾ من جدول المراسلات السريانية، وبيان اختلاف الباحثين في تعيين اسم قميناس.",
+        "إضافة مدخل أقميناس عند ياقوت ومقابلته بقيد القرية في أصل تحرير حلب ٣٩٧ وذكر حصة وقف مدرسة قانبك الرماح.",
+        "مقابلة سطر قميناس في دليل المواضع لسنة ١٩٤٥ باسمي القرية والتل على لوحة اللاذقية–حماة.",
+        "توثيق تطور نتيجة تحقيق الأمم المتحدة في واقعة قميناس بين تقريرَي آب وتشرين الأول ٢٠١٦.",
+    ],
+))

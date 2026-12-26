@@ -3,6 +3,7 @@ from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT
 from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
 from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER_TEXT
 from mastuma_inscription_and_service import FARMS, FARMS_TEXT
+from qminas_and_istamak_witnesses import QMINAS_REGISTER, QMINAS_TRANSCRIPT
 from archival_dates_and_ariha_administration import DECREE_386, KKA, KKA_CODE, REGISTER_PERIOD
 from ariha_yearbooks_and_landmarks import CANBAZ_ARIHA, CANBAZ_RECORD, NUR_YEK
 from comparative_plates_and_registers import SUYUTI
@@ -312,8 +313,8 @@ records[-1]["statusDate"] = REVIEW_DATE
 records.append(record(
     "A46", "قيود القرى والمزارع في فهارس تحرير حلب وصوره", "١٥٣٠–١٥٥٦م، نطاق فهرس المواضع",
     "tahrir", "catalog", "2", "الأرشيف العثماني، إسطنبول",
-    "TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١–٩٠٢ و٩٧٠؛ TD 93 ص٥٦٥؛ TD 397 ص١٣٥ و٥٤٤ و٥٧٦ و٥٧٨ و٦٠٦ و٧٢٩",
-    REGISTER_FINDING + " قوبلت صور ص١٣٥ لكفرلاتا في مطَخ وص٥٤٤ لقيدَي Kefr-Zibv[a] وKefr-Enced وص٦٠٦ لتل مروان وص٧٢٩ لمزرعتي البريج وتل اللوف بالتفريغ الرسمي.",
+    "TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١–٩٠٢ و٩٧٠؛ TD 93 ص٥٦٥؛ TD 397 ص١٣٥ و٥٤٤ و٥٧٦ و٥٧٨ و٦٠٦ و٧١٨–٧١٩ و٧٢٩",
+    REGISTER_FINDING + " قوبلت صور ص١٣٥ لكفرلاتا في مطَخ وص٥٤٤ لقيدَي Kefr-Zibv[a] وKefr-Enced وص٦٠٦ لتل مروان وص٧١٨–٧١٩ لقرية أقميناس وص٧٢٩ لمزرعتي البريج وتل اللوف بالتفريغ الرسمي.",
     "مطابقة تل مروان بقيد سرمين وتعيين بقية إحالات TD 1040 يحتاجان إلى صور صفحات الدفتر.",
     "اطلب صور TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١–٩٠٢ و٩٧٠ مع عناوين النواحي، وTD 93 ص٥٦٥. "
     "قابل ص٩٠١–٩٠٢ بقيدَي جبل السماق في TD 397 ص٥٤٤، وص٩٧٠ بقيد تل مروان في ص٦٠٦ وتل اللوف في ص٧٢٩. وراجع رسم كفر أنجد في ص٥٦٥.",
@@ -321,8 +322,9 @@ records.append(record(
      (MATAH_PHOTO, "صورة أصل كفرلاتا في مطَخ"), (TELMARWAN_PHOTO, "صورة أصل تل مروان في الروج"),
      (ZIBA_ORIGINAL, "صورة أصل قيدَي جبل السماق"), (ZIBA_TEXT, "التفريغ الرسمي والحاشيتان ١٠٠٣ و١٠٠٤"),
      (ENCED_INDEX, "فهرس كفر أنجد، ص٨٣٧"), (FARMS, "صورة ص٧٢٩ للبريج وتل اللوف"),
-     (FARMS_TEXT, "تفريغ ص٧٢٩، قيد البريج")],
-    "S563 S359 S360 S04 S569 S570 S575 S580 S587", ["G02", "G03", "G15"],
+     (FARMS_TEXT, "تفريغ ص٧٢٩، قيد البريج"), (QMINAS_REGISTER, "صورة قيد قرية أقميناس"),
+     (QMINAS_TRANSCRIPT, "تفريغ أقميناس والحصص")],
+    "S563 S359 S360 S04 S569 S570 S575 S580 S587 S594", ["G02", "G03", "G15"],
     [("witnesses.html#W102", "تمييز القيود المتشابهة"), ("witnesses.html#W105", "مقابلة كفر زيبا"),
      ("witnesses.html#W107", "مقابلة كفر نجد"), ("witnesses.html#W110", "مقابلة قيدَي البريج وتل اللوف"),
      ("archive-access.html#A02", "طلب صفحات أريحا")],
