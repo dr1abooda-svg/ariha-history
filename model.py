@@ -1599,3 +1599,27 @@ d["releases"].append(dict(
         "إتاحة طبقة اختيارية لحدود أربع نواحٍ من أوتشا وملف GeoJSON مع الرموز والمصدر والترخيص.",
     ],
 ))
+
+
+from deir_sunbul_bzabour_and_community_records import add_deir_sunbul_bzabour_and_community_records
+
+add_deir_sunbul_bzabour_and_community_records(d)
+version = d["version"] = "3.9.63"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "ربط رسم مدفن دير سنبل في اللوحة ٨١ بنشر النقش المؤرخ سنة ٣٩٩م، ومقابلته بوصف الحجرة الصخرية.",
+        "تعيين اسم المقشاتية من رواية الطباخ وإضافة قيد مزرعة بديتا في يد أهالي القرية سنة ١٥٣٦.",
+        "مطابقة مرجع قرية بزابور في دليل ١٩٤٥ بلوحة اللاذقية–حماة بعد تمييز رمز القرية عن علامة الارتفاع، وربطه بفرضية موضع بسرفوث.",
+        "إتاحة مقابلة أسماء جداول تعداد ٢٠٠٤ وسبعة مواضع إضافية من دليل ١٩٥٢ بسجل رموز التجمعات لعام ٢٠١٨.",
+        "مقابلة بيان مؤسسة وطن وتقرير فرش عن مشروع تجهيز محطتي المياه في أريحا بالطاقة الشمسية.",
+    ],
+))

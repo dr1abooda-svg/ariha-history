@@ -10,6 +10,7 @@ from access_guide import records as access_records
 from ariha_admin_1952 import DIRECTORY_SECTION, directory_rows, export_directory, render_directory
 from ariha_admin_boundaries import BOUNDARIES_SECTION, render_boundary_layer, render_boundary_section
 from ariha_census_comparison import SECTION as CENSUS_SECTION, comparison_rows, export_comparison, render_comparison
+from ariha_community_codes import community_records, export_community_codes, render_community_codes
 from fiscal_subtotals_and_landscape import REVENUE_GROUPS, SUM_LIMIT
 import html, re, urllib.parse
 def e(s):return html.escape(str(s if s is not None else ''),quote=True)
@@ -296,9 +297,11 @@ mapbody+=section('دليل المواضع', '<p class="muted">الإسناد ا�
 mapbody+=render_directory(e,ext,link,refs,section,table)
 mapbody+=render_comparison(e,ext,link,refs,section,table,sources)
 mapbody+=render_boundary_section(e,ext,link,refs,section,table)
+mapbody+=render_community_codes(e,ext,link,refs,section,table,sources)
 page('map.html','الخريطة التاريخية','أطلس تفاعلي لنقاط جغرافية ومواضع تاريخية، مع مراجع كل تعيين.',mapbody)
 export_directory()
 export_comparison(sources)
+export_community_codes(sources)
 # Timeline: categorical eras; exact dates and ranges stay as recorded, no fabricated date axis.
 timelinebody=heading('الخط الزمني التاريخي','رحلة عبر الشواهد المؤرخة ومواضع الدفاتر، من التراث القديم إلى الحياة المعاصرة.')
 timelinebody+=notice('كيف تقرأ التسلسل؟','ترتيب موضوعي تقريبي داخل العصور، وليس مقياسًا زمنيًا تناسبيًا. بعض التواريخ تخص تحرير سجل أو نشر كتاب أو إدراج موقع، لا وقوع حادثة في أريحا. تُظهر تصفية السنوات كل سجل يتداخل مداه مع الفترة المختارة. لعرض التواريخ الهجرية التي لم تُحوّل والعبارات التقريبية بلا مدى ميلادي، اختر «بلا مدى ميلادي محدد».')
@@ -354,6 +357,11 @@ for row in comparison_rows():
  rec('settlements',row['id'],row['old'],'مقابلة ١٩٥٢ و٢٠٠٤'+(' · '+row['subdistrict'] if row['subdistrict'] else ''),
      'map.html#'+row['id'],' '.join((row['old'],row['modern'],row['parent'],row['subdistrict'],'١٩٥٢ ٢٠٠٤ 1952 2004')),
      {'eras':['modern']})
+for row in community_records():
+ if row['pcode']:
+  rec('settlements',row['id'],row['old'],row['pcode']+' · سجل أوتشا ٢٠١٨',
+      'map.html#'+row['id'],' '.join((row['pcode'],row['old'],row['name'],row['district'],'2018 ٢٠١٨')),
+      {'eras':['modern']})
 for r in d['placeCollations']:
  rec('settlements',r['id'],r['name'],'مقابلة الشواهد · ١٥٣٦م، ١٦١٦م، ١٣٢٦هـ','evidence.html#'+r['id'],
      ' '.join([r['name'],r['note'],*(witness[0] for witness in r['witnesses'] if witness)]))
