@@ -3,6 +3,7 @@ from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT
 from archival_dates_and_ariha_administration import DECREE_386, KKA, KKA_CODE, REGISTER_PERIOD
 from ariha_yearbooks_and_landmarks import CANBAZ_ARIHA, CANBAZ_RECORD, NUR_YEK
 from comparative_plates_and_registers import SUYUTI
+from baths_and_ottoman_registers import KURT_CATALOG, KURT_PAGE, ORDER_DATES, REGISTER_SUMMARY
 from comparative_editions_and_local_records import COURT, COURT_CODE, COURT_PERIOD, SAL1317, SAL1318, TD125, TD397
 from court_and_place_research import AHKAM, AHKAM_TEXT, GUIDE
 from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
@@ -202,6 +203,12 @@ records.append(record(
     "S440 S439 S32", ["G15"], [("evidence.html#D01", "لوحة دروموند المنشورة"), ("witnesses.html#W11", "مقارنة الطرق")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
+nufus_summary = next(entry for entry in records if entry["id"] == "A02")
+nufus_summary.update(title="مجمل نفوس حلب ٣٧٢٧", period="١٢٦٥هـ / ١٨٤٩م", statusDate=REVIEW_DATE)
+nufus_summary["known"] += " " + REGISTER_SUMMARY
+nufus_summary["links"].extend([(KURT_CATALOG, "بطاقة دراسة يلماز قورت"), (KURT_PAGE, "إحالة ص٢٢١ إلى المجمل")])
+nufus_summary["related"].extend([("archive-access.html#A01", "طلب دفتر ٣٧٢٤"), ("archives.html#nfs3727", "سجل المجمل")])
+nufus_summary["refs"] += " S447"
 map_access = next(entry for entry in records if entry["id"] == "A34")
 map_access["known"] += " يعيّن فهرس Maison des Sciences de l’Homme Mondes ورقة معرة النعمان CA281 لعام ١٩٤٥ بمقياس ١:٥٠٬٠٠٠ ولغة عربية."
 map_access["limit"] += " تغطية عين لاروز في CA281 تحتاج إلى معاينة الورقة."
@@ -219,6 +226,7 @@ nufus_access["known"] += " " + POPULATION
 nufus_access["links"].append((NUFUS + "#page=4", "نطاق سجل مركز حلب ٣٧٢٦"))
 nufus_access["refs"] += " S372"
 nufus_access["statusDate"] = REVIEW_DATE
+nufus_access["related"].append(("archive-access.html#A02", "مجمل نفوس حلب ٣٧٢٧"))
 tahrir_access = next(entry for entry in records if entry["id"] == "A14")
 tahrir_access["known"] += " يعيّن تفريغ إجمال حلب ١٢٥ ص١٠٢–١٠٣ لقيدي تيمار جبل بني عليم."
 tahrir_access["known"] += " تحيل حاشية بسرفوث إلى ص٨٧٥ من ١٠٤٠، وتحيل حاشية انتاف إلى ص٤١١ من ٤٥٤ وص٤٧٧ من ٤٩٣."
@@ -236,6 +244,8 @@ records[0]["known"] += " ويقابل نقل قازجي ص١٠٧ و١٠٨ من �
 records[0]["refs"] += " S263"
 records[0]["links"].append((KAZCI, "إحالتا ص١٠٧ و١٠٨ لقسم عينتاب"))
 order_access = next(entry for entry in records if entry["id"] == "A12")
+order_access["known"] += " " + ORDER_DATES
+order_access["request"] += " قابل في خاتمة النص صيغة التحرير المؤرخة في ٢٠ رجب والقيد التالي المؤرخ في ١٢ شوال."
 order_access["known"] += " " + HARRAN_FINDING
 order_access["links"].append((HARRAN, "بطاقة النسخة الورقية في جامعة حرّان"))
 order_access["refs"] += " S298"

@@ -1330,3 +1330,23 @@ d["releases"].append(dict(
         "ربط صور كنيسة بيزوس المؤرخة في ١٩٧٨ بمعاينة ١٩٩٨، وتوثيق اختلاف وصف الحمامات وجولة تقييم مسار سياحي.",
     ],
 ))
+
+from baths_and_ottoman_registers import add_baths_and_ottoman_registers
+
+add_baths_and_ottoman_registers(d)
+version = d["version"] = "3.9.51"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "تدقيق تاريخي الحكم ١٩١ من تفريغه وتحديث بطاقة مجمل نفوس حلب ٣٧٢٧ بتأريخه وإحالة قيد عينتاب.",
+        "ربط سرجيلا بنقطة تقريبية في الأطلس ومقابلة حمّامها وصهريجها في الرحلات والدراسة والتقرير الحديث.",
+        "مقابلة Roiam بمتن طبعة ١٨٦٦ وترجيح صلة اسم الحمّام الريحاوي باسم الصغير في تقريري ٢٠١٧.",
+    ],
+))
