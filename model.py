@@ -1350,3 +1350,25 @@ d["releases"].append(dict(
         "مقابلة Roiam بمتن طبعة ١٨٦٦ وترجيح صلة اسم الحمّام الريحاوي باسم الصغير في تقريري ٢٠١٧.",
     ],
 ))
+
+
+from waqf_bara_and_register_evidence import REVIEW_DATE as WAQF_BARA_REVIEW_DATE, add_waqf_bara_and_register_evidence
+
+add_waqf_bara_and_register_evidence(d)
+version = d["version"] = "3.9.52"
+date = d["date"] = WAQF_BARA_REVIEW_DATE
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    date=date,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "تحديد موضع انقطاع صور حجة وقف المؤيد شيخ في طبعة ١٩٩٤ ومقابلته بحدود نشر أوقاف الشام في طبعة ٢٠٠٣.",
+        "مقابلة رسم أبي بكر في ثلاثة مواضع من تحرير ٣٩٧، وإضافة قراءة أولية في السطر الثاني من ص٥٣٧.",
+        "توثيق مراحل حمّام البارة من القرن الخامس إلى العصر المملوكي، وإضافة صورة دير سوباط سنة ٢٠٠٧ وشاهدَي حالته في ٢٠١٨ و٢٠٢٣.",
+    ],
+))

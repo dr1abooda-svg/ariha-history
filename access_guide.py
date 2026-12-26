@@ -11,6 +11,7 @@ from late_ottoman import TDBB as TDBB_PDF
 from facsimile_research import TD397_IMAGE
 from heritage_survey_and_waqf import DEPUTY, MUBARAK_SCAN, SAL1299_IDLIB, WAQF as MUBARAK_FINDING
 from water_landmarks_and_yearbooks import SAL1302_IDLIB, SAL1305_ARIHA, SAL1305_IDLIB
+from waqf_bara_and_register_evidence import WAQF_BOOK, WAQF_PHOTO_FINDING, WAQF_PLATES
 from waqf_index_and_village_rows import AMIN_ENTRY, SAL1300_IDLIB, WAQF_CATALOGUE
 from soubat_and_archival_witnesses import WAQF_EDITION, WAQF_NOTE, WAQF_OMISSION, WAQF_TEXT
 from dating_research import AVARIZ, TD397_TEXT
@@ -274,7 +275,12 @@ waqf_access["links"].extend([
     (WAQF_TEXT, "طبعة ٢٠٠٣، ص١٣٦ · موضع الانتقال من ٣٤٤ إلى ٤٨١"),
     (WAQF_NOTE, "طبعة ٢٠٠٣، ص٢٤٦ · التعليق على أسطر أوقاف الشام"),
 ])
-waqf_access["refs"] += " S415 S421"
+waqf_access["known"] += " " + WAQF_PHOTO_FINDING
+waqf_access["links"].extend([
+    (WAQF_PLATES, "طبعة ١٩٩٤، آخر الأسطر الأولى في الشكل ١٢٩"),
+    (WAQF_BOOK + "#page=254", "طبعة ١٩٩٤، استئناف الصور عند السطر ٤٨٠"),
+])
+waqf_access["refs"] += " S415 S421 S452"
 waqf_access["statusDate"] = "2026-12-26"
 nur_access=next(entry for entry in records if entry["id"]=="A22")
 nur_access["known"] += " وتقيد مكتبة الملّة نسختَي علي أميري عربي ١١٥٢ و١١٦٠ من طبعة ١٣٠٦هـ."
