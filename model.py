@@ -1170,3 +1170,25 @@ d["releases"].append(dict(
         "توثيق ورشة تعليم الخط العربي في البارة في شباط ٢٠١٩.",
     ],
 ))
+
+from register_names_and_conservation import add_register_names_and_conservation
+
+add_register_names_and_conservation(d)
+version = d["version"] = "3.9.43"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    changes=[
+        "مقابلة عنوان محلة أريحا الثانية بصورة دفتر ٣٩٧ وفهرسَين رسميين وإضافة سبع قراءات أولية من صور ص٥٣٥–٥٣٧.",
+        "مقابلة خبر ألواح أورم الجوز عند ياقوت والقزويني، وتعيين إحالات كفرلاتا في فهرس جغرافية بيزنطة ودليل المواضع لسنة ١٩٤٥.",
+        "قراءة اسم مختار أفندي مديرًا لأريحا في سالنامة حلب ١٣٠٦هـ.",
+        "ربط تقرير رصد سنة ٢٠٢٥ ببطاقات البارة وسرجيلا والرويحة.",
+    ],
+))

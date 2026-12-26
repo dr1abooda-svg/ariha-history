@@ -21,6 +21,7 @@ from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILD
 from objects_maps_and_appointments import EFE, HAMA_MAP, MAP_IDLIB, MAP_INDEX, MAP_MAARRET
 from parallel_registers_and_heritage import ABBREVIATED_LOCATORS, KAZCI, KKA3, KKA3_CODE, SUMMARY_279, SUMMARY_422, SUMMARY_PERIOD, TKGM_FOLIOS
 from place_research import WAQF
+from register_names_and_conservation import SAL1306_ARIHA
 from quarters_and_ain_laruz import SAL1320, SAL1321
 from register_and_monument_research import CAKAR, OZTURK_CENSUS
 from source_collations_and_scans import HARRAN, HARRAN_FINDING
@@ -131,12 +132,13 @@ yearbook_access["known"] += " " + DEPUTY
 yearbook_access["links"].append((SAL1299_IDLIB, "١٢٩٩هـ · نائب قضاء إدلب"))
 yearbook_access["refs"] += " S383"
 yearbook_access["related"].append(("late-ottoman.html#R62", "قيد النائب من صورة سالنامة ١٢٩٩هـ"))
-yearbook_access["known"] += " قُرئ اسم مدير أريحا في ١٣٠٢هـ وقيد إفتاء إدلب في ١٣٠٥هـ."
-yearbook_access["refs"] += " S388 S389"
+yearbook_access["known"] += " قُرئ اسم مدير أريحا في ١٣٠٢هـ وقيد إفتاء إدلب في ١٣٠٥هـ، وورد مختار أفندي مديرًا لأريحا في ١٣٠٦هـ."
+yearbook_access["refs"] += " S388 S389 S396"
 yearbook_access["links"].extend([
     (SAL1302_IDLIB, "١٣٠٢هـ · مدير أريحا"),
     (SAL1305_IDLIB, "١٣٠٥هـ · إفتاء إدلب"),
     (SAL1305_ARIHA, "١٣٠٥هـ · ذيل قيد قضاء إدلب"),
+    (SAL1306_ARIHA, "١٣٠٦هـ · مدير أريحا"),
 ])
 yearbook_access["related"].append(("witnesses.html#W68", "قيد الإدارة والإفتاء في ١٣٠٢–١٣٠٦هـ"))
 yearbook_access["known"] += " تثبت صفحة العنوان أن ذكر موسى فهمي أفندي في العدد ٢٧ سنة ١٣١٧هـ. تطابق صفحاته المقروءة في قسم إدلب الصفحات المقابلة في ملفين موسومين ١٣١٢ و١٣١٦هـ. ويرد عز الدين أفندي مديرًا في ١٣١٨ و١٣٢٠هـ، وحسن حسني أفندي في ١٣٢١هـ."

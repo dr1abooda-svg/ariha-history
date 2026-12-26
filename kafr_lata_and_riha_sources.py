@@ -153,7 +153,7 @@ def add_geography_comparisons(data):
         id="W61", title="ريحاء وريحا في معجم البلدان ومراصد الاطلاع",
         question="كيف يميّز النصان ريحا الحلبية من أريحا الغور؟",
         finding=RIHA,
-        direct={"S43": "https://www.masaha.org/book/view/2944/page/54", "S358": MARASID},
+        direct={"S43": "https://ablibrary.net/book_content/b/1927/111", "S358": MARASID},
         links=[("timeline.html#T286", "موضع النص المختصر")],
         sides=[
             ("S43", "معجم البلدان، ج٣، مادة ريحاء", "نص ياقوت", "بليدة من نواحي حلب ذات بساتين ومياه.",
