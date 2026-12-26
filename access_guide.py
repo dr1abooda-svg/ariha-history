@@ -37,6 +37,7 @@ from tomb_and_local_register_readings import GAZETTE_CATALOG, GAZETTE_FILE, SCHO
 from urban_survey_and_talat import TALAT, TALAT_CODE, TALAT_HOLDER, TALAT_POST, TALAT_TITLE
 from waqf_and_site_layers import LOISEAU_WAQF
 from waqf_copies_and_kafr_lata import CAKAR_PAGE, COPIES, COPY_CODES, REGISTER_INDEX
+from wadi_ariha_and_feissel import IDLIB_FINDING, IDLIB_MAP, MAARRA_FINDING, MAARRA_MAP, TOKYO_MAP_CODES
 from waterworks_and_court_research import DAGTEKIN, KABACIK, KABACIK_PDF
 from yearbook_evidence import SAL1314, SAL1326
 from yearbook_series_and_survey_records import REVIEW_DATE, SAL1322, SAL1323, SAL1324
@@ -237,6 +238,15 @@ map_access["known"] += " تظهر عين لاروز في ورقة I-37-001 لس�
 map_access["links"].extend([(MAP_LARUZ, "ورقة عين لاروز ١٩٨٠"), (IDLIB_SHEET, "ورقة إدلب ١٩٨٤")])
 map_access["refs"] += " S375 S376"
 map_access["related"].append(("witnesses.html#W64", "مقابلة أوراق ١٩٤٣ و١٩٨٠ و١٩٨٤"))
+map_access["holder"] += "؛ مكتبة كلية الآداب، جامعة طوكيو"
+map_access["code"] += "؛ " + TOKYO_MAP_CODES
+map_access["known"] += " " + IDLIB_FINDING + " " + MAARRA_FINDING
+map_access["request"] += " ابحث في فهرس جامعة طوكيو برقم المقتنى، واطلب صورة كاملة تشمل عنوان الورقة وهوامشها وشبكتها."
+map_access["links"].extend([
+    (IDLIB_MAP, "ورقة إدلب ١٩٤٤، جامعة طوكيو"),
+    (MAARRA_MAP, "ورقة معرة النعمان ١٩٤٥، جامعة طوكيو"),
+])
+map_access["refs"] += " S476 S477"
 nufus_access = next(entry for entry in records if entry["id"] == "A01")
 nufus_access["known"] += " " + POPULATION
 nufus_access["links"].append((NUFUS + "#page=4", "نطاق سجل مركز حلب ٣٧٢٦"))

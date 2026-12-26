@@ -1413,3 +1413,26 @@ d["releases"].append(dict(
         "مقابلة وصف جامع كفرلاثا في النص الجغرافي بلوحة عمارته، وإضافة صور منشورة سنة ٢٠٢٤ لعمران أريحا السكني.",
     ],
 ))
+
+
+from wadi_ariha_and_feissel import add_wadi_ariha_and_feissel
+
+add_wadi_ariha_and_feissel(d)
+version = d["version"] = "3.9.55"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    mappedPlaces=sum(place["lat"] is not None for place in d["places"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "إتاحة صورة صفحة فيسل التي توثّق ذكر هيئة محلية في نقش عين كفرلاتا ومقابلتها بطبعة النقش.",
+        "إضافة تلّ دينيت وقميناس إلى الأطلس، وتوثيق طبقاتهما وصلة الوادي بطريق ريحا في لوحة دروموند.",
+        "تحديد رقمَي مقتنيات خرائط إدلب ومعرة النعمان في جامعة طوكيو، وتوثيق مياه الشرب في ناحية أريحا في تقييم ٢٠٢١.",
+    ],
+))
