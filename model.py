@@ -2735,3 +2735,23 @@ d["releases"].append(dict(
         "مراجعة اسم القاضي مظهر في الطبعة الأولى من نهر الذهب وتعيين ملفات القضاء والأوقاف في نانت.",
     ],
 ))
+
+from diet_baths_and_land import add_diet_baths_and_land
+
+add_diet_baths_and_land(d)
+version = d["version"] = "3.9.115"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق نطاق عينة غذاء تل الكرخ ومراجعة تأريخ فرن حمّام البارة وإحالاته.",
+        "مقابلة سطر زيت ريحا بقيود قنطار الزيت في تحرير حلب وبمثال نقدي معاصر، وإضافة أربع قراءات من محلة عليم.",
+        "تعيين اسم نعمة الله الريحاوي في خلاصة وقفيات حلب ومقابلة تقريري بعودا ومواعيد العمل على جسر القساطل.",
+    ],
+))
