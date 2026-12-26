@@ -32,6 +32,7 @@ from nuri_and_ariha_appointments import (
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
 from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILDIRIM_CATALOG
 from objects_maps_and_appointments import EFE, HAMA_MAP, MAP_IDLIB, MAP_INDEX, MAP_MAARRET
+from photographs_and_historical_locators import INDEX_1040, KAFR_LATA_INDEX, MONTIS, REGISTER_FINDING, SARAQEB, SARAQEB_FINDING
 from paintings_memoirs_and_census_access import CENSUS_INDEX, CENSUS_LIBRARY, CENSUS_PRINT, CEVDET_LETTER, MEMOIR_CATALOG
 from parallel_registers_and_heritage import ABBREVIATED_LOCATORS, KAZCI, KKA3, KKA3_CODE, SUMMARY_279, SUMMARY_422, SUMMARY_PERIOD, TKGM_FOLIOS
 from place_research import WAQF
@@ -303,6 +304,25 @@ records.append(record(
     "S553 S554 S546 S557", ["G04", "G06", "G15"], [("late-ottoman.html#R72", "بطاقة التقسيمين")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
+
+records.append(record(
+    "A46", "قيود القرى والمزارع في فهرسَي تحرير حلب", "١٥٣٠–١٥٥٦م، نطاق فهرس المواضع",
+    "tahrir", "catalog", "2", "الأرشيف العثماني، إسطنبول",
+    "TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١ و٩٧٠؛ TD 397 ص١٣٥ و٥٧٦ و٥٧٨ و٦٠٦",
+    REGISTER_FINDING,
+    "يتطلب تعيين الرسم العثماني والتبعية ومطابقة القيود المتشابهة قراءة صفحات الدفترين.",
+    "اطلب الصفحات مع عناوين النواحي والقيود المجاورة. ابدأ بقيدي تل مروان في TD 1040 ص٩٧٠ وTD 397 ص٦٠٦، "
+    "ثم قابل قيد كفرلاتا في مطَخ ص١٣٥ بقيدَي جبل بني عليم.",
+    [(KAFR_LATA_INDEX, "مواضع باسم كفرلاتا · ص٨٣٩"), *INDEX_1040],
+    "S563 S359 S360 S04", ["G02", "G03", "G15"],
+    [("witnesses.html#W102", "تمييز القيود المتشابهة"), ("archive-access.html#A02", "طلب صفحات أريحا")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+avariz_access = next(entry for entry in records if entry["id"] == "A17")
+avariz_access["known"] += " ويغطي قيد قضاء أريحا في الفهرس ص٣٠٤–٣٤٧."
+avariz_access["request"] += " وللريف اطلب عناوين الأقسام ومواضع القرى بعد ص٣١١ حتى ص٣٤٧."
+avariz_access["statusDate"] = REVIEW_DATE
+
 waqf_access = next(entry for entry in records if entry["id"] == "A26")
 waqf_access["known"] += " وتحيل حاشية ١٠٢٥ من تحرير ٣٩٧ إلى الورقة ١٠٧أ لوقف خانقاه نور الدين."
 waqf_access["request"] += " ولوقف بديتا اطلب الورقة ١٠٧أ وما يجاورها."
@@ -330,6 +350,12 @@ map_access["links"].extend([
     (MAARRA_MAP, "ورقة معرة النعمان ١٩٤٥، جامعة طوكيو"),
 ])
 map_access["refs"] += " S476 S477"
+map_access["code"] += "؛ سراقب 35-D-9"
+map_access["known"] += " " + SARAQEB_FINDING
+map_access["request"] += " قابل عنوان ورقة سراقب وشبكتها بورقة إدلب كما في دراسة تل آفس."
+map_access["links"].extend([(SARAQEB, "ورقة سراقب ١٩٤٣، جامعة طوكيو"), (MONTIS, "وصف الشبكة في دراسة تل آفس")])
+map_access["refs"] += " S564 S565"
+map_access["related"].append(("witnesses.html#W103", "مقابلة بطاقتي إدلب وسراقب"))
 nufus_access = next(entry for entry in records if entry["id"] == "A01")
 nufus_access["known"] += " " + POPULATION
 nufus_access["known"] += (

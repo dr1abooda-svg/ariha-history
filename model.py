@@ -1670,3 +1670,26 @@ d["releases"].append(dict(
         "توثيق حملة سرجيلا تتنفس ومشاركة أهالي أريحا والبارة في حزيران ٢٠٢٦.",
     ],
 ))
+
+from photographs_and_historical_locators import add_photographs_and_historical_locators
+
+add_photographs_and_historical_locators(d)
+version = d["version"] = "3.9.66"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق صور المنزلين ١ و١٨أ وعتبة باب كنيسة دير سنبل من مجموعة فرانك كيدنر.",
+        "مقابلة بئر كفر نجد عند الهروي بوصف العين عند ياقوت وشاهدي ابن العديم وابن شداد.",
+        "تمييز قيود كفرلاتا وتل مروان وتعيين خمس صفحات من تحرير ١٠٤٠، واستكمال نطاق طلب عوارض أريحا.",
+        "مقابلة بطاقتي خريطتي إدلب وسراقب بمواصفات الشبكة في دراسة تل آفس.",
+        "إضافة الجولة التعليمية في سرجيلا والبارة بتاريخ ٢٤ كانون الأول ٢٠٢٦.",
+    ],
+))
