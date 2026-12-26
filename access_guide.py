@@ -4,6 +4,7 @@ from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
 from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER_TEXT
 from mastuma_inscription_and_service import FARMS, FARMS_TEXT
 from qminas_and_istamak_witnesses import QMINAS_REGISTER, QMINAS_TRANSCRIPT
+from manuscript_and_map_witnesses import BRITISH_LIBRARY, CHABOT_INDEX, SYRIAC_CATALOGUE, SYRIAC_DATES, SYRIAC_NAMES
 from como_and_waqf_records import FAKRU_ORIGINAL, WAQF, WAQF_DEED_REF, WAQF_PLAN, WAQF_SYRIA
 from archival_dates_and_ariha_administration import DECREE_386, KKA, KKA_CODE, REGISTER_PERIOD
 from ariha_yearbooks_and_landmarks import CANBAZ_ARIHA, CANBAZ_RECORD, NUR_YEK
@@ -70,7 +71,7 @@ TTK='https://kutuphane.ttk.gov.tr/details?id=573000'
 NDL='https://ndlsearch.ndl.go.jp/en/books/R100000002-Ia1000030847'
 TUNIS='https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5789170'
 IFPO='https://www.ifporient.org/ressources/mediatheque-ifpo/bibliotheque-damas/'
-types={'population':'دفاتر النفوس والإحصاء','tahrir':'دفاتر التحرير','court':'المحاكم الشرعية والقضاء','petition':'عرائض وأوامر ووثائق إدارية','yearbook':'السالنامات والمطبوعات الرسمية','education':'المعارف والمكتبات','waqf':'حجج الأوقاف','map':'خرائط تاريخية','archaeology':'تقارير المسح الأثري'}
+types={'population':'دفاتر النفوس والإحصاء','tahrir':'دفاتر التحرير','court':'المحاكم الشرعية والقضاء','petition':'عرائض وأوامر ووثائق إدارية','yearbook':'السالنامات والمطبوعات الرسمية','education':'المعارف والمكتبات','waqf':'حجج الأوقاف','map':'خرائط تاريخية','archaeology':'تقارير المسح الأثري','manuscript':'المخطوطات'}
 states={'original':'نسخة مصورة أو مجموعة رقمية','text':'نص منشور أو دراسة متاحة','catalog':'فهرس أو رقم حفظ مثبت بالإحالة','lead':'خيط بحث؛ الصلة تحتاج تأكيدًا'}
 priorities={'1':'عاجلة — لسد فجوة اسمية','2':'مهمة — لتوسيع التسلسل','3':'استكشافية — للتحقق من الصلة'}
 # Each card records the extent of source access and verification.
@@ -358,6 +359,20 @@ records.append(record(
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 
+records.append(record(
+    "A49", "مخطوط مراسلات الأديرة السريانية", "القرن السادس، تاريخ المراسلات",
+    "manuscript", "catalog", "2", "المكتبة البريطانية، لندن؛ تفريغ فهرس رايت في مشروع BL Syriac",
+    "Add MS 14602؛ Wright DCCLIV؛ البنود ٢٦ و٣٠ و٣٢ و٣٦؛ بدايات ٥٩ظ و٦٤ظ و٦٦و و٧٠ظ",
+    SYRIAC_NAMES + " " + SYRIAC_DATES,
+    "موضع النصوص ثابت بالفهرس. صور الورقات وموضع كل توقيع في الأصل يحتاجان إلى مقابلة.",
+    "قابل الورقات ابتداءً من ٥٩ظ و٦٤ظ و٦٦و و٧٠ظ بقوائم التوقيعات في فهرس رايت ونشر شابو. "
+    "راجع قراءة تاريخ الاتفاق الثاني في الأصل.",
+    [(BRITISH_LIBRARY, "بطاقة رقم الحفظ"), (SYRIAC_CATALOGUE, "تفريغ رايت وفهرسة البنود"),
+     (CHABOT_INDEX, "إحالة نشر الاتفاق الأول")],
+    "S603 S604 S591", ["G10", "G15"], [("witnesses.html#W119", "مقارنة التفريغ والتأريخ")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+
 avariz_access = next(entry for entry in records if entry["id"] == "A17")
 avariz_access["known"] += " ويغطي قيد قضاء أريحا في الفهرس ص٣٠٤–٣٤٧."
 avariz_access["request"] += " وللريف اطلب عناوين الأقسام ومواضع القرى بعد ص٣١١ حتى ص٣٤٧."
@@ -512,7 +527,7 @@ AR="""السلام عليكم ورحمة الله وبركاته،
 أبحث في تاريخ أريحا السورية (ريحا، إدلب، لواء حلب) وأسماء سكانها وعائلاتها في العهد العثماني. أرجو الإفادة عن دليل سجلات المحاكم الشرعية العثمانية المحفوظة بمركز الوثائق التاريخية بدمشق (1999)، وخصوصًا السجلات التي تخص أريحا وإدلب وحلب، وأرقام حفظها وتواريخها وفهارسها، وإمكان الحصول على صور الوثائق المتعلقة بالمواريث والأوقاف والبيوع والزواج، وشروط الاطلاع والنسخ والنشر والرسوم إن وجدت. مع الشكر والتقدير."""
 def render(ctx):
  e,section,notice,table,link,ext,grid,card,refs,gaplinks,heading,select,searchbox=[ctx[k] for k in ['e','section','notice','table','link','ext','grid','card','refs','gaplinks','heading','select','searchbox']]
- body=heading('دليل الوصول إلى الوثائق والأرشيفات','خريطة عمل للباحث عن أريحا: ماذا نحتاج، أين يوجد، ما رقم الحفظ، وكيف نحصل عليه. تحديث دليل الوصول 25 ديسمبر 2026.','أدوات الباحث · دليل الوصول')
+ body=heading('دليل الوصول إلى الوثائق والأرشيفات','خريطة عمل للباحث عن أريحا: ماذا نحتاج، أين يوجد، ما رقم الحفظ، وكيف نحصل عليه. تحديث دليل الوصول ٢٦ كانون الأول ٢٠٢٦.','أدوات الباحث · دليل الوصول')
  body+=notice('الوصول والتحقق','تبيّن كل بطاقة ما أمكن فحصه من الصور، كصفحات دفتر ٣٩٧ والسالنامات، وما توفر له فهرس أو إحالة. يُذكر نطاق الفحص بجانب رابط الجهة الحافظة.')
  body+='<div class="metrics">'+''.join(f'<a href="#access-list"><strong>{sum(r["state"]==k for r in records)}</strong><span>{e(v)}</span></a>' for k,v in states.items())+'</div>'
  body+=section('ابدأ بهذه الوثائق',grid([card(link('#A01','1849م · دفتر النفوس 3724'),'<p>الأولوية لسجل أسماء السكان في القرن التاسع عشر، إذا ثبتت صفحاته المختصة بأريحا.</p>'+link('#A01','رقم الحفظ وطريقة الطلب','primary')),card(link('#A03','1526م · تحرير 1040'),'<p>تحقيق اسم عليم بن صباح وعبد الرحيم ومقابلة صفحات المحلة.</p>'+link('#A03','نطاق الصفحات ومصدر الإحالة','button')),card(link('#A04','1536م · تحرير 397 المصور'),'<p>مقابلة أسماء المحلتين وتفاصيل جبل بني عليم بالصورة الأصلية.</p>'+link('#A04','أماكن الحفظ والبدائل','button')),card(link('#A06','المحاكم الشرعية'),'<p>مسار لتعيين الأنساب والمواريث والأوقاف والأجيال اللاحقة.</p>'+link('#A06','دليل السجلات وأماكنه','button'))]),'priority')

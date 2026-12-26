@@ -1833,3 +1833,26 @@ d["releases"].append(dict(
         "إضافة إعلان الهيئة الوطنية للمفقودين بشأن بلاغ الرفات أثناء توسعة طريق أريحا–إدلب.",
     ],
 ))
+
+
+from manuscript_and_map_witnesses import add_manuscript_and_map_witnesses
+
+add_manuscript_and_map_witnesses(d)
+version = d["version"] = "3.9.73"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين رقم مخطوط المراسلات السريانية ومواضع اسمي إصطمك ودير أندريا، وتوثيق اختلاف تأريخ الاتفاق الثاني.",
+        "مقابلة ترجمة واقف المدرسة عند ابن إياس وحصص قيد معرزاف في أصل تحرير حلب ٣٩٧.",
+        "قراءة اسمَي Menâz وStumak على خريطة بلانكنهورن لشمال سورية.",
+        "إضافة توثيق براء الشامي ومشروع الشعراء الألف من مقابلة وبيان للناشر.",
+    ],
+))
