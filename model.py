@@ -2635,3 +2635,23 @@ d["releases"].append(dict(
         "تعيين تحقيقَي منية الراغب في بغداد والقاهرة، ومراجعة تاريخ مولد محمد العاري في المصادر.",
     ],
 ))
+
+from mastuma_bell_and_ruj import add_mastuma_bell_and_ruj
+
+add_mastuma_bell_and_ruj(d)
+version = d["version"] = "3.9.110"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق تحليل بقايا فخار المسطومة وحدود تعيين الزيت، وتحديد صفحات ذكر حجة المؤيد شيخ في رسالة ١٩٨٨.",
+        "إضافة قراءتين أوليتين من السطر الثامن من محلة عليم، ومطابقة لقطة ضريح بيزوس المؤرخة سنة ١٩٠٥ بلوحة ١٩٠٧.",
+        "مقابلة بدء تأهيل البالعة بإعلان تشغيلها وبيانات استطاعة المضخات ونطاق منظومة الري.",
+    ],
+))
