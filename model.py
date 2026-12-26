@@ -1973,3 +1973,27 @@ d["releases"].append(dict(
         "تعيين أريحا في صف نواحي قضاء إدلب عام ١٩٣٦ وتوثيق دراسة مسار جبل الأربعين.",
     ],
 ))
+
+
+from bulletin_and_manuscript_witnesses import add_bulletin_and_manuscript_witnesses
+
+add_bulletin_and_manuscript_witnesses(d)
+version = d["version"] = "3.9.79"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    lateRecords=len(d["lateRecords"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة تبعية ناحية أريحا بص٣٢ من أصل النشرة الرسمية لسنة ١٩٣٦.",
+        "تعيين أوراق كتاب الهروي في مجموع فيينا وتحديد موضع إيداع الأنصال في قميناس.",
+        "توثيق ذكر سكان أريحا في حكم رسوم القطن من دفتر أوامر حلب ٢٣.",
+        "إضافة حديث أمينة متحف إدلب عن نتائج المسوحات ومخاطر التوسع العمراني في البارة.",
+    ],
+))

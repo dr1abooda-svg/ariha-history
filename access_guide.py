@@ -9,6 +9,9 @@ from excavation_and_route_witnesses import EFE_REFERENCE, EFE_RIHA
 from inscription_and_district_witnesses import (
     HANNA_P293, HARAWI_1953, HARAWI_CATALOGUE, HARAWI_DIGITAL, MEKTUME_AUTHOR, MEKTUME_STUDY,
 )
+from bulletin_and_manuscript_witnesses import (
+    BULLETIN_ORDER, BULLETIN_TABLE, VIENNA_P198, VIENNA_P273,
+)
 from ledger_and_administrative_witnesses import (
     HALEP_FONDS, HALEP_LEDGER, SCHEFER_CATALOGUE, SCHEFER_PREFACE,
 )
@@ -457,7 +460,31 @@ records.append(record(
     "S639 S634", ["G06", "G10", "G15"],
     [("evidence.html#D180", "موضع قيد أريحا وكفر نجد"), ("witnesses.html#W127", "مقابلة الحساب وخبر القلعة")],
 ))
-for access_record in records[-4:]:
+records.extend([
+    record(
+        "A56", "نسخة فيينا من الإشارات للهروي · موضع النص في المجموع",
+        "القرن التاسع عشر، تقدير خط النسخة", "manuscript", "catalog", "2",
+        "المكتبة الوطنية النمساوية، قسم المخطوطات",
+        "Cod. Mixt. 946,2؛ البند ٢٤٠٥؛ من ٢٩ظ إلى ٦٤و مع الملحقات",
+        "يحدد فهرس لوبنشتاين بداية النص عند ٢٩ظ وخاتمته عند ٦٢ظ. وترد بعده ملحقات مرتبطة بضريح المؤلف.",
+        "قُرئت صفحتا الفهرس ١٩٨ و٢٧٣. ورقة كفر نجد في النسخة قيد التعيين.",
+        "اطلب صور الأوراق الأولى من القسم، بدءًا من ٢٩ظ، حتى نهاية زيارات حلب وأعمالها؛ قابل رسم كفر نجد ولفظ البئر.",
+        [(VIENNA_P198, "وصف نص الهروي في الفهرس"), (VIENNA_P273, "وصف المجموع وتأريخ خطه")],
+        "S643 S633 S638 S561", ["G10"], [("witnesses.html#W27", "مقارنة أوصاف بئر كفر نجد")],
+    ),
+    record(
+        "A57", "النشرة الرسمية للمفوضية العليا · أريحا في جدول ١٩٣٦",
+        "١٥ كانون الثاني ١٩٣٦م، تاريخ نشر القرار", "yearbook", "original", "2",
+        "المكتبة الرقمية الدبلوماسية الفرنسية",
+        "bpt6k6471001t؛ القرار ٥ ص١٣ (f17)؛ الملحق الأول ص٣٢ (f36)",
+        "في صف قضاء إدلب بمحافظة حلب وردت Eriha في عمود النواحي.",
+        "قُرئت الصورتان وتطابق صف إدلب مع التفريغ العربي. ظهر اختلاف بين الجدولين في تبعية دركوش.",
+        "راجع ص٣٢ لتوثيق التبعية، ثم اطلب جداول القرى أو سجل الحدود لتعيين امتداد الناحية في هذه الفترة.",
+        [(BULLETIN_ORDER, "صورة صدر القرار"), (BULLETIN_TABLE, "صورة الملحق وصفّ إدلب")],
+        "S645 S640 S44", ["G15"], [("witnesses.html#W128", "مقابلة الجداول الإدارية")],
+    ),
+])
+for access_record in records[-6:]:
     access_record["statusDate"] = REVIEW_DATE
 
 avariz_access = next(entry for entry in records if entry["id"] == "A17")
