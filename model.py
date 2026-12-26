@@ -2615,3 +2615,23 @@ d["releases"].append(dict(
         "توثيق مصدر ورقة حلب–حمص وسلاسل خرائط سورية، وإضافة إعلان تأهيل المياه والصرف في سبع قرى من منطقة أريحا.",
     ],
 ))
+
+from mufti_gotha_and_aari import add_mufti_gotha_and_aari
+
+add_mufti_gotha_and_aari(d)
+version = d["version"] = "3.9.109"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة قيد إبراهيم مفتي أريحا سنة ١١٣٠هـ في فهرس غوتا بتراجم العاري وذيب الأريحاوي.",
+        "توثيق نسختَي حاشية عبد الرحمن العاري، وقيد تملك الدجاني، وإحالة جرمانوس فرحات إليها.",
+        "تعيين تحقيقَي منية الراغب في بغداد والقاهرة، ومراجعة تاريخ مولد محمد العاري في المصادر.",
+    ],
+))
