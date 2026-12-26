@@ -2065,3 +2065,24 @@ d["releases"].append(dict(
         "مقابلة وصف قلعة معترم في تقريرَي ٢٠١١ و٢٠٢٦ ببحث تحديد نخاشِّه في العصر البرونزي.",
     ],
 ))
+
+
+from mufti_family_witnesses import add_mufti_family_witnesses
+
+add_mufti_family_witnesses(d)
+version = d["version"] = "3.9.83"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "إثبات صيغة اسم محمد نوري آل المفتي من تقريظ بيروت سنة ١٣٣١هـ وتوثيق صلته بأدباء معرة النعمان.",
+        "تعيين خبر مظهر الريحاوي وشيخه عبد الرحمن الحجار في طبعة الطباخ الأولى ومقابلته بالسجلات.",
+        "تتبّع طبعات النفحات في المكتبات والفهارس حتى ٢٠٢٥ وتعيين موضع إحالة تعطير النادي في دار الكتب المصرية.",
+    ],
+))
