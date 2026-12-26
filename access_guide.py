@@ -5,6 +5,7 @@ from ariha_yearbooks_and_landmarks import CANBAZ_ARIHA, CANBAZ_RECORD, NUR_YEK
 from comparative_plates_and_registers import SUYUTI
 from baths_and_ottoman_registers import KURT_CATALOG, KURT_PAGE, ORDER_DATES, REGISTER_SUMMARY
 from comparative_editions_and_local_records import COURT, COURT_CODE, COURT_PERIOD, SAL1317, SAL1318, TD125, TD397
+from corona_and_ariha_avariz import AVARIZ_FINDING, AVARIZ_NUMBER, AVARIZ_PAGES, BAYRAKTAR, METU_PAGE
 from court_and_place_research import AHKAM, AHKAM_TEXT, GUIDE
 from court_and_rural_history_research import MAD, MAD_CATALOG, MHM_ORDER
 from late_ottoman import TDBB as TDBB_PDF
@@ -227,6 +228,18 @@ nufus_summary["known"] += " " + REGISTER_SUMMARY
 nufus_summary["links"].extend([(KURT_CATALOG, "بطاقة دراسة يلماز قورت"), (KURT_PAGE, "إحالة ص٢٢١ إلى المجمل")])
 nufus_summary["related"].extend([("archive-access.html#A01", "طلب دفتر ٣٧٢٤"), ("archives.html#nfs3727", "سجل المجمل")])
 nufus_summary["refs"] += " S447"
+records.append(record(
+    "A40", "عوارض ولاية حلب سنة ١٨١١ · قضاء أريحا", "١٢٢٦هـ / ١٨١١م", "tahrir", "catalog", "2",
+    "الأرشيف العثماني، إسطنبول، بحسب الإحالة المنشورة", AVARIZ_NUMBER + "؛ " + AVARIZ_PAGES,
+    AVARIZ_FINDING,
+    "قوبل جدول الدراسة بالإحالة المالية. صورة الصفحات وموضع سطر أريحا فيها قيد البحث.",
+    "اطلب صدر الدفتر وص١٤٥–١٤٧ مع عناوين الأعمدة، وعيّن صف أريحا ووحدة القيد قبل مقارنة أعداد العوارض.",
+    [(BOA, "فهرس الأرشيف العثماني"), (METU_PAGE, "صف أريحا في الجدول المنقول"),
+     (BAYRAKTAR + "#page=7", "الإحالة المالية وتفسير خانة العوارض")],
+    "S491 S492", ["G06", "G14", "G15"],
+    [("archives.html#mad2985", "بطاقة دفتر ٢٩٨٥"), ("witnesses.html#W81", "مقارنة دفتر العوارض ووصف ريحا")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
 map_access = next(entry for entry in records if entry["id"] == "A34")
 map_access["known"] += " يعيّن فهرس Maison des Sciences de l’Homme Mondes ورقة معرة النعمان CA281 لعام ١٩٤٥ بمقياس ١:٥٠٬٠٠٠ ولغة عربية."
 map_access["limit"] += " تغطية عين لاروز في CA281 تحتاج إلى معاينة الورقة."

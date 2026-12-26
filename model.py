@@ -1460,3 +1460,26 @@ d["releases"].append(dict(
         "إضافة إطلالة جبل الأربعين المؤرخة في ٢٠١٠ وصور مقارنة العمران في كفر حايا ونحلة وكفرلاتا.",
     ],
 ))
+
+
+from corona_and_ariha_avariz import add_corona_and_ariha_avariz
+
+add_corona_and_ariha_avariz(d)
+version = d["version"] = "3.9.57"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تحديد رقم دفتر عوارض حلب لسنة ١٨١١ ومقابلة صف قضاء أريحا في الجدول المنقول.",
+        "مقابلة صور كتابة جامع كفرلاتا في ٢٠٠٩ و٢٠١٨ وإضافة إحالة إلى شواهد القبور قربه.",
+        "إتاحة لقطتين من أطلس CORONA توثّقان عمران أريحا والقرى المجاورة في ١٩٦٨ و١٩٧٠.",
+        "تعيين رقم جرد ثقل تلّ دينيت وإضافة إعلان مبادرة مجلس أريحا لتنظيم الأرصفة والطرق سنة ٢٠٢٦.",
+    ],
+))
