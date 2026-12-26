@@ -2427,3 +2427,24 @@ d["releases"].append(dict(
         "توثيق نطاق محكمة الصلح في أريحا سنة ١٩٥٣، وإضافة شاهدين على إمدادات المياه في جداريا وكورين.",
     ],
 ))
+
+
+from mufti_early_yearbooks_and_print import add_mufti_early_yearbooks_and_print
+
+add_mufti_early_yearbooks_and_print(d)
+version = d["version"] = "3.9.100"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة قيد هلال أفندي في أربعة أعداد مبكرة من سالنامة حلب ومقابلتها بجدول إفتاء أريحا وإدلب.",
+        "مقابلة أختام عريضة أريحا في بحث أحمد بن مصطفى، وتعيين ترجمة يحيى مفتي أنطاكية.",
+        "تعيين الإحالة إلى تاريخ الفراغ من النفحات الهدائية ومقابلة بيانات تداول طبعتها في ٢٠٢٥.",
+    ],
+))
