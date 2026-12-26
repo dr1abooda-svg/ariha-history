@@ -2815,3 +2815,23 @@ d["releases"].append(dict(
         "مقابلة مقاس التوسعة المعلن على طريق أريحا عبر المسطومة بأخبار الأعمال اللاحقة.",
     ],
 ))
+
+from kerkh_bara_and_mufti_school import add_kerkh_bara_and_mufti_school
+
+add_kerkh_bara_and_mufti_school(d)
+version = d["version"] = "3.9.119"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة مخطط الدفنة ٩٢٦ بنتيجة فحص القيد المجاور في تل الكرخ، وتعيين اختلاف ترتيب حملة بلك على البارة.",
+        "مقابلة دراسة مدارس المعارف بصور قيد محمد نوري، وإضافة قراءة أولية من السطر الحادي والعشرين بمحلة عليم.",
+        "توثيق طول تحويلة المسطومة وعرض التوسعة المعلن داخل البلدة وخارجها.",
+    ],
+))
