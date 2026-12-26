@@ -2298,3 +2298,24 @@ d["releases"].append(dict(
         "مقابلة صيغ التاريخ في ثلاثة أوامر عثمانية وتوثيق تصريح لاحق عن مرحلة صون الرويحة.",
     ],
 ))
+
+
+from mufti_sahyun_ajlun_and_verse import add_mufti_sahyun_ajlun_and_verse
+
+add_mufti_sahyun_ajlun_and_verse(d)
+version = d["version"] = "3.9.94"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة اسم محمد نوري أفندي نائبًا لصهيون في سالنامة ولاية سورية ومقابلته بشهادة الأهدلي وملف المشيخة.",
+        "تعيين قيدَي محمد نوري في نيابة عجلون سنة ١٨٩٠ و١٨٩١ ومقابلة شاغلي الخانة في الأعداد المحيطة.",
+        "توثيق تقريظَي محمد نوري الريحاوي وأحمد مظهر أريحاوي في قلادة النحر، ومقابلة الاسم بقيد قاضي الجسر.",
+    ],
+))
