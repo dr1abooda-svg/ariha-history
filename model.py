@@ -1236,3 +1236,24 @@ d["releases"].append(dict(
         "توثيق مرحلتَي كنيسة سرجيلا، ومقابلة مربعي أريحا وكفرلاتا على خريطة ١٩٤٣، وتوثيق بدء حملة تشجير إدلب من مصيبين.",
     ],
 ))
+
+from soubat_and_archival_witnesses import add_soubat_and_archival_witnesses
+
+add_soubat_and_archival_witnesses(d)
+version = d["version"] = "3.9.46"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    changes=[
+        "تعيين طبعة ٢٠٠٣ الناشرة لحجة وقف المؤيد شيخ في دليل الوصول إلى بند قرية أريحا.",
+        "مقابلة صورتَي قيد باشخانة وقبّان أنطاكية بالتفريغ، وقراءة خانة مدير ريحا في سالنامة ١٣٠٣هـ.",
+        "ربط تأريخ دير سوباط بصورة مبنى المزرعة سنة ١٩٠٥ وبشواهد التوثيق والترميم والأضرار بين ٢٠١٧ و٢٠٢٦.",
+    ],
+))
