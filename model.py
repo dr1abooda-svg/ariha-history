@@ -2256,3 +2256,24 @@ d["releases"].append(dict(
         "حساب فرق الحاصل في حصص معرة العليا وتعيين مرجعي معلتاية ومعيان على شبكة الخريطة التاريخية.",
     ],
 ))
+
+
+from mufti_beylan_and_aleppo import add_mufti_beylan_and_aleppo
+
+add_mufti_beylan_and_aleppo(d)
+version = d["version"] = "3.9.92"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة أربعة أعداد من سالنامة حلب وتعيين قيد نوري أفندي في نيابة بيلان سنة ١٣٠٢هـ.",
+        "توثيق أسرة مصطفى ابن محفوظ وصلاتها بالأزهر وإفتاء إمبابة، ومقابلة بياناته بمصطفى والد محمد نوري.",
+        "قراءة اسم محمد ديب الريحاوي في قائمة تلاميذ هاشم عيسى في حلب، ومقابلته بترجمة المشيخة وشهادة الأهدلي.",
+    ],
+))

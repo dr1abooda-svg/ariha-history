@@ -5,6 +5,7 @@ from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT
 from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
 from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER_TEXT
 from mastuma_inscription_and_service import FARMS, FARMS_TEXT
+from mufti_beylan_and_aleppo import BEYLAN_1300, BEYLAN_1302, BEYLAN_1303, BEYLAN_1305
 from qminas_and_istamak_witnesses import QMINAS_REGISTER, QMINAS_TRANSCRIPT
 from qminas_and_road_witnesses import ROAD_GAZETTE, ROAD_LAW, ROAD_MICROFILM
 from excavation_and_route_witnesses import EFE_REFERENCE, EFE_RIHA
@@ -834,3 +835,19 @@ afis_access = record(
 )
 afis_access["statusDate"] = REVIEW_DATE
 records.append(afis_access)
+
+
+beylan_access = record(
+    "A66", "بيلان · النيابة والإفتاء في أربعة أعداد من سالنامة حلب", "١٣٠٠–١٣٠٥هـ، سنوات النشرات المقابلة",
+    "yearbook", "original", "1", "مكتبة إسام، سلسلة سالنامة ولاية حلب",
+    "D02458؛ أعداد ١٣٠٠، ١٣٠٢، ١٣٠٣، ١٣٠٥هـ؛ ص٧١، ص١٤٩، ص١٥٠، ص١٥٠ على التوالي",
+    "تظهر خانتا النيابة والإفتاء في صور الأعداد. ويسمي عدد ١٣٠٢هـ نوري أفندي نائبًا.",
+    "الاسم مختصر في السالنامة. يحدّد أصل ورقة التولية أو المباشرة اسم النائب الكامل.",
+    "ابدأ بصورة العدد ١٣٠٢هـ ثم قابل خانتَي النيابة والإفتاء في بقية الأعداد. ابحث عن أمر التعيين أو سجل المباشرة ببيلان، وقابله بملف الأحوال ١٢٨/٩.",
+    [(BEYLAN_1300, "سنة ١٣٠٠هـ · ص٧١"), (BEYLAN_1302, "سنة ١٣٠٢هـ · ص١٤٩"),
+     (BEYLAN_1303, "سنة ١٣٠٣هـ · ص١٥٠"), (BEYLAN_1305, "سنة ١٣٠٥هـ · ص١٥٠")],
+    "S740 S741 S742 S743 S189 S698", ["G05", "G06"],
+    [("family-mufti.html#mufti-beylan", "قيد بيلان في ملف الأسرة"), ("witnesses.html#W161", "مقابلة الأعداد والمصادر")],
+)
+beylan_access["statusDate"] = REVIEW_DATE
+records.append(beylan_access)
