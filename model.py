@@ -2755,3 +2755,23 @@ d["releases"].append(dict(
         "تعيين اسم نعمة الله الريحاوي في خلاصة وقفيات حلب ومقابلة تقريري بعودا ومواعيد العمل على جسر القساطل.",
     ],
 ))
+
+from waqf_catalogues_and_rouj import add_waqf_catalogues_and_rouj
+
+add_waqf_catalogues_and_rouj(d)
+version = d["version"] = "3.9.116"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة أعداد عينات عين الكرخ وروايتي حملة سنة ١٠٩٨ في البارة، وإضافة قراءتين من محلة عليم.",
+        "تحديد طريق طلب مجموعة وقفيات المدرسة الرضائية وكتاب قضايا أوقافها في الانتداب.",
+        "توثيق بدء تأهيل محطة البالعة ومقابلته بإعلان التشغيل ونطاقات الري في سهل الروج.",
+    ],
+))
