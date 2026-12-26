@@ -2594,3 +2594,24 @@ d["releases"].append(dict(
         "تتبّع مؤلفات محمد بن سليمان الريحاوي وإجازاته في الأزهر وإحالاتها في مصر وإسطنبول وكيوتو والموصل.",
     ],
 ))
+
+
+from mastuma_korykos_and_survey import add_mastuma_korykos_and_survey
+
+add_mastuma_korykos_and_survey(d)
+version = d["version"] = "3.9.108"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين تجمعات أثقال النول في تل المسطومة وصفحات نقشَي كوريكوس وموضع النقش ٥٦٣ في مخطط المدافن.",
+        "مقابلة رسم بسرفوث في مختصر ابن منظور، وإضافة قراءتين أوليتين من السطر السادس لمحلة عليم.",
+        "توثيق مصدر ورقة حلب–حمص وسلاسل خرائط سورية، وإضافة إعلان تأهيل المياه والصرف في سبع قرى من منطقة أريحا.",
+    ],
+))
