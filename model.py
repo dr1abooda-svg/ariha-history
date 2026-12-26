@@ -1237,7 +1237,7 @@ d["releases"].append(dict(
     ],
 ))
 
-from soubat_and_archival_witnesses import add_soubat_and_archival_witnesses
+from soubat_and_archival_witnesses import add_soubat_and_archival_witnesses, add_waqf_edition_check
 
 add_soubat_and_archival_witnesses(d)
 version = d["version"] = "3.9.46"
@@ -1252,8 +1252,24 @@ d["releases"].append(dict(
     lateRecords=len(d["lateRecords"]),
     latePeople=len(d["latePeople"]),
     changes=[
-        "تعيين طبعة ٢٠٠٣ الناشرة لحجة وقف المؤيد شيخ في دليل الوصول إلى بند قرية أريحا.",
+        "تعيين البطاقة الببليوغرافية لطبعة ٢٠٠٣ لحجة وقف المؤيد شيخ في دليل الوصول.",
         "مقابلة صورتَي قيد باشخانة وقبّان أنطاكية بالتفريغ، وقراءة خانة مدير ريحا في سالنامة ١٣٠٣هـ.",
         "ربط تأريخ دير سوباط بصورة مبنى المزرعة سنة ١٩٠٥ وبشواهد التوثيق والترميم والأضرار بين ٢٠١٧ و٢٠٢٦.",
+    ],
+))
+
+add_waqf_edition_check(d)
+version = d["version"] = "3.9.47"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "مقابلة طبعة ٢٠٠٣ لحجة المؤيد شيخ وتوثيق موضع حذف أسطر أوقاف الشام التي تضم بند أريحا.",
+        "ربط صفحة النص والهامش المنشورَين ببطاقة الوصول وتصويب موضع طلب صورة بند أريحا.",
     ],
 ))

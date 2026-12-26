@@ -11,7 +11,7 @@ from facsimile_research import TD397_IMAGE
 from heritage_survey_and_waqf import DEPUTY, MUBARAK_SCAN, SAL1299_IDLIB, WAQF as MUBARAK_FINDING
 from water_landmarks_and_yearbooks import SAL1302_IDLIB, SAL1305_ARIHA, SAL1305_IDLIB
 from waqf_index_and_village_rows import AMIN_ENTRY, SAL1300_IDLIB, WAQF_CATALOGUE
-from soubat_and_archival_witnesses import EDITION as WAQF_EDITION_FINDING, WAQF_EDITION
+from soubat_and_archival_witnesses import WAQF_EDITION, WAQF_NOTE, WAQF_OMISSION, WAQF_TEXT
 from dating_research import AVARIZ, TD397_TEXT
 from inscription_research import SAL1284, SAL1285, SAL1290
 from kafr_lata_names_and_fiscal_terms import MAP_IDLIB as IDLIB_SHEET, MAP_LARUZ, NUFUS, POPULATION
@@ -235,10 +235,13 @@ waqf_access["links"].append((SUYUTI, "شرط فائض الوقف في سؤال �
 waqf_access["known"] += " " + MUBARAK_FINDING
 waqf_access["links"].append((MUBARAK_SCAN, "ملخّص الخطط التوفيقية، ج٥ ص١٢٥–١٢٨"))
 waqf_access["refs"] += " S378"
-waqf_access["known"] += " " + WAQF_EDITION_FINDING
-waqf_access["request"] += " راجع القسم الثاني من طبعة فهمي عبد العليم (٢٠٠٣) وعيّن صفحة بند أريحا قبل مقابلة الرسم والحدود بالأصل."
-waqf_access["links"].append((WAQF_EDITION, "مكتبة الإسكندرية، بطاقة طبعة الحجة الكاملة سنة ٢٠٠٣"))
-waqf_access["refs"] += " S415"
+waqf_access["known"] += " " + WAQF_OMISSION
+waqf_access["links"].extend([
+    (WAQF_EDITION, "مكتبة الإسكندرية، البطاقة الببليوغرافية للطبعة"),
+    (WAQF_TEXT, "طبعة ٢٠٠٣، ص١٣٦ · موضع الانتقال من ٣٤٤ إلى ٤٨١"),
+    (WAQF_NOTE, "طبعة ٢٠٠٣، ص٢٤٦ · التعليق على أسطر أوقاف الشام"),
+])
+waqf_access["refs"] += " S415 S421"
 waqf_access["statusDate"] = "2026-12-26"
 nur_access=next(entry for entry in records if entry["id"]=="A22")
 nur_access["known"] += " وتقيد مكتبة الملّة نسختَي علي أميري عربي ١١٥٢ و١١٦٠ من طبعة ١٣٠٦هـ."
