@@ -3,17 +3,21 @@
 from facsimile_research import TD397_IMAGE
 
 
-# Row centres on a 180 dpi render of each undivided PDF page.
+# Row centres on renders of each undivided PDF page.
 # Irregular side entries and the figures below each neighbourhood are outside this index.
 FOLIOS = [
-    (535, 151, "اليسار", "محلة عليم", 2346,
+    (535, 151, "اليسار", "محلة عليم", "L17", 2346,
      [535, 610, 677, 744, 812, 880, 947, 1015, 1081, 1150, 1218, 1287,
       1355, 1422, 1490, 1558, 1629, 1697, 1768, 1831, 1897, 1970, 2031]),
-    (536, 150, "اليمين", "المحلة الثانية", 2351,
+    (536, 150, "اليمين", "المحلة الثانية", "L18", 2351,
      [416, 480, 543, 609, 675, 743, 812, 879, 948, 1015, 1080, 1148, 1213,
       1284, 1354, 1419, 1488, 1557, 1621, 1688, 1755, 1822, 1890, 1958, 2017]),
-    (537, 150, "اليسار", "تتمة المحلة الثانية", 2351,
+    (537, 150, "اليسار", "تتمة المحلة الثانية", "L18", 2351,
      [350, 421, 495, 559, 625, 693, 756]),
+    (575, 132, "اليسار", "قيد معربليت", "L04", 2959,
+     [505, 586, 673, 758, 843, 928, 1014, 1103, 1191, 1273]),
+    (576, 131, "اليمين", "قيد كفرلاتا", "L03", 2957,
+     [1280, 1361, 1443, 1530, 1614, 1698, 1788]),
 ]
 
 SAMPLE_NOTE = "اقتُصر على رسم الاسم في الصورة."
@@ -21,10 +25,10 @@ SAMPLE_NOTE = "اقتُصر على رسم الاسم في الصورة."
 
 def add_register_positions(data):
     data["registerRows"] = [
-        dict(id=f"A{page}-L{row:02}", page=page, pdfPage=pdf_page, side=side, quarter=quarter,
+        dict(id=f"A{page}-L{row:02}", page=page, pdfPage=pdf_page, side=side, quarter=quarter, place=place,
              row=row, height=round(center * 100 / image_height, 1),
              url=f"{TD397_IMAGE}#page={pdf_page}")
-        for page, pdf_page, side, quarter, image_height, centers in FOLIOS
+        for page, pdf_page, side, quarter, place, image_height, centers in FOLIOS
         for row, center in enumerate(centers, 1)
     ]
     data["registerSamples"] = [
@@ -82,6 +86,20 @@ def add_register_positions(data):
              candidate="", note=SAMPLE_NOTE),
         dict(id="AR27", row="A537-L04", column="الموضع السابع من اليمين", reading="علي",
              candidate="", note=SAMPLE_NOTE),
+        dict(id="AR28", row="A575-L01", column="الموضع الرابع من اليمين", reading="يوسف",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR29", row="A575-L03", column="الموضع السادس من اليمين", reading="علي",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR30", row="A575-L04", column="الموضع السادس من اليمين", reading="إبراهيم",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR31", row="A576-L01", column="الموضع الخامس من اليمين", reading="محمد",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR32", row="A576-L01", column="الموضع السابع من اليمين", reading="داود",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR33", row="A576-L03", column="الموضع الرابع من اليمين", reading="خالد",
+             candidate="", note=SAMPLE_NOTE),
+        dict(id="AR34", row="A576-L03", column="الموضع السادس من اليمين", reading="يوسف",
+             candidate="", note=SAMPLE_NOTE),
     ]
     data["claims"].append([
         "C91", "الأسماء والدفاتر", "٩٤٣هـ / ١٥٣٦م",
@@ -110,7 +128,7 @@ def render_register_positions(ctx):
         ])
     content = notice(
         "طريقة الاستشهاد بالسطر",
-        "تبدأ الأسطر من أعلى كل صفحة مطبوعة. يُعَدّ موضع الكتابة داخل السطر من اليمين، "
+        "يبدأ ترقيم الأسطر من أول سطر في القيد المعنون في الصفحة. يُعَدّ موضع الكتابة داخل السطر من اليمين، "
         "ويُقاس ارتفاعه من أعلى صفحة الملف المصوّرة كاملة. يبقى باب الآباء والصفات والقراءة المستقلة مفتوحًا. "
         + refs("S03 S01"),
     )
@@ -121,7 +139,7 @@ def render_register_positions(ctx):
         + " " + link("td397-readings.csv", "تنزيل القراءات الأولية CSV", "button") + "</div>"
     )
 
-    for page, pdf, side, quarter, _, centers in FOLIOS:
+    for page, pdf, side, quarter, _, _, centers in FOLIOS:
         page_rows = [
             [f'<strong id="{escape(row["id"])}">{escape(row["row"])}</strong>',
              escape(f'{row["height"]:.1f}٪')]
@@ -130,7 +148,7 @@ def render_register_positions(ctx):
         content += (
             f'<details><summary>{escape(quarter)} · ص{page} · {len(centers)} سطرًا</summary>'
             + '<p>' + ext(f"{TD397_IMAGE}#page={pdf}", f"فتح صورة ص{page} لدى الحافظ") + '</p>'
-            + table(["السطر من أعلى", "الارتفاع التقريبي"], page_rows,
+            + table(["السطر من بدء القيد", "الارتفاع التقريبي"], page_rows,
                     f"ص{page}، النصف {side} من صفحة الملف {pdf}")
             + "</details>"
         )

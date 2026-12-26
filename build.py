@@ -329,9 +329,11 @@ for t in d['timeline']:rec('timeline',t['id'],t['title'],t['period']+' · '+d['l
 for p in d['latePeople']:rec('latepeople',p['id'],p['name'],p['period']+' · '+p['role']+' · '+p['scope'],'late-ottoman.html#'+p['id'],' '.join(p.values()))
 for r in d['lateRecords']:rec('laterecords',r['id'],r['title'],r['period']+' · '+d['lateStates'][r['state']],'late-ottoman.html#'+r['id'],' '.join(r.values()))
 for r in d['evidence']:rec('evidence',r['id'],r['title'],r['period']+' · '+d['evidenceStates'][r['state']],'evidence.html#'+r['id'],' '.join(r.values()))
+register_row_index={row['id']:row for row in d['registerRows']}
 for sample in d['registerSamples']:
- rec('evidence',sample['id'],sample['reading'],'قراءة أولية · تحرير ١٥٣٦ · '+sample['row'],
-     'td397.html#'+sample['id'],' '.join(sample.values()))
+ row=register_row_index[sample['row']]
+ rec('evidence',sample['id'],sample['reading'],'قراءة أولية · '+row['quarter']+' · '+sample['row'],
+     'td397.html#'+sample['id'],' '.join([*sample.values(),row['quarter'],'تحرير ١٥٣٦']))
 for r in d['urbanSurvey']:
  rec('evidence',r['id'],r['name'],'معالم البلدة القديمة · مسح ٢٠٢٢','evidence.html#'+r['id'],
      ' '.join((r['name'],r['kind'],r['note'],'أريحا S142')))
@@ -372,9 +374,8 @@ with open('td397-rows.csv','w',encoding='utf-8-sig',newline='') as f:
 with open('td397-readings.csv','w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,lineterminator='\n')
  w.writerow(['المعرّف','القراءة الأولية','معرّف السطر','صفحة الأصل','السطر من أعلى','الموضع في السطر','بند القائمة','ملاحظة','رابط صورة الحافظ','الإصدار'])
- rows_by_id={row['id']:row for row in d['registerRows']}
  for sample in d['registerSamples']:
-  row=rows_by_id[sample['row']]
+  row=register_row_index[sample['row']]
   w.writerow([sample['id'],sample['reading'],row['id'],row['page'],row['row'],sample['column'],sample['candidate'],sample['note'],row['url'],version])
 # Public research export; null-geometry records remain only in the directory.
 geo={'type':'FeatureCollection','features':[{'type':'Feature','geometry':{'type':'Point','coordinates':[p['lon'],p['lat']]},'properties':{k:v for k,v in p.items() if k not in ('lat','lon')}} for p in d['places'] if p['lat'] is not None]}

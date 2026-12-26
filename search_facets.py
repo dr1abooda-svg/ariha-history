@@ -3,7 +3,8 @@
 
 def search_metadata(data, records):
     events = data["timeline"]
-    register_samples = {sample["id"] for sample in data["registerSamples"]}
+    register_rows = {row["id"]: row for row in data["registerRows"]}
+    register_samples = {sample["id"]: register_rows[sample["row"]] for sample in data["registerSamples"]}
     objects = {
         "places": {item["id"]: item for item in data["places"]},
         "timeline": {item["id"]: item for item in events},
@@ -50,7 +51,12 @@ def search_metadata(data, records):
             eras = ["late"]
             level = {"original": "verified", "published": "verified", "text": "indirect",
                      "secondary": "indirect", "catalog": "missing"}.get(item["state"], "")
-        elif category == "names" or ident in register_samples:
+        elif ident in register_samples:
+            place = register_samples[ident]["place"]
+            # The town-level filter includes both historical quarters.
+            places = ["L01", place] if place in ("L17", "L18") else [place]
+            eras, level = ["early"], "pending"
+        elif category == "names":
             eras, places = ["early"], ["L01"]
             level = "verified" if hit.get("reviewed") else "pending"
         elif category in ("settlements",):

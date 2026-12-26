@@ -10,6 +10,7 @@ from late_ottoman import TDBB as TDBB_PDF
 from facsimile_research import TD397_IMAGE
 from heritage_survey_and_waqf import DEPUTY, MUBARAK_SCAN, SAL1299_IDLIB, WAQF as MUBARAK_FINDING
 from water_landmarks_and_yearbooks import SAL1302_IDLIB, SAL1305_ARIHA, SAL1305_IDLIB
+from waqf_index_and_village_rows import AMIN_ENTRY, SAL1300_IDLIB, WAQF_CATALOGUE
 from dating_research import AVARIZ, TD397_TEXT
 from inscription_research import SAL1284, SAL1285, SAL1290
 from kafr_lata_names_and_fiscal_terms import MAP_IDLIB as IDLIB_SHEET, MAP_LARUZ, NUFUS, POPULATION
@@ -133,8 +134,10 @@ yearbook_access["links"].append((SAL1299_IDLIB, "١٢٩٩هـ · نائب قضا
 yearbook_access["refs"] += " S383"
 yearbook_access["related"].append(("late-ottoman.html#R62", "قيد النائب من صورة سالنامة ١٢٩٩هـ"))
 yearbook_access["known"] += " قُرئ اسم مدير أريحا في ١٣٠٢هـ وقيد إفتاء إدلب في ١٣٠٥هـ. وفي ذيل قيد ١٣٠٥هـ ظهر الرسم المرجّح «حسن تحسين أفندي» في خانة المدير، وورد مختار أفندي مديرًا في ١٣٠٦هـ."
-yearbook_access["refs"] += " S388 S389 S396 S401"
+yearbook_access["known"] += " وسُمّي يحيى أفندي مديرًا لريحا في ص٦٩ من سالنامة ١٣٠٠هـ."
+yearbook_access["refs"] += " S388 S389 S396 S401 S411"
 yearbook_access["links"].extend([
+    (SAL1300_IDLIB, "١٣٠٠هـ · مدير ريحا وقضاء إدلب"),
     (SAL1302_IDLIB, "١٣٠٢هـ · مدير أريحا"),
     (SAL1305_IDLIB, "١٣٠٥هـ · إفتاء إدلب"),
     (SAL1305_ARIHA, "١٣٠٥هـ · خانة مدير أريحا"),
@@ -217,6 +220,13 @@ mufti_access["known"] += " وتسمّي سالنامة ١٣٠٦هـ محمد ط�
 mufti_access["related"].append(("late-ottoman.html#R49", "السالنامة التي تسمّي مفتي إدلب"))
 mufti_access["refs"] += " S306"
 waqf_access = next(entry for entry in records if entry["id"] == "A15")
+waqf_access["known"] += " " + WAQF_CATALOGUE
+waqf_access["request"] = waqf_access["request"].replace(
+    "قابل المدخل ٣٥٢ في طبعة ١٩٨١، واسأل عن رقم الحفظ الجاري للحجة ٩٣٨ قديم.",
+    "عيّن رقم الحفظ الجاري للحجة ٩٣٨ قديم وللنسخة الخطية المؤرخة في ٨ تموز ١٩٠٩.",
+)
+waqf_access["links"].append((AMIN_ENTRY, "ص٩٦ · صورة مدخل ٣٥٢ وهامشه"))
+waqf_access["refs"] += " S408"
 waqf_access["refs"] += " S258"
 waqf_access["related"].append(("archive-access.html#A26", "رقم دفتر الأوقاف لدى الحافظ"))
 waqf_access["refs"] += " S289"

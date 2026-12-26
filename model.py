@@ -1214,3 +1214,25 @@ d["releases"].append(dict(
         "مقابلة توثيق سرجيلا المصوّر سنة ٢٠٢٠ بتقرير الصون عن ٢٠٢٥ ونتائج مشروع جبل الزاوية.",
     ],
 ))
+
+from waqf_index_and_village_rows import add_waqf_index_and_village_rows
+
+add_waqf_index_and_village_rows(d)
+version = d["version"] = "3.9.45"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    changes=[
+        "قراءة مدخل حجة وقف المؤيد في فهرست وثائق القاهرة، وتعيين ذكر النسخة الخطية المؤرخة في ١٩٠٩.",
+        "فهرسة أسطر معربليت وكفرلاتا في تحرير ٣٩٧ وإضافة سبع قراءات أولية قابلة للبحث بحسب القرية.",
+        "قراءة اسم يحيى أفندي مديرًا لريحا في سالنامة حلب ١٣٠٠هـ وتعيين النائب والمفتي في قضاء إدلب.",
+        "توثيق مرحلتَي كنيسة سرجيلا، ومقابلة مربعي أريحا وكفرلاتا على خريطة ١٩٤٣، وتوثيق بدء حملة تشجير إدلب من مصيبين.",
+    ],
+))
