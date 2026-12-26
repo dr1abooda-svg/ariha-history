@@ -2172,3 +2172,24 @@ d["releases"].append(dict(
         "توثيق تاريخ الجاهزية الفنية وإعادة فتح محور اللاذقية–أريحا عند جسر القساطل.",
     ],
 ))
+
+
+from mufti_ahdali_research import add_mufti_ahdali_research
+
+add_mufti_ahdali_research(d)
+version = d["version"] = "3.9.88"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة طبعة القول الأعدل المصوّرة وتوثيق أبوة محمد ديب لمظهر ومقابلة مسار صهيون وإدلب.",
+        "تعيين نسخ شرح عبد الرحمن العاري في برلين والأزهر والرياض وحلب ومقابلة صلات بيت العاري وذيب.",
+        "ضبط اسم مفتي حلب أحمد الزويتيني وقراءة اسم محمد نوري آل المفتي الأريحاوي على غلاف طبعة النفحات سنة ٢٠٢٥.",
+    ],
+))

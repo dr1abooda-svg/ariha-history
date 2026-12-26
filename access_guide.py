@@ -48,6 +48,7 @@ from maps_and_administration_sources import add_access_cards
 from nuri_and_ariha_appointments import (
     APPOINTMENT_CODES, DIRECTORS_PERIOD, EFE_PAGE, NURI_FACSIMILE, NUR_IMAGES, NUR_LOCATOR, URKMEZ,
 )
+from mufti_ahdali_research import AARI_COPIES, AHDALI_ITEM, AHDALI_SAHYUN, AHDALI_STUDENTS, AHDALI_VARIANT, JUNDI_PDF
 from mufti_family_collation import FURQAN_ISTANBUL
 from mufti_family_dossier import FURQAN_CATALOGUE, FURQAN_EXCERPT, MECLIS_1767, MECLIS_EDITION
 from jarade_avariz_and_road import GUNDUZ
@@ -740,3 +741,34 @@ def export():
   w=csv.writer(f,lineterminator='\n')
   w.writerow(['معرف','العنوان','الفترة','نوع المادة','حالة الوصول','الأولوية','الحافظ / المسار','رقم الحفظ','المعروف','القيد','الطلب','الروابط','المصادر','الفجوات','تاريخ التحديث'])
   for r in records:w.writerow([r['id'],r['title'],r['period'],types[r['kind']],states[r['state']],priorities[r['priority']],r['holder'],r['code'],r['known'],r['limit'],r['request'],' | '.join(l+': '+u for u,l in r['links']),r['refs'],' '.join(r['gaps']),r.get('statusDate','2026-12-25' if r['id'] in ('A01','A02','A04','A05','A08','A11','A12','A14','A15','A16','A17','A18','A19','A20','A21','A22','A23','A24','A30','A31','A32','A33','A34','A35') else '2026-12-23')])
+
+
+records.extend([
+    record(
+        "A61", "القول الأعدل · شهادة الأهدلي عن محمد ديب ومظهر", "١٣٥٩هـ / ١٩٤٠م، سنة الطبعة الأولى",
+        "education", "original", "1", "أرشيف الإنترنت؛ فهرس الجامعة المستنصرية",
+        "مطبعة الشرق بحمص، ص٧٨ و٨٢ و٩٥؛ الملف ص١٤٢ و١٤٨ و١٦٣",
+        "تصرح الصفحات بأبوة محمد ديب الريحاوي لمظهر، وتصف مساره من القضاء في صهيون إلى إفتاء إدلب.",
+        "تختلف صيغة الاسم في ص٨٢ عن ص٧٨. تحتاج صلته باسم محمد نوري وضبط الاسم الأول لمظهر إلى قيد كامل.",
+        "ابدأ بصور الصفحات الثلاث. قابل صيغة كل اسم مع أوامر التعيين ومراسلات محاكم صهيون والجسر والمعرة.",
+        [(AHDALI_ITEM, "بيانات النسخة العامة"), (AHDALI_SAHYUN, "ص٧٨ · صهيون وإدلب"),
+         (AHDALI_VARIANT, "ص٨٢ · محمد أديب"), (AHDALI_STUDENTS, "ص٩٥ · مظهر ووالده"),
+         ("https://uomustansiriyah.edu.iq/books/84113.html", "فهرس المستنصرية")],
+        "S710 S20 S189 S654 S697", ["G05", "G06"],
+        [("family-mufti.html#mufti-ahdali", "قراءة شهادة الأهدلي"), ("witnesses.html#W150", "مقابلة الشواهد")],
+    ),
+    record(
+        "A62", "شرح الدرة الدرية لعبد الرحمن العاري · النسخ الخطية", "١١١٤–١١٤٣هـ، تواريخ النسخ الموصوفة",
+        "manuscript", "original", "2", "مكتبة الدولة ببرلين والأزهر وجامعة الإمام وأوقاف حلب",
+        "برلين ٦٤٩٧؛ الأزهر ١٠١٣ و٨٢٩٠؛ جامعة الإمام ٣٤٩٤/خ؛ أوقاف حلب ١٦٣٢٧",
+        AARI_COPIES,
+        "تضم المجلة صور أوراق مختارة من ثلاث نسخ. نسخة حلب موصوفة في الدراسة.",
+        "قابل خاتمتي برلين والأزهر وقيود التملك، ثم اطلب صورة نسخة حلب إن أُتيح الوصول إليها.",
+        [(JUNDI_PDF + "#page=59", "وصف النسخ"), (JUNDI_PDF + "#page=65", "خاتمة نسخة برلين"),
+         (JUNDI_PDF + "#page=69", "خاتمة نسخة الأزهر")],
+        "S711 S174 S181", ["G05"],
+        [("family-mufti.html#mufti-aari-manuscripts", "بيت العاري وذيب الأريحاوي")],
+    ),
+])
+for access_record in records[-2:]:
+    access_record["statusDate"] = REVIEW_DATE
