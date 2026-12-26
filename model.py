@@ -1392,3 +1392,24 @@ d["releases"].append(dict(
         "مقابلة مسقطَي حمّام البارة، وإضافة صورتين لدير سوباط من ١٩٩٦ وتوثيق أعمال الصون المحلية.",
     ],
 ))
+
+
+from waqf_copies_and_kafr_lata import add_waqf_copies_and_kafr_lata
+
+add_waqf_copies_and_kafr_lata(d)
+version = d["version"] = "3.9.54"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    places=len(d["places"]),
+    timelineEvents=len(d["timeline"]),
+    changes=[
+        "تعيين ثلاثة أرقام لحفظ نسخ موازية من دفتر أوقاف حلب ٥٥٦ وتحديث طريقة طلب أوراق أريحا.",
+        "إضافة بطاقة عين كفرلاتا ذات القبّة، وتوثيق صفتها مقابل نبع شرقي آخر، وربط الشاهدين بقراءة النقش.",
+        "مقابلة وصف جامع كفرلاثا في النص الجغرافي بلوحة عمارته، وإضافة صور منشورة سنة ٢٠٢٤ لعمران أريحا السكني.",
+    ],
+))

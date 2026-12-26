@@ -36,6 +36,7 @@ from source_collations_and_scans import HARRAN, HARRAN_FINDING
 from tomb_and_local_register_readings import GAZETTE_CATALOG, GAZETTE_FILE, SCHOOL
 from urban_survey_and_talat import TALAT, TALAT_CODE, TALAT_HOLDER, TALAT_POST, TALAT_TITLE
 from waqf_and_site_layers import LOISEAU_WAQF
+from waqf_copies_and_kafr_lata import CAKAR_PAGE, COPIES, COPY_CODES, REGISTER_INDEX
 from waterworks_and_court_research import DAGTEKIN, KABACIK, KABACIK_PDF
 from yearbook_evidence import SAL1314, SAL1326
 from yearbook_series_and_survey_records import REVIEW_DATE, SAL1322, SAL1323, SAL1324
@@ -278,6 +279,19 @@ waqf_access["links"].append((AMIN_ENTRY, "ص٩٦ · صورة مدخل ٣٥٢ و�
 waqf_access["refs"] += " S408"
 waqf_access["refs"] += " S258"
 waqf_access["related"].append(("archive-access.html#A26", "رقم دفتر الأوقاف لدى الحافظ"))
+waqf_register_access = next(entry for entry in records if entry["id"] == "A26")
+waqf_register_access["holder"] += "؛ الأرشيف العثماني، إسطنبول"
+waqf_register_access["code"] += "؛ " + COPY_CODES
+waqf_register_access["known"] += " " + COPIES
+waqf_register_access["request"] += (
+    " اطلب فهارس النسخ الموازية بأرقامها الجديدة، وعيّن موضع قضاء سرمين وريحا ومدخل ريحا في كل نسخة "
+    "قبل طلب الصور. قابل الأوراق بحسب عناوين القيود ومضمونها."
+)
+waqf_register_access["links"].extend([
+    (CAKAR_PAGE, "دراسة تشاكار، ص٢١٨ · ثلاثة أرقام حفظ"),
+    (REGISTER_INDEX, "نقل الوصف الفهرسي للنظير الرقمي"),
+])
+waqf_register_access["refs"] += " S465 S466"
 waqf_access["refs"] += " S289"
 waqf_access["links"].append((SUYUTI, "شرط فائض الوقف في سؤال السيوطي"))
 waqf_access["known"] += " " + MUBARAK_FINDING
