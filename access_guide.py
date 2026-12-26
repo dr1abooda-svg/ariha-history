@@ -1416,6 +1416,7 @@ records.append(record(
 records[-1]["statusDate"] = REVIEW_DATE
 
 from serjilla_kafartab_and_school_archives import NANTES, YALE, YALE_COLLECTION
+from serjilla_yaqubi_and_mufti_books import BURHANI_FILE, BURHANI_NOTICE, SARKIS_AUTHOR, SARKIS_NOTE
 
 records.append(record(
     "A101", "ييل ونانت · الجريدة الرسمية لسنة ١٩٣٧", "١٩٣٧م، سنة العدد المطلوب",
@@ -1427,5 +1428,19 @@ records.append(record(
     [(YALE, "بيان طلب مواد مجموعة ييل"), (YALE_COLLECTION, "تعريف مجموعة الجريدة لدى ييل"), (NANTES, "فهرس دليل التشريعات في نانت")],
     "S953 S954 S309 S307", ["G06", "G15"],
     [("archive-access.html#A32", "قيد الملف لدى الأرشيف العسكري"), ("witnesses.html#W280", "مقارنة الفهارس وإعادة النشر")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+
+records.append(record(
+    "A102", "الحكم البرهاني · صورة أصل الطبعة", "١٣١٣هـ / ١٨٩٥–١٨٩٦م، سنة الطبع في المعجم",
+    "education", "catalog", "1", "المطبعة العمومية؛ وصف نسخة رقمية من تكية حسيب",
+    "معجم المطبوعات العربية والمعرّبة ص١٦٩٧ وص١٢٥٣؛ المنشوران ٣٣٧٥ و٣٣٧٦",
+    "يعيّن مدخل سركيس عنوان الكتاب والمطبعة وسنة الطبع، ويسرد المنشور المعاصر اسم النسخة ومصدرها.",
+    "قُرئت صورتا المعجم ووصف المنشور. ما زالت صفحة عنوان الكتاب ومقدمته وخاتمته قيد الطلب.",
+    "اطلب صور الغلاف وصفحة العنوان والمقدمة والخاتمة. افحص ختم النسخة وأي عبارة تذكر اسم الأب أو النسبة البلدية أو الوظيفة.",
+    [(SARKIS_AUTHOR, "مدخل المؤلف عند سركيس"), (SARKIS_NOTE, "الحاشية في ترجمة الطويراني"),
+     (BURHANI_NOTICE, "وصف النسخة"), (BURHANI_FILE, "منشور ملف النسخة")],
+    "S960 S961 S720 S20", ["G05"],
+    [("witnesses.html#W285", "مقابلة رسم اسم المؤلف"), ("witnesses.html#W155", "اسم مظهر في أدلة القاضي")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE

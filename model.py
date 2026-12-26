@@ -2875,3 +2875,23 @@ d["releases"].append(dict(
         "إضافة مسار طلب عدد الجريدة الرسمية لسنة ١٩٣٧ وتوثيق قوائم مدارس أريحا في تقارير ٢٠٢٦.",
     ],
 ))
+
+from serjilla_yaqubi_and_mufti_books import add_serjilla_yaqubi_and_mufti_books
+
+add_serjilla_yaqubi_and_mufti_books(d)
+version = d["version"] = "3.9.122"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة رسم مؤلف الحكم البرهاني في أصل معجم سركيس، وضبط سلسلة النقل التي تحيل إلى تعطير النادي.",
+        "تعيين البارة وكفرطاب في صورة اليعقوبي، ومقابلة معاصر سرجيلا بموضع كشف حملة ١٩٩٢.",
+        "إضافة قراءة من المحلة الثانية وتوثيق شواهد انتقال كرز أريحا إلى أسواق المنطقة.",
+    ],
+))
