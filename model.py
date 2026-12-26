@@ -1646,3 +1646,27 @@ d["releases"].append(dict(
         "تمييز قيدَي دير سنبل في دليل ١٩٤٥ بمربعي لامبرت وإضافة تقييم صون البارة في ٢٠٢٦.",
     ],
 ))
+
+
+from paintings_memoirs_and_census_access import add_paintings_memoirs_and_census_access
+
+add_paintings_memoirs_and_census_access(d)
+version = d["version"] = "3.9.65"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة تاريخ مدفن ليبانيوس بوصف الطلاء الأحمر وتعيين رسم كسرة الباب البازلتي المجاور.",
+        "الرجوع إلى عبارتي رَيّ ودوسو في خلاف موضع بسرفوث ومقابلتهما بنص ابن العديم ووثيقة الإسبتارية.",
+        "توثيق زيارة سعيد باشا لمغارة الأربعين وتعيين قائمتي إدلب وإحالة خريطة الولاية في تقرير الخانات.",
+        "تعيين مجلد إدلب وبكرته في تعداد ١٩٦٠ وإضافة بطاقة وصول مفصّلة.",
+        "توثيق حملة سرجيلا تتنفس ومشاركة أهالي أريحا والبارة في حزيران ٢٠٢٦.",
+    ],
+))

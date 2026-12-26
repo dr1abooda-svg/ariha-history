@@ -32,6 +32,7 @@ from nuri_and_ariha_appointments import (
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
 from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILDIRIM_CATALOG
 from objects_maps_and_appointments import EFE, HAMA_MAP, MAP_IDLIB, MAP_INDEX, MAP_MAARRET
+from paintings_memoirs_and_census_access import CENSUS_INDEX, CENSUS_LIBRARY, CENSUS_PRINT, CEVDET_LETTER, MEMOIR_CATALOG
 from parallel_registers_and_heritage import ABBREVIATED_LOCATORS, KAZCI, KKA3, KKA3_CODE, SUMMARY_279, SUMMARY_422, SUMMARY_PERIOD, TKGM_FOLIOS
 from place_research import WAQF
 from register_names_and_conservation import SAL1306_ARIHA
@@ -278,6 +279,28 @@ records.append(record(
     "S527 S508 S518", ["G15"],
     [("map.html#ariha-1952-2004", "مقابلة دليل ١٩٥٢ وتعداد ٢٠٠٤"),
      ("witnesses.html#W92", "تعداد ١٩٧٠ المنشور")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+records.append(record(
+    "A44", "تعداد سكان محافظة إدلب لعام ١٩٦٠", "١٩٦٠م، سنة التعداد", "population", "catalog", "2",
+    "فهرس International Population Census Publications، ومجموعة الميكروفيلم في مكتبة ستوكس ببرنستون",
+    "المجلد ١٠؛ البند 1960.7؛ البكرة ١؛ ٢٨١ صفحة",
+    "تسمي بطاقة الطبعة إدلب في المجلد العاشر. ويحدد فهرس الميكروفيلم رقم البند وحجم المجلد والبكرة.",
+    "أرقام السكان وتبعية القرى في أريحا تحتاج إلى صور الجداول الأصلية.",
+    "اعثر على الجزء العاشر في الطبعة أو على البند 1960.7 في البكرة السورية الأولى. افحص الفهرس ثم صفحات أريحا وإحسم ومحمبل وعناوين وحدات العد.",
+    [(CENSUS_INDEX, "فهرس الميكروفيلم · ص٣٢٥"), (CENSUS_PRINT, "بطاقة الطبعة · المجلد العاشر"),
+     (CENSUS_LIBRARY, "مكتبة برنستون · سبل الوصول للمجموعة")],
+    "S555 S525 S527", ["G15"], [("witnesses.html#W92", "الجداول المقروءة لتعداد ١٩٧٠")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+records.append(record(
+    "A45", "جداول قضاء إدلب في مذكرات سعيد باشا الإغينلي", "١٨٨٠م، تاريخ المذكرات", "population", "catalog", "2",
+    "مكتبة المجمع التاريخي التركي، أنقرة", "A.IX/5649؛ المجلد الثالث؛ ISBN 9789751753670",
+    "يضم قسم التقسيمات الوضع القائم ص٣٦–٣٨ وصف أريحا وإحسم في جدول التقسيم المزمع ص٤٣.",
+    "عناوين الأعمدة والأرقام تحتاج إلى صورة مطبوعة واضحة، وكذلك العلاقة بمذكرة الخريطة رقم ٣٥ المذكورة في وثيقة ١٨٨١.",
+    "قابل ص٣٦–٣٨ وص٤٣ والصفحتين الملاصقتين بالمجلد الثالث. تتبّع خريطة ولاية حلب من إحالة وثيقة A.VKN. 2/18 إلى المذكرة ٣٥.",
+    [(MEMOIR_CATALOG, "بطاقة مكتبة المجمع التاريخي التركي"), (CEVDET_LETTER, "إحالة خريطة الولاية في تقرير ١٨٨١")],
+    "S553 S554 S546 S557", ["G04", "G06", "G15"], [("late-ottoman.html#R72", "بطاقة التقسيمين")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 waqf_access = next(entry for entry in records if entry["id"] == "A26")
