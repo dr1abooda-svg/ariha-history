@@ -1763,3 +1763,27 @@ d["releases"].append(dict(
         "توثيق خرائط ومقترحات ورشة إيوآف المعمارية لأريحا سنة ٢٠١٧.",
     ],
 ))
+
+
+from mastuma_inscription_and_service import add_mastuma_inscription_and_service
+
+add_mastuma_inscription_and_service(d)
+version = d["version"] = "3.9.70"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "إضافة لوحة نقش أشتاماكو من بوابات بلاوات، وتأريخي كينغ وغرايسون، وترجيح تعيينها بالمسطومة.",
+        "تصحيح نسبة وصف قناطر إصطمك إلى فصل جبل السماق ومقابلة صيغتي النص.",
+        "قراءة قيدَي البريج وتل اللوف من أصل التحرير، وتحديد إحالة إضافية إلى ص٩٧٠ من تحرير ١٠٤٠.",
+        "تعيين صف المسطومة في دليل ١٩٤٥ وإظهار فرق موقع رمزه على لوحة ١٩٤٣ عن المرجع الشبكي المنشور.",
+        "إضافة شهادات تُبيّن نطاق خدمة محطة المسطومة لأريحا والقرى المجاورة، ومتابعة أزمة الضخ في ٢٠١٨.",
+    ],
+))
