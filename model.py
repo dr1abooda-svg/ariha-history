@@ -2511,3 +2511,24 @@ d["releases"].append(dict(
         "مقابلة ترجمة محمد بن محمد الأريحاوي بين أريحا ومصر وحلب لتدقيق الأسماء في بحث قرابة الأسرة.",
     ],
 ))
+
+
+from afis_bara_and_land_registers import add_afis_bara_and_land_registers
+
+add_afis_bara_and_land_registers(d)
+version = d["version"] = "3.9.104"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين طبقة الفخار 8b في تل آفس وأبعاد مسجد البارة وموضع بئر ساحته.",
+        "فهرسة ثلاث قراءات اسمية أولية من تحرير المحلة الثانية ومقابلة أسماء أريحا وجوارها على نسخة خريطة فيليبس سنة ١٩١٨.",
+        "توثيق مكتب أريحا ومسار النسخ الفرعية والمركزية في دراسة إدلب وشاهد على معاملة عقار موروث.",
+    ],
+))
