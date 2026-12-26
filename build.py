@@ -162,6 +162,9 @@ body+=section('قرائن نسب جديدة في النصوص المتأخرة',
 page('families.html','الأسر التاريخية','سبع أسر في نهر الذهب وأسماؤها البديلة والأعلام والإحالات.',body)
 body=heading('آل المفتي','الألقاب والروايات التاريخية بحسب مصدرها، مع مسار تحقق مستقل.')+familycard(d['families'][0])
 body+=section('محمد نوري أفندي في السالنامة والتقريظ',f'<p>{e(claims["C120"][4])}</p>'+refs('S130 S62 S66 S63')+claimlinks(['C56','C120']),'mufti-nuri')
+body+=section('محمد نوري أفندي في مجلس قضاء إدلب',
+ '<p>تذكر سالنامتا ١٣٢٢ و١٣٢٣هـ محمد نوري أفندي نائبًا للقضاء، ثم يرد الاسم بصفة مفتي القضاء في سالنامة ١٣٢٤هـ. يُبحث تاريخ المباشرة في ملفات التعيين.</p>'
+ +refs('S347 S348 S349')+link('witnesses.html#W58','قارن صفحات مجلس القضاء','button'),'mufti-idlib-council')
 appointment_rows=[[link('late-ottoman.html#'+row['person'],row['name']),e(row['date']),e(row['note'])] for row in d['muftiAppointments']]
 body+=section('تعيينات الإفتاء في أريحا',
  table(['المفتي','تاريخ التعيين في الجدول','سبب انتهاء الولاية أو ملاحظة'],appointment_rows,'خمسة تعيينات في جدول المشيخة المنشور')+

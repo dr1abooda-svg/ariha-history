@@ -24,6 +24,7 @@ from tomb_and_local_register_readings import GAZETTE_CATALOG, GAZETTE_FILE, SCHO
 from waqf_and_site_layers import LOISEAU_WAQF
 from waterworks_and_court_research import DAGTEKIN, KABACIK, KABACIK_PDF
 from yearbook_evidence import SAL1314, SAL1326
+from yearbook_series_and_survey_records import REVIEW_DATE, SAL1322, SAL1323, SAL1324
 
 BOA='https://katalog.devletarsivleri.gov.tr/'
 BOA_INFO='https://www.devletarsivleri.gov.tr/Sayfalar/Sayfa.aspx?h=AA54A70923B86C8AD74249E0E555F5948A9923AE2A51E06E2DFE30B4D635A1E2&icerik=12'
@@ -123,6 +124,7 @@ records.extend([
 ])
 yearbook_access = next(entry for entry in records if entry["id"] == "A10")
 yearbook_access["known"] += " تثبت صفحة العنوان أن ذكر موسى فهمي أفندي في العدد ٢٧ سنة ١٣١٧هـ. تطابق صفحاته المقروءة في قسم إدلب الصفحات المقابلة في ملفين موسومين ١٣١٢ و١٣١٦هـ. ويرد عز الدين أفندي مديرًا في ١٣١٨ و١٣٢٠هـ، وحسن حسني أفندي في ١٣٢١هـ."
+yearbook_access["known"] += " يستمر ذكر حسن حسني أفندي في ١٣٢٢ و١٣٢٣هـ، ويظهر إبراهيم أدهم أفندي في ١٣٢٤هـ. وتبيّن جداول مجلس إدلب في الأعداد الثلاثة قيدي النيابة والإفتاء لمحمد نوري أفندي."
 yearbook_access["links"].extend([
     (SAL1317 + "#page=1", "١٣١٧هـ · صفحة العنوان"),
     (SAL1317 + "#page=245", "١٣١٧هـ · قيد الناحية"),
@@ -130,13 +132,19 @@ yearbook_access["links"].extend([
     (SAL1320 + "#page=289", "١٣٢٠هـ · قيد الناحية"),
     (SAL1321 + "#page=307", "١٣٢١هـ · قيد الناحية"),
     (SAL1321 + "#page=311", "١٣٢١هـ · فهرس المحلات"),
+    (SAL1322 + "#page=291", "١٣٢٢هـ · مجلس قضاء إدلب"),
+    (SAL1323 + "#page=313", "١٣٢٣هـ · مجلس قضاء إدلب"),
+    (SAL1324 + "#page=288", "١٣٢٤هـ · مجلس قضاء إدلب"),
 ])
 yearbook_access["related"].extend([
     ("witnesses.html#W54", "مقابلة صور العدد ٢٧"),
     ("late-ottoman.html#R54", "قيد الناحية في العدد ٢٨"),
     ("witnesses.html#W05", "مقابلة قوائم محلات أريحا"),
+    ("witnesses.html#W58", "مقابلة وظائف الناحية والقضاء"),
 ])
-yearbook_access["refs"] += " S314 S319 S320 S321 S338 S339"
+yearbook_access["refs"] += " S314 S319 S320 S321 S338 S339 S347 S348 S349"
+yearbook_access["gaps"].append("G05")
+yearbook_access["statusDate"] = REVIEW_DATE
 tahrir_access = next(entry for entry in records if entry["id"] == "A14")
 tahrir_access["known"] += " يعيّن تفريغ إجمال حلب ١٢٥ ص١٠٢–١٠٣ لقيدي تيمار جبل بني عليم."
 tahrir_access["known"] += " تحيل حاشية بسرفوث إلى ص٨٧٥ من ١٠٤٠، وتحيل حاشية انتاف إلى ص٤١١ من ٤٥٤ وص٤٧٧ من ٤٩٣."
@@ -212,10 +220,14 @@ def render(ctx):
  ]
  body+=section('أماكن الحفظ وطرق التواصل',grid([card(e(t),f'<dl><dt>الموقع</dt><dd><bdi>{e(addr)}</bdi></dd>'+ (f'<dt>الهاتف</dt><dd><bdi>{e(tel)}</bdi></dd>' if tel else '')+(f'<dt>بريد الاستعلام</dt><dd><bdi>{e(mail)}</bdi> <button type="button" data-copy="{e(mail)}" class="quiet">نسخ</button></dd>' if mail else '')+f'<dt>طريقة الوصول</dt><dd>{e(how)}</dd></dl><div class="action-row">'+''.join(ext(u,l) for u,l in links)+'</div><div class="refs">'+''.join(link('#'+id,id+' · '+next(r['title'] for r in records if r['id']==id),'ref') for id in ids)+'</div>',i) for i,t,addr,tel,mail,how,links,ids in institutions]),'repositories','بيانات اتصال من الصفحات المؤسسية؛ تحقق من دوامها وشروطها قبل المراسلة أو الزيارة. لا رسوم ثابتة مؤكدة.')
  rows=[]
+ compared_years={'1322':(SAL1322+'#page=291','قوبلت صفحات المجلس والناحية والمحلات'),
+                 '1323':(SAL1323+'#page=313','قوبلت صفحات المجلس والناحية والمحلات'),
+                 '1324':(SAL1324+'#page=288','قوبلت صفحات المجلس والناحية والمحلات وتقويم السنة على ص٩')}
  for h,m,n,size in years:
   tip={'1312':'تطابق صفحات إدلب المقروءة ملف ١٣١٧هـ','1313':'قوبلت ص٢١٤–٢١٦ من صورة الطبعة','1314':'قوبلت ص٢٢١–٢٢٣ من صورة الطبعة','1315':'قوبلت ص٢٢٥–٢٢٧ من صورة الطبعة','1316':'تطابق صفحات إدلب المقروءة ملف ١٣١٧هـ','1317':'صفحة العنوان وقيد الناحية، ص٢٤٢','1318':'صفحة العنوان وقيد الناحية، ص٢٦٣','1320':'صفحة العنوان وقيد الناحية، ص٢٧٩','1321':'صفحة العنوان وقيد الناحية وفهرس المحلات، ص٢٩٣ و٢٩٧','1326':'قوبلت ص٣٠٦ و٣٠٩ و٣١٠'}.get(h,'مقارنة السنوات')
-  rows.append([e(h),e(m),e(n),e(size),e(tip),ext(ISAM,'الفهرس')])
- body+=section('جدول سنوات سالنامة حلب',notice('مفتاح الاستخدام','الأحجام بالميغابايت كما وردت في الفهرس؛ الرابط يفتح قائمة الأعداد وليس رابط ملف مستقل. السنوات الميلادية تسمية تقريبية من الفهرس؛ غلاف العدد هو المرجع. القائمة المختارة ليست كل الأعداد الصادرة؛ لا تعني أن الصفحات فُحصت.')+table(['هجري','ميلادي تقريبي','العدد','الحجم MB / ملاحظة','هدف الفحص','الإتاحة'],rows,'D02458 — الأعداد المسجلة في بحث الوصول')+table(['سالنامة المعارف (هـ)','الحجم MB','أولوية البحث','الرابط'],[[e(h),e(s),e('قارن جدول المكتبتين' if h in ('1316','1321') else 'استكمال') ,ext(MAARIF,'الفهرس')] for h,s in [('1316','57.21'),('1317','49.86'),('1318','41.69'),('1319','57.32'),('1321','27.69')]],'D02473 — سالنامات المعارف؛ 1320 لم يعثر عليه في الفهرس'),'yearbooks')
+  url,description=compared_years.get(h,(ISAM,tip))
+  rows.append([e(h),e(m),e(n),e(size),e(description),ext(url,'صورة قيد المجلس' if h in compared_years else 'الفهرس')])
+ body+=section('جدول سنوات سالنامة حلب',notice('مفتاح الاستخدام','الأحجام بالميغابايت كما وردت في الفهرس. يفتح رابط الفهرس قائمة الأعداد، وتفتح روابط صور القيود صفحة المجلس في ملف العدد. السنوات الميلادية تقريبية، وتُراجع سنة العدد من صفحة العنوان أو صفحة التقويم.')+table(['هجري','ميلادي تقريبي','العدد','الحجم MB / ملاحظة','هدف الفحص','الإتاحة'],rows,'D02458 — الأعداد المسجلة في بحث الوصول')+table(['سالنامة المعارف (هـ)','الحجم MB','أولوية البحث','الرابط'],[[e(h),e(s),e('قارن جدول المكتبتين' if h in ('1316','1321') else 'استكمال') ,ext(MAARIF,'الفهرس')] for h,s in [('1316','57.21'),('1317','49.86'),('1318','41.69'),('1319','57.32'),('1321','27.69')]],'D02473 — سالنامات المعارف؛ 1320 لم يعثر عليه في الفهرس'),'yearbooks')
  body+=section('خطوات الحصول على الوثائق', '<ol><li>ابدأ بالرقم أو العنوان كما في البطاقة. جرّب Eriha / Riha / Ariha / Erîha / İdlib / Halep وريحا / أريحا / إدلب / حلب؛ تحقق أن المقصود أريحا السورية لا أريحا فلسطين.</li><li>احفظ رقم الحفظ كما يظهر في الفهرس، وتاريخ القيد والصفحة/الورقة وعنوان الوحدة الإدارية. اسأل عن فهرس الدفتر إن لم تعرف الصفحات.</li><li>اطلب صورة عالية الدقة مع الغلاف والصفحات الملاصقة والأختام، ثم استفسر عن الرسوم والترخيص؛ لا تنشر صورة دون التحقق من الإذن.</li><li>وثّق نتيجة الطلب: تم العثور، رابط/فهرس فقط، لم يوجد، تعذر فتح، أو رد الجهة بموعد/رسوم. لا تخلط عدم العثور بعدم الوجود.</li><li>فرّغ الاسمين والأب والموضع والصفة كما في الأصل بمراجعتين مستقلتين؛ اربط القيود زمنيًا بأدلة صريحة لا بمجرد تشابه الاسم.</li></ol>'+link('contribute.html','اقتراح مصدر أو تصحيح موثق','button'),'procedure')
  templates=[]
  for id,t,txt,dr in [('request-tr','الأرشيف العثماني — التركية',TR,'ltr'),('request-en','جامعة شيكاغو — الإنجليزية',EN,'ltr'),('request-ar','دليل سجلات المحاكم — العربية',AR,'rtl')]:
@@ -230,4 +242,4 @@ def export():
  with open('archive-access.csv','w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f,lineterminator='\n')
   w.writerow(['معرف','العنوان','الفترة','نوع المادة','حالة الوصول','الأولوية','الحافظ / المسار','رقم الحفظ','المعروف','القيد','الطلب','الروابط','المصادر','الفجوات','تاريخ التحديث'])
-  for r in records:w.writerow([r['id'],r['title'],r['period'],types[r['kind']],states[r['state']],priorities[r['priority']],r['holder'],r['code'],r['known'],r['limit'],r['request'],' | '.join(l+': '+u for u,l in r['links']),r['refs'],' '.join(r['gaps']),'2026-12-25' if r['id'] in ('A01','A02','A04','A05','A08','A10','A11','A12','A14','A15','A16','A17','A18','A19','A20','A21','A22','A23','A24','A30','A31','A32','A33','A34','A35') else '2026-12-23'])
+  for r in records:w.writerow([r['id'],r['title'],r['period'],types[r['kind']],states[r['state']],priorities[r['priority']],r['holder'],r['code'],r['known'],r['limit'],r['request'],' | '.join(l+': '+u for u,l in r['links']),r['refs'],' '.join(r['gaps']),r.get('statusDate','2026-12-25' if r['id'] in ('A01','A02','A04','A05','A08','A11','A12','A14','A15','A16','A17','A18','A19','A20','A21','A22','A23','A24','A30','A31','A32','A33','A34','A35') else '2026-12-23')])

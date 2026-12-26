@@ -1056,3 +1056,27 @@ d["releases"].append(dict(
         "إضافة نقطة عين لاروز الحديثة وفق أوتشا، وصف القرية في تعداد ٢٠٠٤، وبطاقتَي قرارَي المجلس المحلي.",
     ],
 ))
+
+from yearbook_series_and_survey_records import REVIEW_DATE, add_yearbook_series_and_survey_records
+
+add_yearbook_series_and_survey_records(d)
+version = d["version"] = "3.9.38"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    date=REVIEW_DATE,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    lateRecords=len(d["lateRecords"]),
+    latePeople=len(d["latePeople"]),
+    lateStats=len(d["lateStats"]),
+    changes=[
+        "مقابلة سالنامات ١٣٢٢–١٣٢٤هـ لتوثيق أسماء مديري أريحا ونائب إدلب ومفتيها وأعداد الخانات وأسماء المحلات.",
+        "مقابلة اتجاه المدفن الصخري عند برنتس وفي طبعة النقوش، وقراءة حاصل مزرعة بسرفوث في صورة تحرير ٣٩٧.",
+        "إضافة خبر ألبرت الآخي عن ثلاثة مواضع وصورة باب بازيليكا بيزوس وتقرير التعاون بين أريحا والمسطومة لتوزيع المياه.",
+    ],
+))
