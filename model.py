@@ -2855,3 +2855,23 @@ d["releases"].append(dict(
         "توثيق مقطعي تأهيل طريق النمرة–البالعة في سهل الروج ومقابلة إعلان المشروع بتقرير تموز.",
     ],
 ))
+
+from serjilla_kafartab_and_school_archives import add_serjilla_kafartab_and_school_archives
+
+add_serjilla_kafartab_and_school_archives(d)
+version = d["version"] = "3.9.121"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين كشفين من حملة سرجيلا الرابعة ومقابلة صهاريج كفرطاب في صورة بغية الطلب.",
+        "إضافة قراءة من السطر الأخير بمحلة عليم ومقابلة رسم عياش زاده الكامل في المعارف بالنقل التركي.",
+        "إضافة مسار طلب عدد الجريدة الرسمية لسنة ١٩٣٧ وتوثيق قوائم مدارس أريحا في تقارير ٢٠٢٦.",
+    ],
+))
