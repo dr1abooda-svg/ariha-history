@@ -2795,3 +2795,23 @@ d["releases"].append(dict(
         "توسعة توثيق تشغيل محطة مياه أريحا وكلفته بين ٢٠١٦ و٢٠١٨ ومقابلة التصريحات المحلية.",
     ],
 ))
+
+from school_and_regional_routes import add_school_and_regional_routes
+
+add_school_and_regional_routes(d)
+version = d["version"] = "3.9.118"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق أوعية التخزين في الكرخ ومقابلة موضع كفرطاب في رواية المسير ووصف ياقوت.",
+        "مراجعة صفّي الديبية والكريميّة بين نقل عبد الحميد مشلح وصور السالنامات، وإضافة قراءة من تحرير ٣٩٧.",
+        "مقابلة مقاس التوسعة المعلن على طريق أريحا عبر المسطومة بأخبار الأعمال اللاحقة.",
+    ],
+))
