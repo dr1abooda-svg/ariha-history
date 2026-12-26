@@ -1,4 +1,5 @@
 """Archival access guide with precise page links where available."""
+from afis_and_historical_grid import AWM_SARAQEB, FELLI_PDF, FELLI_UPDATE, LOUVRE, MAP_COMMONS, POGNON
 from ariha_names_and_waqf import AMIN_641, IGARASHI_NEW, QANIBAY_CATALOGUE, QANIBAY_THESIS, THESIS
 from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT, TABAN
 from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
@@ -807,3 +808,29 @@ ilmiye_access = record(
 )
 ilmiye_access["statusDate"] = REVIEW_DATE
 records.append(ilmiye_access)
+
+
+map_access["links"].extend([
+    (MAP_COMMONS, "نسخة لوحة اللاذقية–حماة ومفتاح لامبرت"),
+    (AWM_SARAQEB, "ورقة سراقب ١٩٤٣، النصب التذكاري الحربي الأسترالي"),
+])
+map_access["refs"] += " S734 S735 S739"
+map_access["code"] += "؛ AWM LIB100042459‏"
+map_access["request"] += " اطلب فهرس التقسيم لاختيار ورقتَي معلتاية 239–449 ومعيان 223–432 من سلسلة ١:٥٠٬٠٠٠."
+map_access["related"].append(("witnesses.html#W159", "مقابلة مرجعي معلتاية ومعيان"))
+map_access["statusDate"] = REVIEW_DATE
+
+afis_access = record(
+    "A65", "تل آفس · المسلة والمجموعة المستعادة وأصول وثائق البعثة", "١٩٠٣–٢٠٢٤م، شواهد العثور والحفظ",
+    "archaeology", "text", "2", "متحف اللوفر؛ متحف حماة؛ أرشيف بعثة جامعة فلورنسا",
+    "AO 8185 / KAI 202؛ بوغنون، البند ٨٦، اللوحتان ٣٥–٣٦؛ فيلي، ص٧٧–٧٩",
+    "اللوفر يحفظ مسلّة زكّور. وتصف فيلي حفظ المجموعة المستعادة في متحف حماة، وأصول وثائق البعثة في فلورنسا.",
+    "الإحالة إلى المجموعة المستعادة عامة. يحتاج تعيين القطع وحالتها إلى الجرد التفصيلي وملفات القطاعات.",
+    "اطلب ملخص جرد المواد المستعادة، وأرقام العلب والقطع، ومخططات القطاعات B وE وN وأماكن حفظ دفاترها.",
+    [(LOUVRE, "بطاقة مسلّة زكّور وصورها"), (POGNON + "&pg=PA156", "نشر النقش سنة ١٩٠٧"),
+     (FELLI_PDF + "#page=5", "تقرير فرز المجموعة والنقل"), (FELLI_UPDATE + "#page=1", "خلاصة حملات ٢٠٢١–٢٠٢٤")],
+    "S728 S729 S736 S737 S738", ["G15"],
+    [("map.html#L70", "تل آفس في الأطلس"), ("witnesses.html#W160", "مسار اللقى والأرشيف")],
+)
+afis_access["statusDate"] = REVIEW_DATE
+records.append(afis_access)

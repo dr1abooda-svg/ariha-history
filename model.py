@@ -2235,3 +2235,24 @@ d["releases"].append(dict(
         "تعيين شاهد برهان الدين في الإفتاء سنة ١٩١٦، ومراجعة رواية التعيين والنسب وحلقة محمد العاري وشيخه في إدلب.",
     ],
 ))
+
+
+from afis_and_historical_grid import add_afis_and_historical_grid
+
+add_afis_and_historical_grid(d)
+version = d["version"] = "3.9.91"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "إضافة تل آفس إلى الأطلس، وتوثيق قطاعات التحصين ومسلّة زكّور ونشرها سنة ١٩٠٧، ومسار حفظ لقى البعثة في حماة.",
+        "مقابلة أسفونا وجوزن بأشعوبا وجوزف في روايات القرن الخامس الهجري، وتحقيق صلة الحصن بسفوهن.",
+        "حساب فرق الحاصل في حصص معرة العليا وتعيين مرجعي معلتاية ومعيان على شبكة الخريطة التاريخية.",
+    ],
+))
