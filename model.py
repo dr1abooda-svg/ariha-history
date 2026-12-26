@@ -2715,3 +2715,23 @@ d["releases"].append(dict(
         "إضافة قيد قبض القرى في سجل القدس ٦٧ ومراجعة إحالة المائة سلطاني، ومتابعة أعمال طريق إدلب–المسطومة–أريحا.",
     ],
 ))
+
+from mufti_copyists_and_mandate import add_mufti_copyists_and_mandate
+
+add_mufti_copyists_and_mandate(d)
+version = d["version"] = "3.9.114"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة نسب إسماعيل العاري وشيوخه في صورة حلية البشر بفهرس غوتا، وتوثيق سلسلة من أربعة أجيال.",
+        "تعيين قيد عثمان بن نعمة والسيد فتحي في خاتمة مخطوط برلين، ومقابلته بفهرس ألوارت.",
+        "مراجعة اسم القاضي مظهر في الطبعة الأولى من نهر الذهب وتعيين ملفات القضاء والأوقاف في نانت.",
+    ],
+))
