@@ -3,6 +3,7 @@ from afis_and_historical_grid import AWM_SARAQEB, FELLI_PDF, FELLI_UPDATE, LOUVR
 from ariha_names_and_waqf import AMIN_641, IGARASHI_NEW, QANIBAY_CATALOGUE, QANIBAY_THESIS, THESIS
 from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT, TABAN
 from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
+from asfuna_gazetteer_and_cadastre import ARIHA_GAZ, ASFOUNA_GAZ, FRENCH_INVENTORY, MAATREM_GAZ, SFOUHEN_GAZ
 from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER_TEXT
 from mastuma_inscription_and_service import FARMS, FARMS_TEXT
 from mufti_beylan_and_aleppo import BEYLAN_1300, BEYLAN_1302, BEYLAN_1303, BEYLAN_1305
@@ -851,3 +852,32 @@ beylan_access = record(
 )
 beylan_access["statusDate"] = REVIEW_DATE
 records.append(beylan_access)
+
+
+cadastre_access = record(
+    "A67", "أرشيف المسح الفرنسي · أوراق سورية ومعالم قضاء معرة النعمان", "١٩٢١–١٩٤١م، فترة الخرائط المفهرسة",
+    "map", "catalog", "1", "الأرشيف الدبلوماسي الفرنسي، رصيد كميل دورافور",
+    "FR MAE 1AE/118، البند ٤١٢ للخرائط والبند ٤٠٠ لمعالم قضاء المعرة",
+    "يفهرس الجرد ٤٣ ورقة بمقياس ١:٥٠٬٠٠٠، وحسابات معالم المسح في قضاء معرة النعمان ١٩٣٧–١٩٤٠.",
+    "الصفحة تصف الرصيد. تحديد الورقة المطابقة وحدود كل مزرعة يحتاج إلى فهرس التقسيم والصور.",
+    "اطلب فهرس تقسيم البند ٤١٢ أولًا، ثم اطلب صور ما يغطي معترم وكفريا وسفوهن. راجع البند ٤٠٠ لتحديد ملفات المعالم التي تتصل بجبل الزاوية.",
+    [(FRENCH_INVENTORY, "ص٣٣ · جرد البندين ٤٠٠ و٤١٢"), (MAATREM_GAZ, "وصف معترم للتعيين المبدئي")],
+    "S754 S753 S739", ["G10", "G15"], [("witnesses.html#W165", "معلتاية بين المعجم ودليل ١٩٤٥")],
+)
+cadastre_access["statusDate"] = REVIEW_DATE
+records.append(cadastre_access)
+
+gazetteer_access = record(
+    "A68", "المعجم الجغرافي السوري · أريحا وأسفونا وسفوهن ومعترم", "١٩٩٢م، تاريخ الطبعة المفهرسة",
+    "map", "text", "1", "المعجم الجغرافي للقطر العربي السوري، النسخة الرقمية في أرشيف الإنترنت",
+    "ج٢ ص٨٠ وص٨٥؛ ج٣ ص٦٣٠؛ ج٥ ص٢٩٥–٢٩٦",
+    "تفصل الصفحات بين المراكز والتوابع، وتصف تل أسفونا والقرية المجاورة له وخرائب معلتاية قرب معترم.",
+    "مواقع السور والخرائب وحدودها التفصيلية تحتاج خريطة أو مسحًا موضعيًا إضافيًا.",
+    "قابل رسم حدود أريحا في ص٨٠ بمدخل معترم، واتجاه التل من سفوهن بالارتفاع المنشور في ص٨٥ وص٦٣٠.",
+    [(ARIHA_GAZ, "ج٢ ص٨٠ · ناحية أريحا"), (ASFOUNA_GAZ, "ج٢ ص٨٥ · أسفونا"),
+     (SFOUHEN_GAZ, "ج٣ ص٦٣٠ · سفوهن"), (MAATREM_GAZ, "ج٥ ص٢٩٦ · معترم وتوابعها")],
+    "S750 S751 S752 S753", ["G04", "G10", "G15"],
+    [("witnesses.html#W164", "أسفونا وسفوهن"), ("witnesses.html#W165", "معيان ومعلتاية")],
+)
+gazetteer_access["statusDate"] = REVIEW_DATE
+records.append(gazetteer_access)

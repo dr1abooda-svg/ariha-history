@@ -2277,3 +2277,24 @@ d["releases"].append(dict(
         "قراءة اسم محمد ديب الريحاوي في قائمة تلاميذ هاشم عيسى في حلب، ومقابلته بترجمة المشيخة وشهادة الأهدلي.",
     ],
 ))
+
+
+from asfuna_gazetteer_and_cadastre import add_asfuna_gazetteer_and_cadastre
+
+add_asfuna_gazetteer_and_cadastre(d)
+version = d["version"] = "3.9.93"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق مواضع ألواح تل آفس وقراءة وصف أسفونا وسفوهن في المعجم وخبر جناح الدولة سنة ٤٩٦هـ.",
+        "مقابلة معترم ومعيان ومعلتاية بقائمة الناحية والتحقق من جرد ٤٣ ورقة من خرائط المسح الفرنسي.",
+        "مقابلة صيغ التاريخ في ثلاثة أوامر عثمانية وتوثيق تصريح لاحق عن مرحلة صون الرويحة.",
+    ],
+))
