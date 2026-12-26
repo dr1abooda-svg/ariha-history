@@ -47,6 +47,7 @@ from maps_and_administration_sources import add_access_cards
 from nuri_and_ariha_appointments import (
     APPOINTMENT_CODES, DIRECTORS_PERIOD, EFE_PAGE, NURI_FACSIMILE, NUR_IMAGES, NUR_LOCATOR, URKMEZ,
 )
+from mufti_family_dossier import FURQAN_CATALOGUE, FURQAN_EXCERPT, MECLIS_1767, MECLIS_EDITION
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
 from nahla_waqf_and_toponyms import GHAZZI_AWQAF, GHAZZI_ZAWIYA, TABBAKH_5, YILDIRIM_CATALOG
 from objects_maps_and_appointments import EFE, HAMA_MAP, MAP_IDLIB, MAP_INDEX, MAP_MAARRET
@@ -484,7 +485,32 @@ records.extend([
         "S645 S640 S44", ["G15"], [("witnesses.html#W128", "مقابلة الجداول الإدارية")],
     ),
 ])
-for access_record in records[-6:]:
+records.extend([
+    record(
+        "A58", "مجلس المشايخ · عريضة شيخ زاوية في قضاء إدلب", "٢١ كانون الأول ١٩١٠م",
+        "petition", "text", "1", "أرشيف المشيخة في إسطنبول؛ تفريغ إسام",
+        "دفتر الوارد ١٧٦٧؛ قيد ٢٥٢؛ استدعاء ٦٤٨٨؛ إحالة هامشية ١٦٠",
+        "قُرئ في ص٣٤٢ من التفريغ طلب شيخ يدعى محمد نوري لإعادة مخصّص طعام لزاويته في قضاء إدلب.",
+        "قيد الوارد يلخص العريضة. هوية صاحب الختم واسم الزاوية ونتيجة الطلب قيد التحقق.",
+        "اطلب أصل الاستدعاء المختوم ٦٤٨٨ وصورة قيده والإحالة رقم ١٦٠، ثم قابل اسم الزاوية بنص الوقف المنسوب للصيادي.",
+        [(MECLIS_1767 + "#page=48", "صورة صفحة التفريغ"), (MECLIS_EDITION, "بيانات نشر مجلد إسام"),
+         (FURQAN_CATALOGUE, "فهرس الفرقان الدامغ"), (FURQAN_EXCERPT, "المقتطف المنشور عن زاوية أريحا")],
+        "S650 S651 S189", ["G05", "G06"],
+        [("evidence.html#D189", "بطاقة قيد العريضة"), ("witnesses.html#W130", "مقابلة خبر زاوية أريحا")],
+    ),
+    record(
+        "A59", "النفحات الهدائية لمحمد نوري · نسخة مكتبة أتاتورك", "١٣١٦هـ، سنة الطبعة الواردة في الإحالة",
+        "education", "catalog", "2", "مكتبة أتاتورك، بلدية إسطنبول",
+        "OE_Arp_0018 · 297.73 NUR · 1316 H.",
+        "ورد هذا الرقم في حاشية يلدز ٢٥٤ وإيشيق ٨٠، في ترجمة مفتي إدلب محمد نوري.",
+        "تحتاج صفحة العنوان وخاتمة الطبعة إلى المعاينة المباشرة.",
+        "اطلب عنوان الطبعة وخاتمتها وص٣١–٣٢ لفحص نسبة المؤلف واسم المطبعة والعبارات عن الصيادي.",
+        [("https://unis.karabuk.edu.tr/app_files/2026/01/Yayin_Pdf_2079_049ccae1.pdf#page=14", "حاشية إيشيق ورقم النسخة"),
+         (YILDIZ, "قائمة مؤلفات محمد نوري عند يلدز")],
+        "S652 S253 S189 S459", ["G05"], [("family-mufti.html#mufti-books", "قائمة المؤلفات")],
+    ),
+])
+for access_record in records[-8:]:
     access_record["statusDate"] = REVIEW_DATE
 
 avariz_access = next(entry for entry in records if entry["id"] == "A17")

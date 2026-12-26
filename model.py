@@ -1997,3 +1997,27 @@ d["releases"].append(dict(
         "إضافة حديث أمينة متحف إدلب عن نتائج المسوحات ومخاطر التوسع العمراني في البارة.",
     ],
 ))
+
+
+from mufti_family_dossier import add_mufti_family_research
+
+add_mufti_family_research(d)
+version = d["version"] = "3.9.80"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    lateRecords=len(d["lateRecords"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توسيع ملف آل المفتي بين رواية الغزي وملفات المشيخة والسالنامات.",
+        "مقابلة قيد مدرسة الشيخ ديب في أربعة أعداد وتعيين بانيها ومدرّسها.",
+        "إضافة شاهد سنة ١٣٢٦هـ على إفتاء محمد نوري وقيد عريضة الزاوية سنة ١٩١٠.",
+        "توثيق قائمة المؤلفات وفروع البحث في محمد مظهر والأسماء المماثلة.",
+    ],
+))

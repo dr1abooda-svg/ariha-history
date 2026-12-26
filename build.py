@@ -164,7 +164,21 @@ def familycard(f):
 body=heading('الأسر التاريخية','أسماء الأسر كما وردت في نهر الذهب، دون ربط تلقائي بأشخاص معاصرين.')+notice('حدود هذه القائمة','الأسر السبع تعود إلى فصل واحد لكامل الغزي، ج1 ص409–410. الألقاب والروايات المذكورة فيه تحتاج سلاسل مستقلة لإثبات القرابة.')+controls('families')+grid([familycard(f) for f in d['families']])
 body+=section('قرائن نسب جديدة في النصوص المتأخرة',notice('قرينة لا مطابقة',link('late-ottoman.html#relations','أسرة الحاج حسن باشه بن أبي بكر (1724)')+' · '+link('late-ottoman.html#P21','محمد نوري أفندي مفتي زاده (١٣١٣ و١٣١٥هـ)')+'؛ لا تُربط هذه الأسماء آليًا بالأسر السبع أو المعاصرة.'))
 page('families.html','الأسر التاريخية','سبع أسر في نهر الذهب وأسماؤها البديلة والأعلام والإحالات.',body)
-body=heading('آل المفتي','الألقاب والروايات التاريخية بحسب مصدرها، مع مسار تحقق مستقل.')+familycard(d['families'][0])
+body=heading('آل المفتي في أريحا','دراسة في أسماء الأسرة والإفتاء والقضاء والمدرسة والمكتبة والزاوية، من الرواية المبكرة إلى الشواهد المتاحة اليوم.')+familycard(d['families'][0])
+body+='<nav class="action-row" aria-label="أقسام دراسة آل المفتي">'+''.join(
+ link('#'+key,title,'ref') for key,title,*_ in d['muftiResearch']
+)+'</nav>'
+for key,title,paragraphs,source_ids,links in d['muftiResearch']:
+ detail=''.join(f'<p>{e(paragraph)}</p>' for paragraph in paragraphs)
+ if key=='mufti-school':
+  school_rows=[[e(year),e(location),e(locator),link(place,'عمود الموقع','ref')+' '+link(staff,'عمود الباني والمدرس','ref')]
+               for year,location,locator,place,staff in d['muftiSchoolRows']]
+  detail+=table(['سنة النشرة','خانة الموقع','الصفحات','صور الأصل'],school_rows,'مدرسة الشيخ ديب في سالنامات المعارف')
+ if key=='mufti-books':
+  detail+=table(['العنوان','موضع التعيين وحالة المقابلة'],
+                [[e(work),e(note)] for work,note in d['muftiWorks']],'المؤلفات والشواهد الببليوغرافية')
+ detail+=refs(source_ids)+'<div class="refs">'+''.join(link(url,label,'ref') for url,label in links)+'</div>'
+ body+=section(title,detail,key)
 body+=section('محمد نوري أفندي في السالنامة والتقريظ',f'<p>{e(claims["C120"][4])}</p>'+refs('S459 S130 S62 S66 S63')+claimlinks(['C56','C120']),'mufti-nuri')
 body+=section('محمد نوري أفندي في مجلس قضاء إدلب',
  '<p>تذكر سالنامتا ١٣٢٢ و١٣٢٣هـ محمد نوري أفندي نائبًا للقضاء، ثم يرد الاسم بصفة مفتي القضاء في سالنامة ١٣٢٤هـ. يُبحث تاريخ المباشرة في ملفات التعيين.</p>'
@@ -333,6 +347,9 @@ def rec(kind,id,title,desc,href,terms,extra=None):
 for s in sources.values():rec('sources',s['id'],s['title'],s['available'],'sources.html#'+s['id'],str(s))
 for a in d['archives']:rec('archives',a['id'],a['number']+' · '+a['year'],a['description'],a['id']+'.html' if a['id'] in ['td1040','td397'] else 'archives.html#'+a['id'],' '.join(map(str,a.values())))
 for f in d['families']:rec('families',f['id'],f['title'],f['aliases']+' | رواية مصدر واحد','families.html#'+f['id'],' '.join(f.values())+' '+f['gap'])
+for key,title,paragraphs,source_ids,_ in d['muftiResearch']:
+ rec('families',key,title+' · آل المفتي','ملف الأسرة في أريحا','family-mufti.html#'+key,
+     ' '.join([title,'آل المفتي أريحا آل زيادة بني الشيخ ديب',*paragraphs,source_ids]))
 for c in d['claims']:rec('claims',c[0],c[3],d['levels'][c[5]][0]+' · '+c[2],'claims.html#'+c[0],' '.join(c))
 for g in gaps.values():rec('gaps',g['id'],g['title'],g['missing'],'research.html#'+g['id'],' '.join(str(v) for v in g.values()))
 for p in d['places']:rec('places',p['id'],p['name'],p['period']+' · '+p['coordState'],'map.html#'+p['id'],' '.join(str(v) for v in p.values()))
