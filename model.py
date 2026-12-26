@@ -2490,3 +2490,24 @@ d["releases"].append(dict(
         "مقابلة طبعتي كيبرت ١٩٠٧ و١٩١٦، وتعيين صفوف الصرف في مدينة أريحا والقرى سنة ٢٠٠٨.",
     ],
 ))
+
+
+from mufti_nasim_manuscript import add_mufti_nasim_manuscript
+
+add_mufti_nasim_manuscript(d)
+version = d["version"] = "3.9.103"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة اسم محمد نوري وأبيه مصطفى وجدّه محمد من صدر مخطوط نسيم الصبا، ومقابلته بتقريظ نور الإنصاف وجدول المشيخة.",
+        "تعيين موضع صورة المخطوط وتاريخ إتاحتها، وتتبع صلته بأبي الهدى الصيادي ومحمد مهدي الرواس.",
+        "مقابلة ترجمة محمد بن محمد الأريحاوي بين أريحا ومصر وحلب لتدقيق الأسماء في بحث قرابة الأسرة.",
+    ],
+))

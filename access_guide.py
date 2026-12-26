@@ -1097,3 +1097,21 @@ kafr_lata_waqf_agencies_access = record(
 )
 kafr_lata_waqf_agencies_access["statusDate"] = REVIEW_DATE
 records.append(kafr_lata_waqf_agencies_access)
+
+
+from mufti_nasim_manuscript import NASIM, NASIM_POST, RAWAS_PAGE
+
+nasim_access = record(
+    "A81", "نسيم الصبا لمحمد نوري الأريحاوي · صورة المخطوط", "٢٥ آب ٢٠٢٤م، تاريخ إتاحة الصورة",
+    "manuscript", "original", "1", "صورة منشورة عبر قناة الإمام السيد الرواس؛ حافظ الأصل قيد التحقيق",
+    "منشور ٣٨١٣؛ ملف من ٢٦ صفحة رقمية؛ الديباجة ص٣، وآخر صفحة مكتوبة ص٢٥",
+    "تذكر الديباجة محمد نوري بن مصطفى بن محمد آل المفتي الأريحاوي واسم أبي الهدى الصيادي، وفي الصفحة المقابلة يظهر عنوان الرسالة.",
+    "قُرئت الصورة المنشورة. تاريخ النسخ وهوية الناسخ ومقر الأصل بحاجة إلى توثيق.",
+    "ابدأ من ص٣ يمينًا لقراءة الاسم، ومن ص١ لقراءة العنوان. اطلب بيانات الحفظ وصور أي أوراق تملّك أو ختم، ثم قابل اسم الجد مع ملف المشيخة.",
+    [(NASIM, "فتح الصورة الخطية"), (NASIM_POST, "بيان الإتاحة المنشور"), (RAWAS_PAGE, "دراسة لقب الرواس وإجازاته")],
+    "S829 S830 S831 S767 S189", ["G05"],
+    [("family-mufti.html#mufti-nasim-lineage", "ثلاثة أجيال في نص المخطوط"),
+     ("witnesses.html#W201", "مقابلة الاسم مع جدول الإفتاء"), ("archive-access.html#A20", "ملف المشيخة ودفاتر المفتين")],
+)
+nasim_access["statusDate"] = REVIEW_DATE
+records.append(nasim_access)
