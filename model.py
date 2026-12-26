@@ -2835,3 +2835,23 @@ d["releases"].append(dict(
         "توثيق طول تحويلة المسطومة وعرض التوسعة المعلن داخل البلدة وخارجها.",
     ],
 ))
+
+from mastuma_bara_and_ayyashi import add_mastuma_bara_and_ayyashi
+
+add_mastuma_bara_and_ayyashi(d)
+version = d["version"] = "3.9.120"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة نسب نوى الزيتون في عينات المسطومة وتاريخ أخذ البارة في صورة طبعة ابن القلانسي.",
+        "إضافة قراءتين من محلة عليم وتتبّع أجيال آل العيّاشي وموضع ذكر الفتاوي العياشية في التراجم.",
+        "توثيق مقطعي تأهيل طريق النمرة–البالعة في سهل الروج ومقابلة إعلان المشروع بتقرير تموز.",
+    ],
+))
