@@ -1693,3 +1693,25 @@ d["releases"].append(dict(
         "إضافة الجولة التعليمية في سرجيلا والبارة بتاريخ ٢٤ كانون الأول ٢٠٢٦.",
     ],
 ))
+
+from register_originals_and_villa import add_register_originals_and_villa
+
+add_register_originals_and_villa(d)
+version = d["version"] = "3.9.67"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مطابقة مخطط بتلر وصور كيدنر مع الفيلا الواردة في تقرير أضرار دير سنبل لسنة ٢٠١٧.",
+        "إضافة وصف القزويني لعين كفر نجد إلى مقابلة الشواهد الوسيطة.",
+        "قيد مزرعة كفرلاتا في مطَخ وقيد تل مروان في الروج من صور أصل تحرير ٣٩٧ والتفريغ الرسمي.",
+        "تعيين صف كفر نجد في دليل ١٩٤٥ باسمها العربي واللاتيني وخانة السكان ومرجع الشبكة.",
+    ],
+))

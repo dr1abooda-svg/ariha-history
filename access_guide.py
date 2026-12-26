@@ -37,6 +37,7 @@ from paintings_memoirs_and_census_access import CENSUS_INDEX, CENSUS_LIBRARY, CE
 from parallel_registers_and_heritage import ABBREVIATED_LOCATORS, KAZCI, KKA3, KKA3_CODE, SUMMARY_279, SUMMARY_422, SUMMARY_PERIOD, TKGM_FOLIOS
 from place_research import WAQF
 from register_names_and_conservation import SAL1306_ARIHA
+from register_originals_and_villa import MATAH_PHOTO, TELMARWAN_PHOTO
 from quarters_and_ain_laruz import SAL1320, SAL1321
 from register_and_monument_research import CAKAR, OZTURK_CENSUS
 from routes_and_heritage_witnesses import FRENCH_MAP_ACCESS, FRENCH_MAP_CATALOG, FRENCH_MAP_CODE, FRENCH_MAP_TITLE, MAP_CATALOG
@@ -306,15 +307,16 @@ records.append(record(
 records[-1]["statusDate"] = REVIEW_DATE
 
 records.append(record(
-    "A46", "قيود القرى والمزارع في فهرسَي تحرير حلب", "١٥٣٠–١٥٥٦م، نطاق فهرس المواضع",
+    "A46", "قيود القرى والمزارع في فهارس تحرير حلب وصوره", "١٥٣٠–١٥٥٦م، نطاق فهرس المواضع",
     "tahrir", "catalog", "2", "الأرشيف العثماني، إسطنبول",
     "TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١ و٩٧٠؛ TD 397 ص١٣٥ و٥٧٦ و٥٧٨ و٦٠٦",
-    REGISTER_FINDING,
-    "يتطلب تعيين الرسم العثماني والتبعية ومطابقة القيود المتشابهة قراءة صفحات الدفترين.",
-    "اطلب الصفحات مع عناوين النواحي والقيود المجاورة. ابدأ بقيدي تل مروان في TD 1040 ص٩٧٠ وTD 397 ص٦٠٦، "
-    "ثم قابل قيد كفرلاتا في مطَخ ص١٣٥ بقيدَي جبل بني عليم.",
-    [(KAFR_LATA_INDEX, "مواضع باسم كفرلاتا · ص٨٣٩"), *INDEX_1040],
-    "S563 S359 S360 S04", ["G02", "G03", "G15"],
+    REGISTER_FINDING + " قوبلت صورة ص١٣٥ لمزرعة كفرلاتا في مطَخ وصورة ص٦٠٦ لتل مروان في الروج بالتفريغ الرسمي.",
+    "مطابقة تل مروان بقيد سرمين وتعيين بقية إحالات TD 1040 يحتاجان إلى صور صفحات الدفتر.",
+    "اطلب صور TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١ و٩٧٠ مع عناوين النواحي. "
+    "قابل قيد ص٩٧٠ بصورة تل مروان في TD 397 ص٦٠٦، واستعمل قيد مطَخ للتمييز بين المواضع المتشابهة.",
+    [(KAFR_LATA_INDEX, "مواضع باسم كفرلاتا · ص٨٣٩"), *INDEX_1040,
+     (MATAH_PHOTO, "صورة أصل كفرلاتا في مطَخ"), (TELMARWAN_PHOTO, "صورة أصل تل مروان في الروج")],
+    "S563 S359 S360 S04 S569 S570", ["G02", "G03", "G15"],
     [("witnesses.html#W102", "تمييز القيود المتشابهة"), ("archive-access.html#A02", "طلب صفحات أريحا")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
