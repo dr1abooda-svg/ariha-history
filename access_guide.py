@@ -1,6 +1,7 @@
 """Archival access guide with precise page links where available."""
 from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT, TABAN
 from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
+from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER_TEXT
 from archival_dates_and_ariha_administration import DECREE_386, KKA, KKA_CODE, REGISTER_PERIOD
 from ariha_yearbooks_and_landmarks import CANBAZ_ARIHA, CANBAZ_RECORD, NUR_YEK
 from comparative_plates_and_registers import SUYUTI
@@ -66,7 +67,7 @@ TTK='https://kutuphane.ttk.gov.tr/details?id=573000'
 NDL='https://ndlsearch.ndl.go.jp/en/books/R100000002-Ia1000030847'
 TUNIS='https://www.bibliotheque.nat.tn/BNTK/doc/SYRACUSE/5789170'
 IFPO='https://www.ifporient.org/ressources/mediatheque-ifpo/bibliotheque-damas/'
-types={'population':'دفاتر النفوس والإحصاء','tahrir':'دفاتر التحرير','court':'المحاكم الشرعية والقضاء','petition':'عرائض وأوامر ووثائق إدارية','yearbook':'السالنامات والمطبوعات الرسمية','education':'المعارف والمكتبات','waqf':'حجج الأوقاف','map':'خرائط تاريخية'}
+types={'population':'دفاتر النفوس والإحصاء','tahrir':'دفاتر التحرير','court':'المحاكم الشرعية والقضاء','petition':'عرائض وأوامر ووثائق إدارية','yearbook':'السالنامات والمطبوعات الرسمية','education':'المعارف والمكتبات','waqf':'حجج الأوقاف','map':'خرائط تاريخية','archaeology':'تقارير المسح الأثري'}
 states={'original':'نسخة مصورة أو مجموعة رقمية','text':'نص منشور أو دراسة متاحة','catalog':'فهرس أو رقم حفظ مثبت بالإحالة','lead':'خيط بحث؛ الصلة تحتاج تأكيدًا'}
 priorities={'1':'عاجلة — لسد فجوة اسمية','2':'مهمة — لتوسيع التسلسل','3':'استكشافية — للتحقق من الصلة'}
 # Each card records the extent of source access and verification.
@@ -310,17 +311,31 @@ records[-1]["statusDate"] = REVIEW_DATE
 records.append(record(
     "A46", "قيود القرى والمزارع في فهارس تحرير حلب وصوره", "١٥٣٠–١٥٥٦م، نطاق فهرس المواضع",
     "tahrir", "catalog", "2", "الأرشيف العثماني، إسطنبول",
-    "TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١ و٩٧٠؛ TD 397 ص١٣٥ و٥٤٤ و٥٧٦ و٥٧٨ و٦٠٦",
-    REGISTER_FINDING + " قوبلت صور ص١٣٥ لكفرلاتا في مطَخ وص٥٤٤ لـKefr-Zibv[a] وص٦٠٦ لتل مروان في الروج بالتفريغ الرسمي.",
+    "TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١–٩٠٢ و٩٧٠؛ TD 93 ص٥٦٥؛ TD 397 ص١٣٥ و٥٤٤ و٥٧٦ و٥٧٨ و٦٠٦",
+    REGISTER_FINDING + " قوبلت صور ص١٣٥ لكفرلاتا في مطَخ وص٥٤٤ لقيدَي Kefr-Zibv[a] وKefr-Enced وص٦٠٦ لتل مروان في الروج بالتفريغ الرسمي.",
     "مطابقة تل مروان بقيد سرمين وتعيين بقية إحالات TD 1040 يحتاجان إلى صور صفحات الدفتر.",
-    "اطلب صور TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١ و٩٧٠ مع عناوين النواحي. "
-    "قابل ص٩٠١ بقيد جبل السماق في TD 397 ص٥٤٤، وص٩٧٠ بصورة تل مروان في ص٦٠٦. واستعمل قيد مطَخ للتمييز بين المواضع المتشابهة.",
+    "اطلب صور TD 1040 ص٨٤٥ و٨٦٢ و٨٦٦ و٩٠١–٩٠٢ و٩٧٠ مع عناوين النواحي، وTD 93 ص٥٦٥. "
+    "قابل ص٩٠١–٩٠٢ بقيدَي جبل السماق في TD 397 ص٥٤٤، وص٩٧٠ بصورة تل مروان في ص٦٠٦، وراجع رسم كفر أنجد في ص٥٦٥.",
     [(KAFR_LATA_INDEX, "مواضع باسم كفرلاتا · ص٨٣٩"), *INDEX_1040,
      (MATAH_PHOTO, "صورة أصل كفرلاتا في مطَخ"), (TELMARWAN_PHOTO, "صورة أصل تل مروان في الروج"),
-     (ZIBA_ORIGINAL, "صورة أصل قيد جبل السماق"), (ZIBA_TEXT, "التفريغ الرسمي والحاشية ١٠٠٣")],
-    "S563 S359 S360 S04 S569 S570 S575", ["G02", "G03", "G15"],
+     (ZIBA_ORIGINAL, "صورة أصل قيدَي جبل السماق"), (ZIBA_TEXT, "التفريغ الرسمي والحاشيتان ١٠٠٣ و١٠٠٤"),
+     (ENCED_INDEX, "فهرس كفر أنجد، ص٨٣٧")],
+    "S563 S359 S360 S04 S569 S570 S575 S580", ["G02", "G03", "G15"],
     [("witnesses.html#W102", "تمييز القيود المتشابهة"), ("witnesses.html#W105", "مقابلة كفر زيبا"),
-     ("archive-access.html#A02", "طلب صفحات أريحا")],
+     ("witnesses.html#W107", "مقابلة كفر نجد"), ("archive-access.html#A02", "طلب صفحات أريحا")],
+))
+records[-1]["statusDate"] = REVIEW_DATE
+records.append(record(
+    "A47", "تقرير مسح التلال السكنية حول المسطومة", "١٩٩٣م، تاريخ المسح؛ ٢٠٠٩م، نشر التقرير",
+    "archaeology", "catalog", "2", "فهرس CiNii ومكتبات يابانية منها جامعة دوشيشا ومعهد طوكيو لأبحاث الممتلكات الثقافية",
+    "NCID BB01359455؛ ISBN 9784906127030؛ نسخة معهد طوكيو 4001004060؛ فصل تسونيكي، ص١٣–٥٢",
+    "يصف مارتن فيبر مسح ٢٢ تلًا ضمن ١٥ كم من المسطومة، ويذكر أن تقريره يضم قياسات وخرائط للمواقع.",
+    "الكتاب مثبت في الفهرس. بطاقة تل كفر نجد ومخططه وفهرس فخاره في التقرير قيد التحقق.",
+    "راجع فصل Tell-type settlements around Tell Mastuma (ص١٣–٥٢) وحدد جدول المواقع وصفحة تل كفر نجد. "
+    "قابل الخريطة وصور اللقى بموضع رمز التل في الشكل ١٠ لنيشياما.",
+    [(MASTUMA_BOOK, "بطاقة الكتاب والمكتبات الحافظة"), (WEBER, "بطاقة أطروحة بيركلي"),
+     (WEBER_TEXT, "النص المتاح، ص٨٣")],
+    "S578 S573", ["G15"], [("witnesses.html#W106", "مقارنة خرائط تل كفر نجد")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 avariz_access = next(entry for entry in records if entry["id"] == "A17")

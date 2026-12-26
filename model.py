@@ -1739,3 +1739,27 @@ d["releases"].append(dict(
         "تحديث بطاقة تقرير أضرار دير سنبل وربطها بتعيين المنزل ١ المبني على مقابلة المخطط والصور.",
     ],
 ))
+
+
+from mastuma_and_summaq_witnesses import add_mastuma_and_summaq_witnesses
+
+add_mastuma_and_summaq_witnesses(d)
+version = d["version"] = "3.9.69"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين مرجع مسح التلال حول المسطومة لسنة ١٩٩٣ وإضافة بطاقة وصول إلى التقرير.",
+        "مقابلة اسم إصطمك ووصف قناطرها عند ابن العديم بقيد الموضع في تحرير جبل السماق، مع إحالة إلى المسطومة.",
+        "مقابلة قيد كفر أنجد في أصل تحرير ٣٩٧ وتعيين صفحتي الإحالة في تحريرَي ٩٣ و١٠٤٠.",
+        "تعيين موضعَي كفر زيبا وكفر نجد باللوحة الطبوغرافية لسنة ١٩٤٣ ومقابلتهما بدليل ١٩٤٥.",
+        "توثيق خرائط ومقترحات ورشة إيوآف المعمارية لأريحا سنة ٢٠١٧.",
+    ],
+))
