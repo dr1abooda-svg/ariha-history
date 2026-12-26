@@ -1856,3 +1856,26 @@ d["releases"].append(dict(
         "إضافة توثيق براء الشامي ومشروع الشعراء الألف من مقابلة وبيان للناشر.",
     ],
 ))
+
+
+from historical_names_and_road_records import add_historical_names_and_road_records
+
+add_historical_names_and_road_records(d)
+version = d["version"] = "3.9.74"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة ترقيم اتفاقَي الأديرة السريانية بين فهرس رايت المطبوع وتفريغه الرقمي.",
+        "إضافة صورة مدخل إقميناس في مراصد الاطلاع، ومقابلة Emine في النص اللاتيني بإحالتَي رَيّ ودوسو وخريطة بلانكنهورن.",
+        "مقابلة حاصل سراقب وجوباس وحصة وقف قانبك الرماح في صور تحرير حلب ٣٩٧.",
+        "توثيق مسار طريق معرة النعمان إلى أريحا نحو ١٩٤٧م وإفادة محمد أيهم سليمان عن ذاكرة النزوح.",
+    ],
+))

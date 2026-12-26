@@ -4,6 +4,7 @@ from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
 from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER_TEXT
 from mastuma_inscription_and_service import FARMS, FARMS_TEXT
 from qminas_and_istamak_witnesses import QMINAS_REGISTER, QMINAS_TRANSCRIPT
+from historical_names_and_road_records import WRIGHT_PAGE
 from manuscript_and_map_witnesses import BRITISH_LIBRARY, CHABOT_INDEX, SYRIAC_CATALOGUE, SYRIAC_DATES, SYRIAC_NAMES
 from como_and_waqf_records import FAKRU_ORIGINAL, WAQF, WAQF_DEED_REF, WAQF_PLAN, WAQF_SYRIA
 from archival_dates_and_ariha_administration import DECREE_386, KKA, KKA_CODE, REGISTER_PERIOD
@@ -362,14 +363,15 @@ records[-1]["statusDate"] = REVIEW_DATE
 records.append(record(
     "A49", "مخطوط مراسلات الأديرة السريانية", "القرن السادس، تاريخ المراسلات",
     "manuscript", "catalog", "2", "المكتبة البريطانية، لندن؛ تفريغ فهرس رايت في مشروع BL Syriac",
-    "Add MS 14602؛ Wright DCCLIV؛ البنود ٢٦ و٣٠ و٣٢ و٣٦؛ بدايات ٥٩ظ و٦٤ظ و٦٦و و٧٠ظ",
+    "Add MS 14602؛ Wright DCCLIV؛ البنود الرقمية ٢٦ و٣٠ و٣٢ و٣٦؛ البندان المطبوعان ٢٩ و٣١ للاتفاقين؛ "
+    "بدايات ٥٩ظ و٦٤ظ و٦٦و و٧٠ظ",
     SYRIAC_NAMES + " " + SYRIAC_DATES,
     "موضع النصوص ثابت بالفهرس. صور الورقات وموضع كل توقيع في الأصل يحتاجان إلى مقابلة.",
     "قابل الورقات ابتداءً من ٥٩ظ و٦٤ظ و٦٦و و٧٠ظ بقوائم التوقيعات في فهرس رايت ونشر شابو. "
     "راجع قراءة تاريخ الاتفاق الثاني في الأصل.",
     [(BRITISH_LIBRARY, "بطاقة رقم الحفظ"), (SYRIAC_CATALOGUE, "تفريغ رايت وفهرسة البنود"),
-     (CHABOT_INDEX, "إحالة نشر الاتفاق الأول")],
-    "S603 S604 S591", ["G10", "G15"], [("witnesses.html#W119", "مقارنة التفريغ والتأريخ")],
+     (WRIGHT_PAGE, "صورة فهرس رايت المطبوع"), (CHABOT_INDEX, "إحالة نشر الاتفاق الأول")],
+    "S610 S603 S604 S591", ["G10", "G15"], [("witnesses.html#W119", "مقارنة التفريغ والتأريخ")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 
