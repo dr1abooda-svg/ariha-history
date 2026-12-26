@@ -2361,3 +2361,25 @@ d["releases"].append(dict(
         "إضافة بطاقة تعميم مياه المسطومة وتقارير مراحل نقل الشبكات في توسعة طريق إدلب–أريحا.",
     ],
 ))
+
+
+
+from mufti_court_and_school_research import add_mufti_court_and_school_research
+
+add_mufti_court_and_school_research(d)
+version = d["version"] = "3.9.97"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة تصديق الدردري وتعيين قيد نوري الريحاوي رقم ١١٢ لسنة ١٣٢١هـ، وتصحيح الخلط بين سنة القيد وسنة نسخ المشجّرات.",
+        "مقابلة صفّي المدرسة الكريميّة ومدرسة الشيخ ديب في أربعة أعداد من سالنامة المعارف.",
+        "إضافة مواضع طلب أصول السجلين وحجج الأوقاف، ومسار البحث عن عقود دائرة أريحا في القرن العشرين.",
+    ],
+))
