@@ -1925,3 +1925,26 @@ d["releases"].append(dict(
         "إدراج تصريح تشرين الأول عن مقاطع طريق أريحا وإعلان إنجاز تأهيل طريق كفرنبل–أورم الجوز.",
     ],
 ))
+
+
+from inscription_and_district_witnesses import add_inscription_and_district_witnesses
+
+add_inscription_and_district_witnesses(d)
+version = d["version"] = "3.9.77"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    archives=len(d["archives"]),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين إحالة فيسل وقراءة نقش كومو المنقولة عن سانّاتسارو وإضافة مواصفات حفظ اللوح.",
+        "إضافة بطاقة نسخة باريس من كتاب الهروي لمقابلة نص بئر كفر نجد.",
+        "تعيين الحكم العثماني لسنة ١٧٩٣ الذي يذكر قلعة في ريحا وإحالة البلاغ الإداري لسنة ١٩٦١.",
+        "توثيق وصول جولة تقييم مسار معرة النعمان السياحي إلى أريحا وجبل الأربعين.",
+    ],
+))

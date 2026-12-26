@@ -6,6 +6,9 @@ from mastuma_inscription_and_service import FARMS, FARMS_TEXT
 from qminas_and_istamak_witnesses import QMINAS_REGISTER, QMINAS_TRANSCRIPT
 from qminas_and_road_witnesses import ROAD_GAZETTE, ROAD_LAW, ROAD_MICROFILM
 from excavation_and_route_witnesses import EFE_REFERENCE, EFE_RIHA
+from inscription_and_district_witnesses import (
+    HANNA_P293, HARAWI_1953, HARAWI_CATALOGUE, HARAWI_DIGITAL, MEKTUME_AUTHOR, MEKTUME_STUDY,
+)
 from historical_names_and_road_records import WRIGHT_PAGE
 from manuscript_and_map_witnesses import BRITISH_LIBRARY, CHABOT_INDEX, SYRIAC_CATALOGUE, SYRIAC_DATES, SYRIAC_NAMES
 from como_and_waqf_records import FAKRU_ORIGINAL, WAQF, WAQF_DEED_REF, WAQF_PLAN, WAQF_SYRIA
@@ -403,6 +406,43 @@ records.append(record(
     "S627 S491 S546", ["G04", "G06", "G15"], [("evidence.html#D173", "بطاقة المقتطف المنشور")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
+
+records.extend([
+    record(
+        "A52", "نسخة باريس من الإشارات للهروي · بئر كفر نجد", "٦٩٧هـ / ١٢٩٧–١٢٩٨م، تاريخ النسخ",
+        "manuscript", "catalog", "2", "المكتبة الوطنية الفرنسية، قسم المخطوطات",
+        "Arabe 5975؛ ٩٥ ورقة؛ Gallica btv1b10031268r",
+        "تعيّن النسخة في بطاقة بيبلِسيما. يقع خبر كفر نجد في قسم زيارات حلب، ص١٧ من تحقيق علي عمر عن النسخة الظاهرية.",
+        "الفهرس يعين النسخة وتاريخها. ورقة خبر كفر نجد في نسخة باريس قيد التعيين والمقابلة.",
+        "حدد قسم زيارات حلب في الصور، وعيّن الورقة والسطر لمدخل كفر نجد وقابل اللفظ بطبعتي ١٩٥٣ و٢٠٠٢.",
+        [(HARAWI_CATALOGUE, "بطاقة الحفظ والوصف"), (HARAWI_DIGITAL, "إحالة صور غاليكا"),
+         (HARAWI_1953, "بيانات طبعة المعهد الفرنسي بدمشق")],
+        "S633 S561", ["G10", "G15"], [("witnesses.html#W27", "مقابلة أوصاف بئر كفر نجد")],
+    ),
+    record(
+        "A53", "دفتر المهمة المكتومة · ذكر ريحا والقلعة", "أوائل جمادى الأولى ١٢٠٨هـ",
+        "petition", "text", "2", "الأرشيف العثماني، إسطنبول",
+        "دفتر المهمة المكتومة ٢، ص٩، الحكم ٢٠؛ تفريغ هاجر يلماز ص٥٥–٥٦",
+        "ينقل الحكم خبرًا عن إنشاء قلعة في موضع ريحا من إيالة حلب بحسب تفريغ الرسالة الجامعية.",
+        "قُرئ التفريغ، وصورة صفحة الدفتر مطلوبة لمقابلة اسم الموضع والعبارة.",
+        "اطلب صورة ص٩ من الدفتر، بما فيها صدر الحكم ٢٠ وخاتمته؛ قابل رسم ريحا وتاريخ الحكم.",
+        [(BOA, "فهرس الأرشيف العثماني"), (MEKTUME_STUDY, "التفريغ العلني للرسالة"),
+         (MEKTUME_AUTHOR, "بيانات الرسالة في سجل الباحثة")],
+        "S634 S627", ["G06", "G15"], [("evidence.html#D176", "موضع ريحا في التفريغ")],
+    ),
+    record(
+        "A54", "بلاغ وضع قانون إحداث محافظة إدلب موضع التنفيذ", "٥ نيسان ١٩٦١م، تاريخ البلاغ المنقول",
+        "yearbook", "lead", "2", "مجموعات بلاغات رئاسة مجلس الوزراء؛ موضع حفظ أصل البلاغ قيد التعيين",
+        "١٢/ب/٣٤/١٥، بحسب المرويات ص٢٩٣ حاشية ٣١٠",
+        "تذكر ملاحظة خالد سلام البلاغ على أنه متعلق بتنفيذ قانون ٤٦٨ لسنة ١٩٥٧.",
+        "الرقم والتاريخ من الرواية المنشورة. يُطلب أصل البلاغ لتأكيدهما وقراءة قائمة الوحدات.",
+        "ابحث في بلاغات رئاسة مجلس الوزراء حول ٥ نيسان ١٩٦١؛ اطلب صورة البلاغ وأي جداول مرفقة، وقابلها بقانون ٤٦٨.",
+        [(HANNA_P293, "صورة الحاشية التي تحيل إلى البلاغ")],
+        "S635 S517 S601", ["G15"], [("witnesses.html#W126", "مقابلة قانون الإحداث وإحالة البلاغ")],
+    ),
+])
+for access_record in records[-3:]:
+    access_record["statusDate"] = REVIEW_DATE
 
 avariz_access = next(entry for entry in records if entry["id"] == "A17")
 avariz_access["known"] += " ويغطي قيد قضاء أريحا في الفهرس ص٣٠٤–٣٤٧."
