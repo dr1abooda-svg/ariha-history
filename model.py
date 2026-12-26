@@ -2340,3 +2340,24 @@ d["releases"].append(dict(
         "إضافة ثلاث قراءات أولية من دفتر التحرير ٣٩٧ ومقابلة عددي أبواب أريحا وتوثيق توسعة طريق المسطومة.",
     ],
 ))
+
+
+from mastuma_nahla_and_sayyaf_waqf import add_mastuma_nahla_and_sayyaf_waqf
+
+add_mastuma_nahla_and_sayyaf_waqf(d)
+version = d["version"] = "3.9.96"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة طبقات تل المسطومة بسياقات اللقى وتعيين راوي خبر كتابة نحلة في صورة كتاب ابن العديم.",
+        "قراءة وقف السياف في كفرلاتا، وضبط سياق ذكر فؤاد أفندي في نهر الذهب، وإضافة خريطة دوسو.",
+        "إضافة بطاقة تعميم مياه المسطومة وتقارير مراحل نقل الشبكات في توسعة طريق إدلب–أريحا.",
+    ],
+))
