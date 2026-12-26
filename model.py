@@ -2405,3 +2405,25 @@ d["releases"].append(dict(
         "إضافة شاهدَي التعليم في أريحا وتعز ووصف خط أريحا وبنش، وربط إحالات خبر العقود العقارية بمصدره الواحد.",
     ],
 ))
+
+
+
+from kafr_lata_waqf_and_court_research import add_kafr_lata_waqf_and_court_research
+
+add_kafr_lata_waqf_and_court_research(d)
+version = d["version"] = "3.9.99"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين قيدَي القدس المحال إليهما في وقف كفرلاثا ومقابلتهما بحصة القدس في تحرير ٣٩٧.",
+        "مقابلة مخطط كنيسة بيزوس والضريحين وقائمة حصون جبل بني عليم في التاريخ الباهر.",
+        "توثيق نطاق محكمة الصلح في أريحا سنة ١٩٥٣، وإضافة شاهدين على إمدادات المياه في جداريا وكورين.",
+    ],
+))
