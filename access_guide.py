@@ -1,4 +1,5 @@
 """Archival access guide with precise page links where available."""
+from ariha_names_and_waqf import AMIN_641, IGARASHI_NEW, QANIBAY_CATALOGUE, QANIBAY_THESIS, THESIS
 from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT, TABAN
 from ariha_and_kafr_ziba_witnesses import ZIBA_ORIGINAL, ZIBA_TEXT
 from mastuma_and_summaq_witnesses import ENCED_INDEX, MASTUMA_BOOK, WEBER, WEBER_TEXT
@@ -359,16 +360,19 @@ records.append(record(
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 records.append(record(
-    "A48", "حجة وقف قانباي قرا الرماح ومدرسته", "٩٢٠هـ / ١٥١٤م",
+    "A48", "حجة وقف قانباي قرا الرماح ومدرسته", "٩٠٨ و٩١٠ و٩٢٠هـ بحسب الشواهد",
     "waqf", "catalog", "1", "وزارة الأوقاف المصرية في القاهرة، بحسب إحالة دايسوكي إيغاراشي",
-    "وزارة الأوقاف، قديم ١٠١٩ (WA q1019)؛ Mamluk Descendants، ص١٧٨–١٨٠، حاشية ١٩",
-    WAQF,
+    "وزارة الأوقاف، قديم ١٠١٩؛ فهرست أمين ص٢٤٢، المدخل ٦٤١؛ وملاحق رسالة سامي أحمد عبد الحليم",
+    WAQF + " " + QANIBAY_CATALOGUE + " " + QANIBAY_THESIS,
     "موضع الإحالة موثّق في الدراسة. تحتاج تسمية أعيان الشام ومصارف كل حصة إلى صور صفحات الحجة.",
-    "ابدأ بصفحة التعريف وأبواب أعيان الشام وشروط توزيع الإيراد. قابل تهجئة أسماء القرى وحصصها بقيدي أقميناس وكفر أنجد.",
-    [(WAQF_DEED_REF, "إحالة قديم ١٠١٩"), (WAQF_SYRIA, "وصف الحصة السورية في الدراسة"),
+    "اطلب وثيقة ١٠١٩ قديم وملاحق رسالة آثار الأمير قاني قرا الرماح بالقاهرة لسنة ١٩٧٥. عيّن أعيان الشام وشروط الإيراد، وقابل أسماء القرى وحصصها بقيود أقميناس وكفر أنجد وفقرو.",
+    [(AMIN_641, "صورة قيد ٦٤١ وحاشيته"), (THESIS, "عنوان الرسالة في ثبت الدراسات"),
+     (IGARASHI_NEW, "تاريخ الوقف في دراسة إيغاراشي لسنة ٢٠٢٦"),
+     (WAQF_DEED_REF, "إحالة قديم ١٠١٩"), (WAQF_SYRIA, "وصف الحصة السورية في الدراسة"),
      (WAQF_PLAN, "مسقط المدرسة وفهرس الرسم SL.1987.03.135"),
      (QMINAS_REGISTER, "حصة المدرسة في قيد أقميناس"), (FAKRU_ORIGINAL, "قيد وقف فقرو")],
-    "S599 S594 S600 S580", ["G07"], [("witnesses.html#W117", "مقارنة الحجة والتحرير")],
+    "S599 S594 S600 S580 S694 S695 S696", ["G07"], [("witnesses.html#W117", "مقارنة الحجة والتحرير"),
+    ("witnesses.html#W143", "تواريخ الحجة في الفهرس والدراسات")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 

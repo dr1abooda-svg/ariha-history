@@ -122,9 +122,10 @@ def render_register_positions(ctx):
         note = escape(sample["note"])
         if sample["candidate"]:
             note += " " + link("names.html#" + sample["candidate"], "بند القائمة", "ref")
+        father = " · ".join(filter(None, (sample.get("fatherReading"), sample.get("fatherKind"))))
         sample_rows.append([
             f'<strong id="{escape(sample["id"])}">{escape(sample["reading"])}</strong>',
-            link("#" + row["id"], label), escape(sample["column"]), note,
+            link("#" + row["id"], label), escape(sample["column"]), escape(father or "—"), note,
         ])
     content = notice(
         "طريقة الاستشهاد بالسطر",
@@ -132,7 +133,7 @@ def render_register_positions(ctx):
         "ويُقاس ارتفاعه من أعلى صفحة الملف المصوّرة كاملة. يبقى باب الآباء والصفات والقراءة المستقلة مفتوحًا. "
         + refs("S03 S01"),
     )
-    content += table(["قراءة أولية للاسم", "صفحة وسطر", "موضع الكتابة", "المقابلة"],
+    content += table(["قراءة أولية للاسم", "صفحة وسطر", "موضع الكتابة", "رسم الأب أو الإحالة", "المقابلة"],
                      sample_rows, "قراءات أولية من الصور")
     content += (
         '<div class="action-row">' + link("td397-rows.csv", "تنزيل دليل الأسطر CSV", "button")

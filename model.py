@@ -2108,3 +2108,24 @@ d["releases"].append(dict(
         "تتبّع بحيرة البالعة السابقة ونفق التصريف وخزان الري ومراحل تأهيله إلى ٢٠٢٦.",
     ],
 ))
+
+
+from ariha_names_and_waqf import add_ariha_names_and_waqf
+
+add_ariha_names_and_waqf(d)
+version = d["version"] = "3.9.85"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "إضافة قراءات أولية لأسماء الآباء وعلامات الإحالة في ستة مواضع من تحرير ريحا ١٥٣٦.",
+        "تعيين قيد وقف قانباي في فهرست أمين ومكان نشر نسخة ١٩٠٩ في رسالة جامعية سنة ١٩٧٥.",
+        "مقابلة تواريخ وقف قانباي بين الفهرس ودراستَي إيغاراشي وتحديث مسار طلب حجة الوقف.",
+    ],
+))
