@@ -139,7 +139,7 @@ def add_mufti_comparisons(data):
              detail=FURQAN, refs="S700 S651", period="١٩٠٦م، تاريخ الطبعة المفهرسة",
              locator="فهرس عثمان أرغين ص١٦٤، الملف ص١٩٠، المدخل ١١٨٧.",
              url=FURQAN_ISTANBUL, state="catalog-only",
-             limit="تتعلق المعاينة بسطر الفهرس؛ ص٨٣–٨٥ وحجة الوقف مطلوبتان.",
+             limit="هذه بطاقة سطر الفهرس؛ تُراجع صورة ص٨٣ في D372 وتبقى حجة الوقف مطلوبة.",
              rights="رابط إلى الفهرس المنشور في مكتبة بلدية إسطنبول."),
     ])
     data["comparisons"].extend([

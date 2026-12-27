@@ -2916,7 +2916,7 @@ d["releases"].append(dict(
     ],
 ))
 
-from serjilla_masalik_and_ariha_lodge import add_serjilla_masalik_and_ariha_lodge
+from serjilla_masalik_and_ariha_lodge import add_aleppo_lodge_comparison, add_serjilla_masalik_and_ariha_lodge
 
 add_serjilla_masalik_and_ariha_lodge(d)
 version = d["version"] = "3.9.124"
@@ -2933,5 +2933,22 @@ d["releases"].append(dict(
         "قراءة عمارة زاوية أريحا ووقفها على محمد نوري آل المفتي في صورة نسخة الفرقان الدامغ ٦٠٨، ومقابلتها بعريضة ١٩١٠.",
         "توثيق رسم معصرة سرجيلا ومواضع لطمين وكفرطاب والبارة في المسالك والممالك.",
         "إضافة قراءتين من المحلة الثانية ومقابلة إحصاء كرز إدلب قبل الأزمة بتغطية ٢٠٢٥ مع بيان وحدات الحصر.",
+    ],
+))
+
+add_aleppo_lodge_comparison(d)
+version = d["version"] = "3.9.125"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "ضبط رقم صورة قيد عريضة محمد نوري وتاريخ المذكرة الهامشية وتعيين ورود رقمها في قيد آخر.",
+        "مقابلة تواريخ زاوية باب الأحمر بحلب في الطبعة الأولى من نهر الذهب مع خزانة الإمداد والفرقان الدامغ.",
     ],
 ))

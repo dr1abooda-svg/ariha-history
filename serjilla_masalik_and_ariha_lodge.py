@@ -6,6 +6,7 @@ from urllib.parse import quote
 from comparative_editions_and_local_records import add_cited_entries
 from editorial_reviews import apply_gap_reviews
 from kafr_lata_and_riha_sources import add_article_entries
+from diet_baths_and_land import GHAZZI_VOLUME2
 from local_memory import sort_timeline
 from mufti_family_dossier import FURQAN_ARIHA, FURQAN_COVER, FURQAN_EXCERPT, MECLIS_1767, PETITION
 from serjilla_yaqubi_and_mufti_books import CHERRY_ESTIMATE, REGISTER_SCAN, YAQUBI_NEXT
@@ -27,6 +28,8 @@ MASALIK_NEXT = MASALIK_PAGE.split("#")[0] + "#page=80"
 KHIZANA = "https://sites.dlib.nyu.edu/viewer/books/aub_aco001194/display?lang=ar"
 KHIZANA_LODGE = "https://mc.dlib.nyu.edu/files/books/aub_aco001194/aub_aco001194_lo.pdf#page=184"
 KHIZANA_DATE = KHIZANA_LODGE.split("#")[0] + "#page=185"
+GHAZZI_ALEPPO_LODGE = GHAZZI_VOLUME2 + "#page=385"
+FURQAN_ALEPPO_LODGE = FURQAN_ARIHA.split("#")[0] + "#page=47"
 ACAPS = (
     "https://www.acaps.org/fileadmin/Data_Product/Main_media/"
     "13_idleb_governorate_profile_annexes_sector_analysis_pre_crisis_governorate_profile.pdf#page=16"
@@ -64,6 +67,13 @@ ALEPPO_LODGE = (
     "ويذكر إنشاء زاويته في محلة باب الأحمر سنة ١٢٩٨هـ. وفي ص٨٤ من «الفرقان الدامغ» يذكر "
     "تجديد زاوية الباب الأحمر وزيادتها، بعد خبر زاويتي أريحا والمعرة في ص٨٣. "
     "يوفّر النصّان وصفًا معاصرًا لثلاثة مواضع ومراحل مختلفة من عمل الصيادي."
+)
+BAB_AL_AHMAR_DATES = (
+    "في ص٣٧٨–٣٨٠ من الطبعة الأولى لـ«نهر الذهب»، يسمّي الغزي محلة أوغلبك بباب الأحمر أيضًا، "
+    "ويؤرخ بدء بناء الزاوية الصيادية إلى ١٢٩٥هـ وتمامه إلى ١٣٢٧هـ، ويصف انتقال مدخلها إلى شفير خندق القلعة. "
+    "يضع الصيادي إنشاء زاويته في باب الأحمر سنة ١٢٩٨هـ في «خزانة الإمداد»، "
+    "ويروي في «الفرقان الدامغ» أن والده عمّرها وأنه جدّدها ووسّعها. "
+    "يبقى اختلاف سنتَي البدء والإنشاء مفتوحًا، ويمكن مراجعته بحجة الوقف أو نقش مؤرّخ. الأخبار الثلاثة تخص زاوية حلب."
 )
 CHERRY_BASELINE = (
     "يلخّص ملحق «ملف محافظة إدلب» الصادر عن ACAPS وضع ما قبل الأزمة من أخبار منشورة في ٢٠٠٩ و٢٠١١. "
@@ -158,10 +168,11 @@ def add_lodge_sources(data):
     for index, (section, title, paragraphs, refs, links) in enumerate(data["muftiResearch"]):
         if section == "mufti-lodge":
             data["muftiResearch"][index] = (
-                section, title, [ZAWIYA, paragraphs[1], ALEPPO_LODGE],
-                "S979 S980 " + refs,
+                section, title, [ZAWIYA, paragraphs[1], BAB_AL_AHMAR_DATES],
+                "S979 S980 S983 " + refs,
                 [(FURQAN_ARIHA, "ص٨٣، نص الوقف في النسخة ٦٠٨"), ("witnesses.html#W297", "مقارنة زاوية أريحا بالعريضة"),
-                 ("archive-access.html#A60", "صور النسخة وتعيين رقمها")] + links,
+                 ("archive-access.html#A60", "صور النسخة وتعيين رقمها"),
+                 ("witnesses.html#W299", "مقارنة تواريخ زاوية باب الأحمر")] + links,
             )
             break
     comparison = next(item for item in data["comparisons"] if item["id"] == "W130")
@@ -254,7 +265,8 @@ def add_witnesses(data):
              direct={"S979": FURQAN_ARIHA, "S650": MECLIS_1767 + "#page=48", "S980": KHIZANA_LODGE},
              links=[("family-mufti.html#mufti-lodge", "زاوية أريحا في ملف الأسرة"),
                     ("archive-access.html#A60", "ملف النسخة ٦٠٨ وموضع الصفحة"),
-                    ("archive-access.html#A58", "قيد الاستدعاء المختوم")],
+                    ("archive-access.html#A58", "قيد الاستدعاء المختوم"),
+                    ("witnesses.html#W299", "اختلاف تأريخ زاوية حلب")],
              sides=[
                  ("S979", "الفرقان الدامغ ص٨٣، نسخة ٦٠٨", "صورة طبعة ١٩٠٦",
                   "يسمّي الحاج محمد نوري أفندي آل المفتي ويذكر عمارة الزاوية ووقفها عليه ومخصّصاتها.",
@@ -283,3 +295,46 @@ def add_witnesses(data):
                   "١٦٠ هكتارًا ونحو ٤٠ ألف شجرة في المحافظة.", "العدد ومساحة الزراعة تقديران للموسم."),
              ]),
     ])
+
+
+def add_aleppo_lodge_comparison(data):
+    add_cited_entries(data, REVIEW_DATE, [
+        ("S983", "C966", "T905", "late", "تاريخ الزاوية الصيادية في باب الأحمر بحلب",
+         "١٢٩٥–١٣٢٧هـ / ١٨٧٨–١٩١٠م، مدى البناء عند الغزي", (1878, 1910),
+         "زاوية أوغلبك في الطبعة الأولى من نهر الذهب",
+         BAB_AL_AHMAR_DATES, GHAZZI_VOLUME2, GHAZZI_ALEPPO_LODGE, "edition",
+         "كامل الغزي، نهر الذهب، الطبعة الأولى، ج٢ ص٣٧٨–٣٨٠ (الملف ص٣٨٤–٣٨٦).",
+         "S983", "S980 S979", "", "G05 G06", "", "بداية البناء ونهايته عند الغزي",
+         "verified", "قُرئت الصفحات الثلاث من صورة الطبعة الأولى. بقيت مقابلة تاريخَي ١٢٩٥ و١٢٩٨هـ بوثيقة مؤرخة."),
+    ])
+    data["evidence"].append(dict(
+        id="D375", category="printed-book", title="زاوية باب الأحمر ومدخلها عند الغزي",
+        detail=BAB_AL_AHMAR_DATES, refs="S983 S980 S979", period="١٢٩٥–١٣٢٧هـ، مدى البناء في وصف الغزي",
+        locator="نهر الذهب، الطبعة الأولى، ج٢ ص٣٧٨–٣٨٠ (الملف ص٣٨٤–٣٨٦)، فقرة الزاوية في ص٣٧٩.",
+        url=GHAZZI_ALEPPO_LODGE, state="linked-scan",
+        limit="النص يصف زاوية باب الأحمر في حلب ويبيّن مراحل بنائها.",
+        rights="رابط إلى صورة الطبعة الأولى في المجموعات العربية على الإنترنت.",
+    ))
+    data["comparisons"].append(
+        dict(id="W299", title="زاوية باب الأحمر في روايات الصيادي والغزي",
+             question="كيف أرّخ كل مؤلف بناء الزاوية الصيادية في حلب؟",
+             finding=BAB_AL_AHMAR_DATES, level="indirect", places="", gaps="G05 G06",
+             direct={"S983": GHAZZI_ALEPPO_LODGE, "S980": KHIZANA_DATE, "S979": FURQAN_ALEPPO_LODGE},
+             links=[("evidence.html#D375", "موضع الزاوية في الطبعة الأولى"),
+                    ("witnesses.html#W297", "خبر زاوية أريحا في ص٨٣")],
+             sides=[
+                 ("S983", "نهر الذهب، ج٢ ص٣٧٨–٣٨٠", "صورة طبعة أولى",
+                  "١٢٩٥هـ لبدء البناء و١٣٢٧هـ لاكتماله. كان المدخل من أوغلبك ثم نُقل إلى الخندق.",
+                  "يصف الغزي المحلة والعمارة من سياق حلب."),
+                 ("S980", "خزانة الإمداد، ص١٨٠–١٨١", "صورة طبعة ١٣٢٦هـ",
+                  "يؤرّخ الصيادي إنشاء زاويته بحلب بسنة ١٢٩٨هـ.",
+                  "يأتي التاريخ بين قصيدتين تؤرخان الزاوية."),
+                 ("S979", "الفرقان الدامغ، ص٨٤", "صورة طبعة ١٩٠٦",
+                  "ينسب عمارة زاوية باب الأحمر إلى والده ويذكر تجديده وزياداته عليها.",
+                  "النص يسمّي محلة باب الأحمر."),
+             ])
+    )
+    add_article_entries(data, [
+        ("ottoman", BAB_AL_AHMAR_DATES, "S983 S980 S979", "witnesses.html#W299", "تواريخ زاوية باب الأحمر بحلب"),
+    ])
+    sort_timeline(data)
