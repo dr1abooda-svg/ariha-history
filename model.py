@@ -3350,3 +3350,24 @@ d["releases"].append(dict(
         "تعيين ملف برهان الدين العياشي ومنشورَي نقابة إدلب، ومقابلة الرقمين المنشورين لجسر القساطل.",
     ],
 ))
+
+
+from funerary_court_and_road_records import add_funerary_court_and_road_records
+
+add_funerary_court_and_road_records(d)
+version = d["version"] = "3.9.146"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "ضبط تاريخ نقش ضريح فركيا ومقابلة ترجمتي قاضي المعرة كمال الدين عمر.",
+        "قراءة قيد غلال كفر لانا في سجل القدس ٥٩ وشهادة انتخاب الأهدلي لإفتاء الجسر سنة ١٩١٨.",
+        "توثيق الإنشاء والسير التجريبي المعلن لأوتوستراد اللاذقية–أريحا وأعمال تصريف المياه ضمن صيانته.",
+    ],
+))
