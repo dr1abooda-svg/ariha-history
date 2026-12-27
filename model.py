@@ -2982,3 +2982,22 @@ d["releases"].append(dict(
         "إضافة رابط المصوّرة المعيّنة في سجل هارفارد وتوثيق حالة الوصول.",
     ],
 ))
+
+from burhani_print import add_burhani_print
+
+add_burhani_print(d)
+version = d["version"] = "3.9.128"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "معاينة طبعة الحكم البرهاني سنة ١٣١٣هـ، وتثبيت رسم محمد مظهر آل المفتي ورقم قيد نسخة السليمانية القديم ٣٨٧.",
+        "توثيق رسالتَي مظهر إلى الطويراني وجوابيهما ومقابلة سياق ص٨–٩ بموضع ص٣٦–٣٧ من القول الفصل.",
+    ],
+))

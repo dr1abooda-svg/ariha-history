@@ -1424,6 +1424,7 @@ records[-1]["statusDate"] = REVIEW_DATE
 
 from serjilla_kafartab_and_school_archives import NANTES, YALE, YALE_COLLECTION
 from serjilla_yaqubi_and_mufti_books import BURHANI_FILE, BURHANI_NOTICE, SARKIS_AUTHOR, SARKIS_NOTE
+from burhani_print import BURHANI_REVIEW_DATE
 
 records.append(record(
     "A101", "ييل ونانت · الجريدة الرسمية لسنة ١٩٣٧", "١٩٣٧م، سنة العدد المطلوب",
@@ -1439,18 +1440,19 @@ records.append(record(
 records[-1]["statusDate"] = REVIEW_DATE
 
 records.append(record(
-    "A102", "الحكم البرهاني · صورة أصل الطبعة", "١٣١٣هـ / ١٨٩٥–١٨٩٦م، سنة الطبع في المعجم",
-    "education", "catalog", "1", "المطبعة العمومية؛ وصف نسخة رقمية من تكية حسيب",
-    "معجم المطبوعات العربية والمعرّبة ص١٦٩٧ وص١٢٥٣؛ المنشوران ٣٣٧٥ و٣٣٧٦",
-    "يعيّن مدخل سركيس عنوان الكتاب والمطبعة وسنة الطبع، ويسرد المنشور المعاصر اسم النسخة ومصدرها.",
-    "قُرئت صورتا المعجم ووصف المنشور. ما زالت صفحة عنوان الكتاب ومقدمته وخاتمته قيد الطلب.",
-    "اطلب صور الغلاف وصفحة العنوان والمقدمة والخاتمة. افحص ختم النسخة وأي عبارة تذكر اسم الأب أو النسبة البلدية أو الوظيفة.",
-    [(SARKIS_AUTHOR, "مدخل المؤلف عند سركيس"), (SARKIS_NOTE, "الحاشية في ترجمة الطويراني"),
-     (BURHANI_NOTICE, "وصف النسخة"), (BURHANI_FILE, "منشور ملف النسخة")],
-    "S960 S961 S720 S20", ["G05"],
-    [("witnesses.html#W285", "مقابلة رسم اسم المؤلف"), ("witnesses.html#W155", "اسم مظهر في أدلة القاضي")],
+    "A102", "الحكم البرهاني · صورة أصل الطبعة", "١٣١٣هـ / ١٨٩٥–١٨٩٦م، سنة الطبع",
+    "education", "original", "1", "مكتبة السليمانية في إسطنبول؛ تكايا–حسيب أفندي بحسب بطاقة النسخة",
+    "Tekkeler–Hasip Ef.، Eski Kayıt No. 387؛ منشور الملف ٣٣٧٥",
+    "قُرئ رسم محمد مظهر آل المفتي والمطبعة العمومية بمصر سنة ١٣١٣هـ في العنوان، والاسم نفسه في ص٢. آخر صفحة مطبوعة ص٣٩.",
+    "الرقم ٣٨٧ هو القيد القديم على البطاقة. هوية المؤلف في قيود القضاء وأصول الرسالتين تحتاج إلى وثائق إضافية.",
+    "تظهر بطاقة المكتبة والعنوان في صورة PDF رقم ١، والتصدير في الصورة ٢، وص٨–٩ في الصورة ٥، والرسالتان وجواباهما في الصورتين ١٠ و١٣، والخاتمة في الصورة ٢٠.",
+    [(BURHANI_FILE, "منشور ملف الطبعة"), (BURHANI_NOTICE, "وصف النسخة"),
+     (SARKIS_AUTHOR, "مدخل المؤلف عند سركيس"), (SARKIS_NOTE, "الحاشية في ترجمة الطويراني")],
+    "S991 S992 S960 S961 S720 S20", ["G05"],
+    [("evidence.html#D381", "صفحة العنوان وبطاقة المكتبة"), ("evidence.html#D382", "مواضع الرسالتين والجوابين"),
+     ("witnesses.html#W305", "مقابلة المطبوع بأدلة الأسرة")],
 ))
-records[-1]["statusDate"] = REVIEW_DATE
+records[-1]["statusDate"] = BURHANI_REVIEW_DATE
 
 from serjilla_archives_and_qawl import MOM_FIGURE, MOM_HOLDINGS, QAWL_FAMILY, QAWL_IMPRINT, QAWL_PASSAGE, QAWL_RECORD
 
