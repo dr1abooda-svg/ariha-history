@@ -3186,3 +3186,24 @@ d["releases"].append(dict(
         "مقابلة تراجم ابن محفوظ والبادنجكي والزرقا وتتبع ذكر أحمد مظهر، وتوثيق إعلان إزالة الأنقاض في أريحا وحصيلتها المنشورة.",
     ],
 ))
+
+
+from siath_and_qarnasiyya_research import add_siath_and_qarnasiyya_research
+
+add_siath_and_qarnasiyya_research(d)
+version = d["version"] = "3.9.138"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة نطاق رصد الكنيسة وأراضي سرجيلا في تقريرين، وتوثيق سياث والهرماس في الديوان ومعجم البلدان.",
+        "مقابلة ألفاظ منشآت وقف ابن ست العيش في بستاني الجوزة والمغيبين من صفحات الجندي.",
+        "توثيق عطاء الله المدرّس وتولية الزرقا أمانة الفتوى وقضاء حلب، وإضافة الإحصاء التراكمي للأنقاض في منطقة أريحا.",
+    ],
+))
