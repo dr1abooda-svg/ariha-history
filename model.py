@@ -3434,3 +3434,24 @@ d["releases"].append(dict(
         "تعيين مدخل حفظ جريدة النيل في دار الكتب المصرية وتوثيق مشاركة كفر روما في جلسة خدمات سنة ٢٠٢٦.",
     ],
 ))
+
+
+from deinit_and_idlib_petitions import add_deinit_and_idlib_petitions
+
+add_deinit_and_idlib_petitions(d)
+version = d["version"] = "3.9.150"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق مصبنة المحلة الغربية بأريحا، ومقابلة اسم كفر روما وموعد الوكالة في سجل القدس ٣٦.",
+        "تعيين قيدَي محمد نوري والكيّالي في دفتر واردات المشايخ ومتابعة هوية شيخ التكية.",
+        "عرض كنز تل دينيت وحفرياته وجرد لُقاه وبرنامج البحث حتى ٢٠٢٦، وإضافة خبر البارة في صلح ٥١٤هـ.",
+    ],
+))
