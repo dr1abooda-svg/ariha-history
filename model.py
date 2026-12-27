@@ -3061,3 +3061,23 @@ d["releases"].append(dict(
         "توثيق استئناف الهاتف الأرضي في أريحا سنة ٢٠١٧ ومقابلة إحالات زراعة الكرز في محافظة إدلب.",
     ],
 ))
+
+from serjilla_latmin_and_idlib_succession import add_serjilla_latmin_and_idlib_succession
+
+add_serjilla_latmin_and_idlib_succession(d)
+version = d["version"] = "3.9.132"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة تعاقب الإفتاء في إدلب سنة ١٣٢٤هـ بترجمتَي محمد طاهر العيّاشي ومحمد نوري الريحاوي في طبعة الطباخ الأولى.",
+        "تعيين المعصرة الكبرى P.01 في بطاقة صورة سرجيلا وقراءة خبرَي لطمين في حوادث ٤٧٧ و٤٧٨هـ.",
+        "مقابلة خدمات المعرة وأريحا، وإضافة شهادات سوق الكرز من موسمي ٢٠٢١ و٢٠٢٤.",
+    ],
+))
