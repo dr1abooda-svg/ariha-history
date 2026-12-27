@@ -1486,8 +1486,10 @@ for archive_record in records[-2:]:
 
 from serjilla_latmin_and_post import ACSAD_LIBRARY, FOX_CHERRIES, REVIEW_DATE as POST_REVIEW_DATE, STATISTICS
 from nafahat_and_press_collations import ACSAD_TABLE
+from idlib_court_and_national_cherries import CBS2018, CBS2019
 
 records[-1]["statusDate"] = POST_REVIEW_DATE
+
 records.append(record(
     "A105", "أكساد · المجموعة الإحصائية الزراعية السورية", "٢٠١٧م، السنة في عنوان المجموعة",
     "population", "catalog", "2", "مكتبة أكساد؛ وزارة الزراعة والإصلاح الزراعي السورية", "GE34",
@@ -1498,5 +1500,18 @@ records.append(record(
      (ACSAD_TABLE, "صف إدلب في الخارطة الاستثمارية")],
     "S998 S997 S990", ["G15"],
     [("witnesses.html#W310", "مقارنة رقم المساحة ومصادره")],
+))
+records[-1]["statusDate"] = POST_REVIEW_DATE
+
+records.append(record(
+    "A106", "المكتب المركزي للإحصاء · بيانات الكرز في سورية", "٢٠١٧–٢٠١٨م، سنوات البيانات المقابلة",
+    "population", "original", "2", "المكتب المركزي للإحصاء؛ لقطات الأرشيف الشبكي",
+    "فصل ٤؛ TAB23-4.XLS وTAB24-4.XLS وTAB25-4.XLS في مجموعتَي ٢٠١٨ و٢٠١٩",
+    "قُرئت صفوف الكرز في جداول مساحة الأشجار وعددها وإنتاجها، وتطابقت القيم المنشورة لسنة ٢٠١٧ بين المجموعتين.",
+    "تغطي الجداول إجمالي سورية. مصدر صف محافظة إدلب يُتابع في قيد أكساد GE34.",
+    "افتح حزمة الإصدار المطلوب، ثم فصل الزراعة، وابحث عن صف Cherries في الأوراق الثلاث. لاحظ أن الوحدات مقدّرة بالآلاف.",
+    [(CBS2018, "حزمة المجموعة الإحصائية ٢٠١٨"), (CBS2019, "حزمة المجموعة الإحصائية ٢٠١٩")],
+    "S1007 S1008 S990 S998", ["G15"],
+    [("witnesses.html#W315", "مقابلة الأرقام والنطاق"), ("archive-access.html#A105", "قيد طلب جدول المحافظة")],
 ))
 records[-1]["statusDate"] = POST_REVIEW_DATE

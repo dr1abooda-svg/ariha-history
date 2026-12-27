@@ -3021,3 +3021,23 @@ d["releases"].append(dict(
         "توثيق شهادة سوق الكرز في كفرحايا وتعيين نسخة المجموعة الإحصائية الزراعية لدى أكساد.",
     ],
 ))
+
+from idlib_court_and_national_cherries import add_idlib_court_and_national_cherries
+
+add_idlib_court_and_national_cherries(d)
+version = d["version"] = "3.9.130"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة وظائف مظهر في سالنامات محكمة إدلب، وإثبات وروده رئيسًا للكتّاب ومحمد نوري نائبًا في قيد المحكمة الشرعية سنة ١٣٢٢هـ.",
+        "توثيق فسيفساء البيت التاسع في سرجيلا، ومقابلة تل لطمين بموضع محطة البريد المملوكية المرجّح.",
+        "إضافة عنوان مركز بريد أريحا في دليل ٢٠٢٦ وقراءة جداول الكرز الوطنية في المجموعتين الإحصائيتين ٢٠١٨ و٢٠١٩.",
+    ],
+))
