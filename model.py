@@ -3081,3 +3081,24 @@ d["releases"].append(dict(
         "مقابلة خدمات المعرة وأريحا، وإضافة شهادات سوق الكرز من موسمي ٢٠٢١ و٢٠٢٤.",
     ],
 ))
+
+
+from latmin_roads_and_cherry_records import add_latmin_roads_and_cherry_records
+
+add_latmin_roads_and_cherry_records(d)
+version = d["version"] = "3.9.133"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة مخطط معصرة الجناح الغربي في سرجيلا ومقابلة خبر لطمين وتل فاس في شعبان ٤٢٩هـ.",
+        "إضافة قراءة أولية من محلة عليم وفصل فتح شارع أبي العلاء عن تعبيد طريق المعرة وأريحا.",
+        "توثيق نطاق تقدير مساحة كرز أريحا وشهادة مزارع من جوزف عن بيع محصوله في سوقها.",
+    ],
+))
