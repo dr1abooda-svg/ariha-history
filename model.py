@@ -3308,3 +3308,24 @@ d["releases"].append(dict(
         "توثيق إعلانَي ترميم بلديتي مرعيان وبليون ضمن جبل الزاوية.",
     ],
 ))
+
+
+from jerusalem_index_and_regional_records import add_jerusalem_index_and_regional_records
+
+add_jerusalem_index_and_regional_records(d)
+version = d["version"] = "3.9.144"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة مبالغ كفر لانا والنيرب وكفر روما من طبعة إرسيكا لسجلَي القدس ٥٧ و٦٧، ومقابلة موضع المائة سلطاني.",
+        "توثيق مدافن معرة الشلف، ومقابلة وصف أسواق سرمين وصناعة الصابون، وتدقيق سياق رؤوس تدريس إستانبول في قيد مظهر.",
+        "توثيق زيارة سرجيلا وجبل الأربعين ثم ورودهما في أولويات التأهيل بمديرية سياحة إدلب.",
+    ],
+))
