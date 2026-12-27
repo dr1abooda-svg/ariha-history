@@ -1,4 +1,5 @@
 """Archival access guide with precise page links where available."""
+from nafahat_and_press_collations import HARVARD_MARC, NAFAHAT_HARVARD_IMAGES, NAFAHAT_HARVARD_RECORD
 from afis_and_historical_grid import AWM_SARAQEB, FELLI_PDF, FELLI_UPDATE, LOUVRE, MAP_COMMONS, POGNON
 from ariha_names_and_waqf import AMIN_641, IGARASHI_NEW, QANIBAY_CATALOGUE, QANIBAY_THESIS, THESIS
 from aleppo_register6_and_kafr_lata import AMIN_CATALOG, IGARASHI, REGISTER_TEXT, TABAN
@@ -518,10 +519,13 @@ records.extend([
         "OE_Arp_0018 · 297.73 NUR · 1316 H.",
         "ورد هذا الرقم في حاشية يلدز ٢٥٤ وإيشيق ٨٠، في ترجمة مفتي إدلب محمد نوري.",
         "تحتاج صفحة العنوان وخاتمة الطبعة إلى المعاينة المباشرة.",
-        "اطلب صفحة العنوان والخاتمة وص٢٠ لمقابلة إحالة الفراغ سنة ١٣١١هـ، وص٣١–٣٢ لفحص العبارات عن الصيادي.",
+        "اطلب صفحة العنوان والخاتمة وص٢٠ من نسخة أتاتورك وصور الصفحات المناظرة من هارفارد 990028225990203941. أعاد رابط الصور ٤٠٣ عند الفحص.",
         [("https://unis.karabuk.edu.tr/app_files/2026/01/Yayin_Pdf_2079_049ccae1.pdf#page=14", "حاشية إيشيق ورقم النسخة"),
-         (YILDIZ, "قائمة مؤلفات محمد نوري عند يلدز")],
-        "S652 S253 S189 S459 S813", ["G05"], [("family-mufti.html#mufti-books", "قائمة المؤلفات"),
+         (YILDIZ, "قائمة مؤلفات محمد نوري عند يلدز"),
+         (NAFAHAT_HARVARD_RECORD, "سجل هارفارد لطبعة الإسكندرية"),
+         (NAFAHAT_HARVARD_IMAGES, "رابط صور نسخة هارفارد كما في الفهرس"),
+         (HARVARD_MARC, "بيانات MARC العامة")],
+        "S652 S253 S189 S459 S813 S988", ["G05"], [("family-mufti.html#mufti-books", "قائمة المؤلفات"),
          ("family-mufti.html#mufti-nafahat-dates", "مقارنة تاريخ التأليف والطبعات")],
     ),
 ])

@@ -821,7 +821,7 @@ assert.match(d.comparisons.find(entry=>entry.id==="W299").finding,/١٢٩٥هـ.
 assert.match(d.evidence.find(entry=>entry.id==="D189").locator,/IST_MFT_MSH_DFT02_1767_01_22/);
 
 assert.match(d.comparisons.find(entry=>entry.id==="W300").finding,/P\.02.*الجدار الشمالي/);
-assert.match(d.comparisons.find(entry=>entry.id==="W303").finding,/ص٢٠.*مناقب أحمد الرفاعي.*١٨٩٨م/);
+assert.match(d.comparisons.find(entry=>entry.id==="W303").finding,/ص٢٠.*مناقب أحمد الرفاعي.*١٨٩٨ أو ١٨٩٩م/);
 assert.match(d.evidence.find(entry=>entry.id==="D377").locator,/ص١٤١.*٤٦ظ/);
 assert.match(d.evidence.find(entry=>entry.id==="D380").detail,/٥٬٧٣٨ هكتارًا.*١١٬١٣٩ طنًا/);
 assert.deepEqual(Array.from(d.registerSamples.filter(entry=>entry.id==="AR78"), entry=>entry.reading),["عمر"]);
