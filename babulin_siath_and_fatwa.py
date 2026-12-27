@@ -258,3 +258,58 @@ def add_documents_and_comparisons(data):
             id=key, title=title, question=question, finding=finding, level=level,
             places=places, gaps=gaps, links=links, sides=sides,
         ))
+
+
+WAQF_EDITION = "https://archive.org/download/fnn03/fnn259.pdf"
+WAQF_PRINT_JUMP = WAQF_EDITION + "#page=138"
+WAQF_PRINT_NOTE = WAQF_EDITION + "#page=248"
+WAQF_PRINT_FINDING = (
+    "يعرّف فهمي عبد العليم الحجة برقم ٩٣٨ في ص١١١ و١١٣ من كتابه الصادر سنة ٢٠٠٣. "
+    "وفي ص١٣٦ ينتقل ترقيم النص المنشور من السطر ٣٤٤ إلى السطر ٤٨١. "
+    "وتعيّن ملاحظة ص٢٤٦ الأسطر ٣٤٥–٤٨٠ لأوقاف المؤيد في الشام. "
+    "تقع الأسطر ٤٣٠–٤٣٥ التي أحال إليها لوازو لبند ريحا داخل القسم المتجاوَز في هذه الطبعة. "
+    "تبقى مطابقة بند ريحا مرهونة بصورة الحجة أو بما يتاح من ملحق رسالة ١٩٨٨."
+)
+
+
+def add_waqf_print_omission(data):
+    add_cited_entries(data, REVIEW_DATE, [
+        ("S1095", "C1078", "T1017", "medieval", "أوقاف الشام في نشر حجة المؤيد شيخ",
+         "٨٢٣هـ للحجة، ٢٠٠٣م للكتاب", (2003, 2003),
+         "موضع تجاوز أوقاف الشام في طبعة ٢٠٠٣", WAQF_PRINT_FINDING,
+         WAQF_EDITION, WAQF_PRINT_JUMP, "book",
+         "فهمي عبد العليم، العمارة الإسلامية في عصر المماليك الجراكسة، المجلس الأعلى للآثار، ٢٠٠٣، "
+         "ص١١١ و١١٣ و١٣٦ و٢٤٦ (الملف ص١١٣ و١١٥ و١٣٨ و٢٤٨).",
+         "S1095", "S1086 S876 S224 S112", "L01", "G07", "", "سنة الطبعة المفحوصة",
+         "verified", "عوينت صفحات رقم الحجة وقفزة الترقيم وملاحظة القسم الشامي."),
+    ])
+    add_article_entries(data, [
+        ("medieval", WAQF_PRINT_FINDING, "S1095 S224 S1086 S876",
+         "evidence.html#D455", "الموضع الذي تجاوزته طبعة الحجة سنة ٢٠٠٣"),
+    ])
+    data["evidence"].append(dict(
+        id="D455", category="printed-book", title="موضع تجاوز أوقاف الشام في طبعة حجة المؤيد",
+        detail=WAQF_PRINT_FINDING, refs="S1095 S224 S1086 S876", period="٨٢٣هـ للحجة، ٢٠٠٣م للطبعة",
+        locator="العمارة الإسلامية في عصر المماليك الجراكسة، ص١٣٦ و٢٤٦ (الملف ص١٣٨ و٢٤٨).",
+        url=WAQF_PRINT_JUMP, state="linked-scan",
+        limit="تخص الشواهد الطبعة المطبوعة سنة ٢٠٠٣. يلزم فحص صورة الأسطر نفسها من الحجة أو ملحق الرسالة.",
+        rights="إحالة إلى النسخة المصورة وبيانات الطبعة.",
+    ))
+    comparison = next(row for row in data["comparisons"] if row["id"] == "W370")
+    comparison["finding"] += " " + WAQF_PRINT_FINDING
+    comparison["links"].extend([
+        ("evidence.html#D455", "قفزة الترقيم في طبعة ٢٠٠٣"),
+        (WAQF_PRINT_NOTE, "ملاحظة الأسطر ٣٤٥–٤٨٠"),
+    ])
+    comparison["sides"].append(
+        ("S1095", "طبعة ٢٠٠٣ ص١٣٦ و٢٤٦", "النص المطبوع وحاشيته",
+         "يتجاوز المتن أسطر أوقاف الشام ٣٤٥–٤٨٠.",
+         "تقع إحالة بند ريحا ٤٣٠–٤٣٥ ضمن هذه الفجوة في النشر."),
+    )
+    apply_gap_reviews(data, Path(__file__).with_name("waqf-printed-edition-review.json"))
+    waqf_gap = next(gap for gap in data["gaps"] if gap["id"] == "G07")
+    waqf_gap["reason"] = [
+        "تعيّن رقم الحجة ٩٣٨ قديم. ويتجاوز كتاب سنة ٢٠٠٣ الأسطر ٣٤٥–٤٨٠ التي تضم موضع البند المشار إليه. "
+        "يحتاج بند ريحا إلى صورة الأصل أو فحص ملحق رسالة ١٩٨٨ المحفوظة وفق الإحالة بجامعة القاهرة."
+    ]
+    sort_timeline(data)

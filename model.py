@@ -3230,7 +3230,7 @@ d["releases"].append(dict(
 ))
 
 
-from babulin_siath_and_fatwa import add_babulin_siath_and_fatwa
+from babulin_siath_and_fatwa import add_babulin_siath_and_fatwa, add_waqf_print_omission
 
 add_babulin_siath_and_fatwa(d)
 version = d["version"] = "3.9.140"
@@ -3248,5 +3248,21 @@ d["releases"].append(dict(
         "توثيق منحوتات بابولين الرومانية وعرضها بمتحف المعرة، ومقابلة خبر سياث عند أسامة بن منقذ بروايتي ياقوت وابن العديم.",
         "تعيين مكتبة جامعة القاهرة للبحث عن ملحق حجة المؤيد شيخ، ومقابلة نقش خان أسعد باشا برواية الجندي عن حجارة القلعة.",
         "توثيق أسماء العاملين في دار فتوى حلب وصلتها العلمية بابن محفوظ، وتوثيق بدء رفع الأنقاض في إحسم.",
+    ],
+))
+
+add_waqf_print_omission(d)
+version = d["version"] = "3.9.141"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق موضع تجاوز الأسطر ٣٤٥–٤٨٠ الخاصة بأوقاف الشام في طبعة حجة المؤيد شيخ لسنة ٢٠٠٣، ومقابلته بإحالة بند ريحا.",
     ],
 ))
