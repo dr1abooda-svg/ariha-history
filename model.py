@@ -3392,3 +3392,24 @@ d["releases"].append(dict(
         "توثيق أعمال طريق حلب عبر أريحا سنة ١٩٢٥، وشاهدَي الكهرباء في عين التينة وإنب.",
     ],
 ))
+
+
+from kafr_ruma_and_burhani_context import add_kafr_ruma_and_burhani_context
+
+add_kafr_ruma_and_burhani_context(d)
+version = d["version"] = "3.9.148"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة نقش مدفن كفر روما وخبر حصنها، وتعيين إحالة تحرير ٩٣ إلى ص٤٧٧.",
+        "قراءة وكالة كفر لانا وكفر روما سنة ٩٦٥هـ وإقرار يعيّن قاضي المعرة في ٩٩٦هـ.",
+        "توثيق سياق النيل في الحكم البرهاني، ونشاط كامل شحادة وزيارة التدريب الميداني إلى سرجيلا والبارة.",
+    ],
+))
