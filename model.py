@@ -3144,3 +3144,24 @@ d["releases"].append(dict(
         "توثيق اسم معلم القاضي المقيّد، وفهرسة إعلان تأجير محال سوق الهال، وإضافة شهادة عن تين كنصفرة في سوق أريحا.",
     ],
 ))
+
+
+from press_dimensions_and_muhayya_records import add_press_dimensions_and_muhayya_records
+
+add_press_dimensions_and_muhayya_records(d)
+version = d["version"] = "3.9.136"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة قياس معصرة سرجيلا في تقرير تسوكوبا بملف الترشيح، وتوثيق باب شيث ومعالم المحيا وعين آسية.",
+        "إضافة قراءتين من محلة عليم ومقابلة تراجم محمد علي الكحيل والقاضي المقيّد وعبد الرحمن الكواكبي.",
+        "مقابلة بطاقتَي إعلانَي تأجير المحال في أريحا وتعيين رقم إعلان تموز ٢٠٢١.",
+    ],
+))
