@@ -2952,3 +2952,23 @@ d["releases"].append(dict(
         "مقابلة تواريخ زاوية باب الأحمر بحلب في الطبعة الأولى من نهر الذهب مع خزانة الإمداد والفرقان الدامغ.",
     ],
 ))
+
+from nafahat_and_press_collations import add_nafahat_and_press_collations
+
+add_nafahat_and_press_collations(d)
+version = d["version"] = "3.9.126"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "معاينة نسخة النفحات الهدائية بجامعة ميشيغان ومقابلتها بفهرسة هارفارد والإحالات إلى طبعة البصير.",
+        "تعيين معصرة سرجيلا P.02، ومقابلة الأطميم ولطمين عند ابن العديم، وإضافة قراءة من المحلة الثانية.",
+        "توثيق وظيفة سوق أريحا في تسويق الكرز وصف محافظة إدلب في الخارطة الاستثمارية الزراعية.",
+    ],
+))
