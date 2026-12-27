@@ -54,7 +54,7 @@ from nuri_and_ariha_appointments import (
 from park_and_landscape import LAYER_ITEM, NAVIGATOR, PARK_MAP, PARK_RECORD, PARK_SECTION
 from mufti_ahdali_research import AARI_COPIES, AHDALI_ITEM, AHDALI_SAHYUN, AHDALI_STUDENTS, AHDALI_VARIANT, JUNDI_PDF
 from mufti_family_collation import FURQAN_ISTANBUL
-from mufti_family_dossier import FURQAN_CATALOGUE, FURQAN_EXCERPT, MECLIS_1767, MECLIS_EDITION
+from mufti_family_dossier import FURQAN_ARIHA, FURQAN_CATALOGUE, FURQAN_COVER, FURQAN_EXCERPT, MECLIS_1767, MECLIS_EDITION
 from mufti_office_and_family_research import IDLIB_1916, ILMIYE_CATALOG, JISR_1916
 from jarade_avariz_and_road import GUNDUZ
 from mufti_register_and_water_research import ATATURK_NUR, BIB_ALEX, ISAM_ACCESS, ISAM_MUFTIS, NUR_1306, PROMOTION, YILDIZ
@@ -505,10 +505,10 @@ records.extend([
         "دفتر الوارد ١٧٦٧؛ قيد ٢٥٢؛ استدعاء ٦٤٨٨؛ إحالة هامشية ١٦٠",
         "قُرئ في ص٣٤٢ من التفريغ طلب شيخ يدعى محمد نوري لإعادة مخصّص طعام لزاويته في قضاء إدلب.",
         "قيد الوارد يلخص العريضة. هوية صاحب الختم واسم الزاوية ونتيجة الطلب قيد التحقق.",
-        "اطلب أصل الاستدعاء المختوم ٦٤٨٨ وصورة قيده والإحالة رقم ١٦٠، ثم قابل اسم الزاوية بنص الوقف المنسوب للصيادي.",
+        "اطلب أصل الاستدعاء المختوم ٦٤٨٨ وصورة قيده والإحالة رقم ١٦٠، ثم قابل الاسم والموضع بخبر وقف زاوية أريحا.",
         [(MECLIS_1767 + "#page=48", "صورة صفحة التفريغ"), (MECLIS_EDITION, "بيانات نشر مجلد إسام"),
-         (FURQAN_CATALOGUE, "فهرس الفرقان الدامغ"), (FURQAN_EXCERPT, "المقتطف المنشور عن زاوية أريحا")],
-        "S650 S651 S189", ["G05", "G06"],
+         (FURQAN_ARIHA, "ص٨٣، صورة خبر الزاوية في الفرقان الدامغ")],
+        "S650 S651 S189 S979", ["G05", "G06"],
         [("evidence.html#D189", "بطاقة قيد العريضة"), ("witnesses.html#W130", "مقابلة خبر زاوية أريحا")],
     ),
     record(
@@ -528,20 +528,21 @@ for access_record in records[-8:]:
     access_record["statusDate"] = REVIEW_DATE
 
 furqan_access = record(
-    "A60", "الفرقان الدامغ لأبي الهدى الصيادي · نسختا مكتبة أتاتورك", "١٩٠٦م، سنة الطبعة المفهرسة",
-    "education", "catalog", "1", "مكتبة أتاتورك، بلدية إسطنبول، مجموعة عثمان أرغين",
-    "مدخل الفهرس ١١٨٧، النسختان ٦٠٨ و٦٤٧، ص١٦٤ (الملف ص١٩٠)",
-    "يسجل الفهرس نسختين لطبعة الهلال بمصر سنة ١٩٠٦، في ٩٧ صفحة.",
-    "تحتاج مطابقة صفحات ٨٣–٨٥ مع النص المتداول عن زاوية أريحا إلى صورة الطبعة؛ وحجة الوقف أصل مستقل.",
-    "اطلب الغلاف وصفحة العنوان وصفحات ٨٣–٨٥ من أي نسخة، وصورة ما يثبت رقم الحفظ.",
-    [(FURQAN_ISTANBUL, "صورة المدخل في الفهرس"), (FURQAN_EXCERPT, "المقتطف المنشور عن الزاوية")],
-    "S700 S651 S650", ["G05", "G06"],
-    [("evidence.html#D209", "بطاقة الفهرس"), ("family-mufti.html#mufti-lodge", "الزاوية في ملف الأسرة")],
+    "A60", "الفرقان الدامغ لأبي الهدى الصيادي · صورة النسخة ٦٠٨", "١٩٠٦م، سنة طبعة الهلال",
+    "education", "original", "1", "مكتبة أتاتورك، بلدية إسطنبول، مجموعة عثمان أرغين",
+    "النسخة ٦٠٨؛ مدخل الفهرس ١١٨٧، ص١٦٤ (الملف ص١٩٠)؛ نص أريحا ص٨٣ (صورة ٤٦).",
+    "يصف الفهرس نسختين لطبعة الهلال بمصر سنة ١٩٠٦. تحمل صورة النسخة المعاينة رقم ٦٠٨ على العنوان والغلاف.",
+    "قُرئ نص عمارة زاوية أريحا ووقفها على محمد نوري في ص٨٣. تاريخ الوقف وشروطه ومطابقة عريضة ١٩١٠ تحتاج إلى الأصلين.",
+    "اطلب حجة وقف زاوية أريحا، وأصل الاستدعاء ٦٤٨٨ وإحالته ١٦٠. وقابل اسم الشيخ وحدود العقار والمخصّصات في الوثيقتين.",
+    [(FURQAN_COVER, "صفحة العنوان ووسم النسخة"), (FURQAN_ARIHA, "ص٨٣، نص زاوية أريحا والمعرة"),
+     (FURQAN_ISTANBUL, "مدخل النسختين في الفهرس"), (FURQAN_EXCERPT, "المقتطف المنشور")],
+    "S979 S700 S651 S650", ["G05", "G06"],
+    [("evidence.html#D372", "بطاقة الصورة والصفحة"), ("family-mufti.html#mufti-lodge", "الزاوية في ملف الأسرة")],
 )
 furqan_access["statusDate"] = REVIEW_DATE
 records.append(furqan_access)
 petition_access = next(entry for entry in records if entry["id"] == "A58")
-petition_access["related"].append(("archive-access.html#A60", "رقما نسختي الفرقان الدامغ"))
+petition_access["related"].append(("archive-access.html#A60", "صورة نص الزاوية في الفرقان الدامغ"))
 
 avariz_access = next(entry for entry in records if entry["id"] == "A17")
 avariz_access["known"] += " ويغطي قيد قضاء أريحا في الفهرس ص٣٠٤–٣٤٧."
