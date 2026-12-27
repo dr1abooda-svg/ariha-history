@@ -3371,3 +3371,24 @@ d["releases"].append(dict(
         "توثيق الإنشاء والسير التجريبي المعلن لأوتوستراد اللاذقية–أريحا وأعمال تصريف المياه ضمن صيانته.",
     ],
 ))
+
+
+from receipts_and_public_works import add_receipts_and_public_works
+
+add_receipts_and_public_works(d)
+version = d["version"] = "3.9.147"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة إقرار ٢٦٦ سلطانيًا وتعيين حجة محكمة معرة النعمان، وإضافة وكالة كفر روما وإحالات وقف الكوبرلي.",
+        "إضافة قراءتين من تحرير المحلة الثانية، وشاهدين عن موارد كفرلاتا ومياه كفرطاب.",
+        "توثيق أعمال طريق حلب عبر أريحا سنة ١٩٢٥، وشاهدَي الكهرباء في عين التينة وإنب.",
+    ],
+))
