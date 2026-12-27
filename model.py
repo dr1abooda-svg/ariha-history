@@ -3287,3 +3287,24 @@ d["releases"].append(dict(
         "تصحيح وحدة إحصاء الأنقاض في منطقة أريحا في بطاقة إحسم ومقابلتها بالمصدر المنشور في تشرين الثاني.",
     ],
 ))
+
+
+from mantaf_nahla_and_court_readings import add_mantaf_nahla_and_court_readings
+
+add_mantaf_nahla_and_court_readings(d)
+version = d["version"] = "3.9.143"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة خبرَي مغارة منطف وإسناد المشاهدة والكتابة في نحلة، وتصحيح رقم قرار تسجيل ربيعة وموضع صفحة المساحة.",
+        "حصر قيود سنة ٩٩٧هـ في فهرس القدس ومقابلة عبارتي رتبة مظهر في سالنامتَي إدلب والمعرة.",
+        "توثيق إعلانَي ترميم بلديتي مرعيان وبليون ضمن جبل الزاوية.",
+    ],
+))
