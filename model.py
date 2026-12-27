@@ -3329,3 +3329,24 @@ d["releases"].append(dict(
         "توثيق زيارة سرجيلا وجبل الأربعين ثم ورودهما في أولويات التأهيل بمديرية سياحة إدلب.",
     ],
 ))
+
+
+from frikya_inab_and_early_receipts import add_frikya_inab_and_early_receipts
+
+add_frikya_inab_and_early_receipts(d)
+version = d["version"] = "3.9.145"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق ضريح أبدربساس في فركيا، ومقابلة خبر حصن إنب عند ابن العديم بتعيينه في معجم البلدان وحاشية التحقيق.",
+        "قراءة دعوى مقاطعة كفر لانا والنيرب في سجل القدس ٤٣ وتفصيل غلال كفر روما في السجل ٤٦.",
+        "تعيين ملف برهان الدين العياشي ومنشورَي نقابة إدلب، ومقابلة الرقمين المنشورين لجسر القساطل.",
+    ],
+))
