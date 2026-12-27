@@ -3001,3 +3001,23 @@ d["releases"].append(dict(
         "توثيق رسالتَي مظهر إلى الطويراني وجوابيهما ومقابلة سياق ص٨–٩ بموضع ص٣٦–٣٧ من القول الفصل.",
     ],
 ))
+
+from serjilla_latmin_and_post import add_serjilla_latmin_and_post
+
+add_serjilla_latmin_and_post(d)
+version = d["version"] = "3.9.129"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين معصرة البيت التاسع في سرجيلا برقم P.03، وقراءة مدخل لطمين في صورة معجم البلدان.",
+        "قراءة اسم مظهر أفندي في خانتَي الكتابة بمحكمة إدلب، وتوثيق قيدَي البريد والبرق لأريحا سنة ١٩٢٧.",
+        "توثيق شهادة سوق الكرز في كفرحايا وتعيين نسخة المجموعة الإحصائية الزراعية لدى أكساد.",
+    ],
+))
