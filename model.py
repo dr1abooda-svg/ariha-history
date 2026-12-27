@@ -3123,3 +3123,24 @@ d["releases"].append(dict(
         "تعيين ملفات المعرة وإدلب والهاتف في فهرس الانتداب وتوثيق بداية مزاد الكرز في أريحا سنة ٢٠٢٦.",
     ],
 ))
+
+
+from press_arches_and_ariha_market import add_press_arches_and_ariha_market
+
+add_press_arches_and_ariha_market(d)
+version = d["version"] = "3.9.135"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين الأقواس الأربعة في معصرة سرجيلا الكبرى، وإضافة شاهد بقايا العنب والزيتون.",
+        "مقابلة وادي بني عليم وعين آسية بخبر السيل ووصف طريق المعرة، وتسجيل قراءة من السطر الحادي عشر في تحرير ٣٩٧.",
+        "توثيق اسم معلم القاضي المقيّد، وفهرسة إعلان تأجير محال سوق الهال، وإضافة شهادة عن تين كنصفرة في سوق أريحا.",
+    ],
+))
