@@ -3266,3 +3266,24 @@ d["releases"].append(dict(
         "توثيق موضع تجاوز الأسطر ٣٤٥–٤٨٠ الخاصة بأوقاف الشام في طبعة حجة المؤيد شيخ لسنة ٢٠٠٣، ومقابلته بإحالة بند ريحا.",
     ],
 ))
+
+
+from rabia_and_maarra_courts import add_rabia_and_maarra_courts
+
+add_rabia_and_maarra_courts(d)
+version = d["version"] = "3.9.142"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق بقايا ربيعة واسمها في رحلة ١٨١٢ ومساحتها الأثرية في قرار ٢٠١٠، ومقابلة خبر حصن زور بوصف قلعة البارة.",
+        "توثيق قضاء سرمين ومعرة مصرين ومقابلة نواب المعرة والجسر في سالنامة ١٣٢٤هـ بشواهد مظهر، وتصحيح قراءة محمد مرآت.",
+        "تصحيح وحدة إحصاء الأنقاض في منطقة أريحا في بطاقة إحسم ومقابلتها بالمصدر المنشور في تشرين الثاني.",
+    ],
+))
