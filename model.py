@@ -3207,3 +3207,24 @@ d["releases"].append(dict(
         "توثيق عطاء الله المدرّس وتولية الزرقا أمانة الفتوى وقضاء حلب، وإضافة الإحصاء التراكمي للأنقاض في منطقة أريحا.",
     ],
 ))
+
+
+from siath_gazetteer_and_aleppo_council import add_siath_gazetteer_and_aleppo_council
+
+add_siath_gazetteer_and_aleppo_council(d)
+version = d["version"] = "3.9.139"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين مخرجَي الماء قرب معصرة سرجيلا وكنيستها، ومقابلة نقل حجارة سياث إلى قلعة المعرة بتأريخ بنائها.",
+        "قراءة موضعين لاسم عدلان في تحرير ٣٩٧، ومقابلة قيدَي بكري وأحمد في ثلاث سالنامات لحلب.",
+        "قراءة مدخل سياث في صورة المعجم الجغرافي ومقابلة إعلانَي صيانة القسم المتضرر من المجمع الحكومي في أريحا.",
+    ],
+))
