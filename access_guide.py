@@ -37,6 +37,7 @@ from late_ottoman import TDBB as TDBB_PDF
 from mastuma_and_ariha_routes import GUIDE_FINDING, TIMAR_CODE, TIMAR_GUIDE, TIMAR_THESIS
 from facsimile_research import TD397_IMAGE
 from heritage_survey_and_waqf import DEPUTY, MUBARAK_SCAN, SAL1299_IDLIB, WAQF as MUBARAK_FINDING
+from idlib_early_court_and_communications import SAL1319_CHICAGO
 from water_landmarks_and_yearbooks import SAL1302_IDLIB, SAL1305_ARIHA, SAL1305_IDLIB
 from waqf_bara_and_register_evidence import WAQF_BOOK, WAQF_PHOTO_FINDING, WAQF_PLATES
 from waqf_index_and_village_rows import AMIN_ENTRY, SAL1300_IDLIB, WAQF_CATALOGUE
@@ -218,12 +219,16 @@ yearbook_access["refs"] += " S361"
 yearbook_access["related"].append(("archive-access.html#A36", "العدد ٢٩ من المكتبة الوطنية التركية"))
 records.append(record(
     "A36", "سالنامة حلب ١٣١٩هـ · العدد ٢٩", "١٣١٩هـ / ١٩٠١–١٩٠٢م",
-    "yearbook", "catalog", "2", "المكتبة الوطنية التركية، أنقرة", "1960 SA 135 · 3713",
-    YEARBOOK_LOCATOR, "قُرئت بطاقة المجلد وفهرس الأعداد. صور قسم إدلب تحتاج إلى الوصول إلى المعرض.",
-    "افتح المجلد بصفة باحث وراجع الغلاف وفهرس قضاء إدلب وقيد مدير ناحية أريحا ووصف القصبة.",
-    [(YEARBOOK_29, "بطاقة العدد ٢٩"), (YEARBOOK_29_NOTE, "تعيين سنة النشرة في فهرس الأعداد")],
-    "S361 S321 S338", ["G04", "G05", "G06", "G15"],
-    [("timeline.html#T289", "قيد الوصول"), ("archive-access.html#A10", "أعداد إسام المقابلة")],
+    "yearbook", "catalog", "2", "المكتبة الوطنية التركية؛ مكتبة ريجنشتاين بجامعة شيكاغو",
+    "1960 SA 135 · 3713؛ OFC252",
+    YEARBOOK_LOCATOR + " وتفهرس جامعة شيكاغو العدد ٢٩ على خمس بطاقات ميكروفيش تحت OFC252، والعدد ٢٦ لسنة ١٣١٦هـ تحت OFC250.",
+    "قُرئت بطاقتا الحفظ وفهرس الأعداد. يعرض الحافظ التركي شاشة تسجيل الدخول عند فتح الصور.",
+    "اطلب الغلاف وفهرس إدلب وصفحات محكمتَي البداية والشرعية وملحقاتهما وقيد مدير ناحية أريحا ووصف القصبة.",
+    [(YEARBOOK_29, "بطاقة العدد ٢٩"), (YEARBOOK_29_NOTE, "تعيين سنة النشرة في فهرس الأعداد"),
+     (SAL1319_CHICAGO, "فهرس ميكروفيش جامعة شيكاغو OFC252 وOFC250")],
+    "S361 S321 S338 S1013 S1015", ["G04", "G05", "G06", "G15"],
+    [("timeline.html#T289", "قيد الوصول"), ("archive-access.html#A10", "أعداد إسام المقابلة"),
+     ("witnesses.html#W318", "وظائف المحكمة في الأعداد الأقدم")],
 ))
 records[-1]["statusDate"] = REVIEW_DATE
 

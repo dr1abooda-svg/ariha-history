@@ -3041,3 +3041,23 @@ d["releases"].append(dict(
         "إضافة عنوان مركز بريد أريحا في دليل ٢٠٢٦ وقراءة جداول الكرز الوطنية في المجموعتين الإحصائيتين ٢٠١٨ و٢٠١٩.",
     ],
 ))
+
+from idlib_early_court_and_communications import add_idlib_early_court_and_communications
+
+add_idlib_early_court_and_communications(d)
+version = d["version"] = "3.9.131"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "قراءة محكمة بداية إدلب في أعداد ١٣١٣–١٣١٥هـ، وتقديم أقدم قيد مقروء لمظهر في رئاسة كتابتها.",
+        "مقابلة بناء معصرة سرجيلا الكبرى وقراءة أصل وصف طريق لطمين عند العمري ونقله عند القلقشندي.",
+        "توثيق استئناف الهاتف الأرضي في أريحا سنة ٢٠١٧ ومقابلة إحالات زراعة الكرز في محافظة إدلب.",
+    ],
+))
