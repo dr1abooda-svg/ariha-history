@@ -22,6 +22,10 @@ REGISTER_57_ACCOUNT = QUDS_57 + "#page=177"
 REGISTER_67 = QUDS_67 + "#page=103"
 REGISTER_67_387 = QUDS_67 + "#page=261"
 REGISTER_67_CONTINUED = QUDS_67 + "#page=262"
+QUDS_69 = "https://openaccess.ircica.org/items/cfb371bd-8221-4ac1-ba70-0ed39e4fabb7/full"
+QUDS_69_PDF = "https://openaccess.ircica.org/bitstreams/863fe643-97b4-458f-9537-f4dc3bc72be6/download"
+REGISTER_69_RECEIPT = QUDS_69_PDF + "#page=79"
+REGISTER_69_AGENCY = QUDS_69_PDF + "#page=93"
 RUUS = "https://islamansiklopedisi.org.tr/ruus"
 RUUS_EXAMPLE = (
     "https://katalog.munzur.edu.tr/yayinaea/f670359f1d44336d4b83cdf7b8635f3b.pdf#page=1319"
@@ -59,7 +63,15 @@ PAGE_387 = (
     "وكلها مؤرخة في ٢٥ رمضان ٩٩٦هـ. تسجل ح١ دعوى في ريع وقف الأقصى من اللد والرملة، "
     "وتذكر ح٤ قبض ٥٠ سلطانية لوقف جمال الدين للقرّاء في المسجد الأقصى. "
     "بذلك قوبلت الإحالة الشائعة إلى ص٣٨٧ وسنة ٩٩٧هـ بفهرسها المطبوع، "
-    "وبقي تعيين موضع خبر المائة سلطاني لكفرلاثا والنيرب بحاجة إلى صورة الحجة."
+    "وقوبل خبر المائة سلطاني بموضعه المطابق في فهرس السجل ٦٩، ص٧٨ ح٥."
+)
+PAYMENT_997_DATE = "١٢ صفر ٩٩٧هـ / ٣١ كانون الأول ١٥٨٨م، قبض ريع ٩٩٥هـ"
+PAYMENT_997 = (
+    "في فهرس إرسيكا للسجل ٦٩، ص٧٨ ح٥ من السجل، قبض أحمد جلبي ناظر وقف الصخرة "
+    "من الشيخ شمس الدين بن أثير الدين القباقبي، جابي الوقف، ١٠٠ سلطاني عن ريع كفر لانا والنيرب "
+    "لسنة ٩٩٥هـ. تاريخ الحجة ١٢ صفر ٩٩٧هـ / ٣١ كانون الأول ١٥٨٨م. "
+    "وترد في السجل نفسه ص٩٨ ح١ وكالة مؤرخة في ٥ جمادى الأولى ٩٩٧هـ لقبض ريع القرى الثلاث "
+    "عن سنوات ٩٩٤–٩٩٦هـ. تبقى حصة كل قرية وقراءة الحجة الأصلية قيد التحقيق."
 )
 GRADE = (
     "يُستعمل «الرؤوس» في الاصطلاح العثماني لأوامر التعيين ومنح بعض الرتب. "
@@ -120,6 +132,12 @@ def add_jerusalem_index_and_regional_records(data):
          "صحيفة الثورة، حوار مع مدير سياحة إدلب، ٢٢ تشرين الثاني ٢٠٢٦؛ وسانا، ١٩ تشرين الأول ٢٠٢٦.",
          "S1116", "S556 S1118", "L01 L32", "G15", "", "تاريخ الزيارة وتاريخ نشر التصريح",
          "verified", "قُرئت المقابلة وتاريخ نشرها وقوبلت مع إعلان مسار الزيارة."),
+        ("S1119", "C1098", "T1037", "early", "موضع المائة سلطاني في سجل القدس ٦٩",
+         PAYMENT_997_DATE, (1588, 1588),
+         "١٠٠ سلطاني عن ريع كفر لانا والنيرب لسنة ٩٩٥هـ", PAYMENT_997, QUDS_69, REGISTER_69_RECEIPT,
+         "edition", "إبراهيم ربايعة، فهرس السجل ٦٩، ص٧٦ وص٩٠ (الملف ص٧٩ وص٩٣)، السجل ص٧٨ ح٥ وص٩٨ ح١.",
+         "S1119", "S823 S826 S1113 S1114", "L01 L03", "G06 G07 G08", "", "تاريخ الحجة؛ سنة الريع في وصفها",
+         "indirect", "قُرئ المبلغ والسنتان في الفهرس المطبوع، وتبقى صورة الحجة الأصلية مطلوبة."),
     ])
     for source, title, url, kind, locator, claim, event, places, gaps in [
         ("S1117", "وصف ابن بطوطة بساتين سرمين وصناعة الصابون", IBN_BATTUTA, "book",
@@ -140,7 +158,7 @@ def add_jerusalem_index_and_regional_records(data):
         ("ancient", BURIALS, "S1110", "witnesses.html#W385", "مدافن معرة الشلف في سجل كلارك"),
         ("medieval", SARMIN_MARKETS, "S1111 S1117", "witnesses.html#W386", "الأسواق والزيتون في سرمين"),
         ("ottoman", WAQF_984, "S1112", "witnesses.html#W387", "وكالة ريع القرى سنة ٩٨٤هـ"),
-        ("ottoman", PAYMENT_996 + " " + PAGE_387, "S1113 S1114",
+        ("ottoman", PAYMENT_996 + " " + PAGE_387 + " " + PAYMENT_997, "S1113 S1114 S1119",
          "witnesses.html#W387", "مبالغ القرى الثلاث ومراجعة ص٣٨٧"),
         ("ottoman", GRADE, "S1115 S1106", "witnesses.html#W388", "تاريخ رؤوس تدريس إستانبول"),
         ("contemporary", HERITAGE, "S1116 S1118", "witnesses.html#W389", "أولويات التأهيل في جبل الأربعين وسرجيلا"),
@@ -155,7 +173,7 @@ def update_related_entries(data):
     consultation = next(row for row in data["comparisons"] if row["id"] == "W238")
     consultation["finding"] = (
         consultation["finding"].replace("يسمّي الفهرس الجباة والقرى، ويصف", "تسمّي الخلاصة الرقمية الجباة والقرى، وتصف")
-        + " " + PAYMENT_996 + " " + PAGE_387
+        + " " + PAYMENT_996 + " " + PAGE_387 + " " + PAYMENT_997
     )
     consultation["links"].append(("witnesses.html#W387", "مقابلة طبعة إرسيكا ومبالغها"))
     consultation["sides"][0] = (
@@ -163,19 +181,40 @@ def update_related_entries(data):
         "٢١٤ سلطانية بحساب حلب للقرى الثلاث.",
         "ورد المبلغ إجماليًا في الفهرس المطبوع، وحذفته الخلاصة الرقمية.",
     )
+    consultation["sides"][2] = (
+        "S1119", "سجل ٦٩ ص٧٨ ح٥؛ طبعة إرسيكا ص٧٦", "فهرس مطبوع مقابل",
+        "١٠٠ سلطاني لوقف الصخرة عن ريع القريتين لسنة ٩٩٥هـ.",
+        "تاريخ إثبات القبض ١٢ صفر ٩٩٧هـ، والحصتان غير مفصّلتين في الخلاصة.",
+    )
+    for key in ("W197", "W198"):
+        earlier = next(row for row in data["comparisons"] if row["id"] == key)
+        earlier["finding"] += " " + PAYMENT_997
+        earlier["sides"][1] = consultation["sides"][2]
+        earlier["links"].append(("evidence.html#D473", "موضع المائة سلطاني في طبعة السجل ٦٩"))
     review = next(row for row in data["comparisons"] if row["id"] == "W382")
     review["links"].append((REGISTER_67_387, "ص٣٨٧ في فهرس إرسيكا المطبوع"))
     record = next(row for row in data["evidence"] if row["id"] == "D314")
     record["detail"] = consultation["finding"]
-    record["refs"] += " S1113 S1114"
-    record["locator"] += " فهرس إرسيكا ص٧٩ وص٢٣٧–٢٣٨."
+    record["refs"] += " S1113 S1114 S1119"
+    record["locator"] += " فهرس إرسيكا ص٧٩ وص٢٣٧–٢٣٨؛ طبعة السجل ٦٩ ص٧٦."
     for index, claim in enumerate(data["claims"]):
+        if claim[0] == "C809":
+            data["claims"][index] = (
+                claim[0], claim[1], PAYMENT_997_DATE, claim[3],
+                claim[4] + " " + PAYMENT_997, claim[5], claim[6] + " S1119",
+            )
         if claim[0] == "C878":
             wording = claim[4].replace(
                 "يسمّي الفهرس الجباة والقرى، ويصف", "تسمّي الخلاصة الرقمية الجباة والقرى، وتصف",
             )
             data["claims"][index] = (*claim[:4], wording + " " + PAYMENT_996, claim[5], claim[6] + " S1113")
             break
+    old_receipt = next(row for row in data["timeline"] if row["id"] == "T748")
+    old_receipt["description"] += " " + PAYMENT_997
+    old_receipt["refs"] += " S1119"
+    old_receipt.update(
+        period=PAYMENT_997_DATE, dateKind="تاريخ الحجة في فهرس السجل ٦٩", gregorianRange=(1588, 1588),
+    )
     event = next(row for row in data["timeline"] if row["id"] == "T817")
     event["description"] += " " + PAYMENT_996
     event["refs"] += " S1113"
@@ -204,13 +243,17 @@ def add_documents_and_comparisons(data):
          REGISTER_67, "linked-scan", "المبلغ إجمالي في ملخص الحجة المطبوع."),
         ("D470", "printed-book", "حجج ص٣٨٧ في طبعة السجل ٦٧", PAGE_387, "S1114 S1105 S826",
          "٢٥ رمضان ٩٩٦هـ", "ص٣٨٧ ح١–٥؛ إرسيكا ص٢٣٧–٢٣٨ (الملف ص٢٦١–٢٦٢).",
-         REGISTER_67_387, "linked-scan", "الصورتان للفهرس المطبوع، ويظل أصل إحالة المائة سلطاني مطلوبًا."),
+         REGISTER_67_387, "linked-scan", "الصورتان للفهرس المطبوع. قوبل مبلغ المائة سلطاني بموضعه في السجل ٦٩."),
         ("D471", "secondary", "تاريخ رؤوس التدريس في شاهد موازٍ لقيد مظهر", GRADE, "S1115 S1106 S1013",
          "١٣٠٧–١٣٢٦هـ", "مؤتمر أرتوين ص١٣٠٦؛ سالنامة حلب ١٣٢٦هـ ص٣٣٣.",
          RUUS_EXAMPLE, "text-only", "رقم قيد مظهر منقول كما طُبع وتفسيره يحتاج إلى سجل الرؤوس."),
         ("D472", "secondary", "زيارة جبل الأربعين وسرجيلا وأولويات التأهيل", HERITAGE, "S1116 S1118",
          "تشرين الأول وتشرين الثاني ٢٠٢٦م", "سانا ١٩ تشرين الأول؛ الثورة ٢٢ تشرين الثاني.",
          TOURISM, "text-only", "الزيارة والأولويات موثقتان، وتحتاج الأشغال إلى محاضرها."),
+        ("D473", "printed-book", "قبض ١٠٠ سلطاني عن ريع كفر لانا والنيرب", PAYMENT_997,
+         "S1119 S823 S826", "١٢ صفر ٩٩٧هـ؛ ريع ٩٩٥هـ",
+         "السجل ٦٩ ص٧٨ ح٥ وص٩٨ ح١؛ فهرس إرسيكا ص٧٦ وص٩٠ (الملف ص٧٩ وص٩٣).",
+         REGISTER_69_RECEIPT, "linked-scan", "المبلغ والسنتان في فهرس إرسيكا، وصورة الحجة الأصلية قيد البحث."),
     ]:
         data["evidence"].append(dict(
             id=key, category=category, title=title, detail=finding, refs=refs, period=period,
@@ -232,11 +275,13 @@ def add_documents_and_comparisons(data):
           ("S1117", "رحلة ابن بطوطة، الملف ص٥١", "وصف صناعة", "الزيتون والصابون والمنسوجات على طريق المعرة إلى حلب.",
            "يصف تداول الصابون في مصر والشام.")]),
         ("W387", "مبالغ كفر لانا والنيرب وكفر روما في فهرس إرسيكا",
-         "ما المبالغ المقروءة في الطبعتين، وأين تقع إحالة المائة سلطاني؟",
-         WAQF_984 + " " + PAYMENT_996 + " " + PAGE_387, "L01 L03", "G06 G07 G08",
+         "ما المبالغ المقروءة في فهارس السجلات، وأين تقع إحالة المائة سلطاني؟",
+         WAQF_984 + " " + PAYMENT_996 + " " + PAGE_387 + " " + PAYMENT_997, "L01 L03", "G06 G07 G08",
          [("evidence.html#D468", "حجتا السجل ٥٧"), (REGISTER_57_ACCOUNT, "المحاسبة في الحجة الثانية"),
           ("evidence.html#D469", "قيد ٢١٤ سلطانية"), ("evidence.html#D470", "موضع ص٣٨٧"),
-          (REGISTER_67_CONTINUED, "تتمة حجج ص٣٨٧ المطبوعة")],
+          (REGISTER_67_CONTINUED, "تتمة حجج ص٣٨٧ المطبوعة"),
+          ("evidence.html#D473", "قيد المائة سلطاني في السجل ٦٩"),
+          (REGISTER_69_AGENCY, "وكالة القبض في ص٩٨ ح١ من السجل ٦٩")],
          [("S1112", "سجل ٥٧ ص٢٢٨ ح١–٢", "وكالة ومحاسبة",
            "١٦٧ سلطانيًا عن كفر روما، و١٨٬٤٠٠ درهم عثماني واردة في الحجة الأخرى.",
            "الرقمان في حجتين مختلفتين، ولا يُفصّل الفهرس توزيع المبلغ الأخير."),
@@ -244,7 +289,10 @@ def add_documents_and_comparisons(data):
            "تحتاج معادلات الحساب والتوزيع إلى الحجة الأصلية."),
           ("S1114", "سجل ٦٧ ص٣٨٧ ح١–٥", "مقابلة تاريخ وموضع",
            "٢٥ رمضان ٩٩٦هـ؛ دعوى اللد والرملة في ح١ وقبض ٥٠ سلطانية لوقف القرّاء في ح٤.",
-           "موضع إحالة المائة سلطاني في الدراسة قيد البحث.")]),
+           "قوبل مبلغ الدراسة بموضعه المطابق في السجل ٦٩."),
+          ("S1119", "سجل ٦٩ ص٧٨ ح٥ وص٩٨ ح١", "قبض ووكالة",
+           "١٠٠ سلطاني عن ريع ٩٩٥هـ مثبتة في ١٢ صفر ٩٩٧هـ، ووكالة لاحقة عن سنوات ٩٩٤–٩٩٦هـ.",
+           "المبلغ للقريتين معًا. تبقى حصة كل قرية قيد التحقق.")]),
         ("W388", "تاريخ رؤوس التدريس في قراءة قيد مظهر", "ماذا يضيف شاهد مؤرخ إلى تفسير رتبة مظهر؟", GRADE,
          "L02", "G05 G06",
          [("evidence.html#D471", "المثال المؤرخ"), (RUUS, "الرؤوس في الموسوعة الإسلامية التركية"),
