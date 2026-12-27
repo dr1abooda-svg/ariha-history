@@ -1520,3 +1520,32 @@ records.append(record(
     [("witnesses.html#W315", "مقابلة الأرقام والنطاق"), ("archive-access.html#A105", "قيد طلب جدول المحافظة")],
 ))
 records[-1]["statusDate"] = POST_REVIEW_DATE
+
+
+from press_covers_and_mandate_records import FR_DISTRICTS, FR_PHONE, REVIEW_DATE as MANDATE_REVIEW_DATE
+
+nuri_personnel = next(item for item in records if item["id"] == "A21")
+nuri_personnel["request"] = (
+    "تذكر إسام في إعلان ١٨ كانون الأول ٢٠٢٦ إمكان طلب نسخ رقمية للبحث الأكاديمي بعد تحديد الرموز المرجعية. "
+    "يُذكر الملف 128/9 ورقم القيد 1618، وتُطلب ورقة الأحوال وأوراق التولية المتصلة به. "
+    "تُطلب صورة تذكرة الترفيع بجميع الهوامش من الأرشيف العثماني."
+)
+nuri_personnel["links"].append((
+    "https://www.isam.org.tr/haberler/aile-tarihi-ve-soy-arastirmalari-hakkinda-bilgilendirme",
+    "بيان إسام عن طلب نسخ الوثائق للبحث الأكاديمي",
+))
+nuri_personnel["statusDate"] = MANDATE_REVIEW_DATE
+
+records.append(record(
+    "A107", "الانتداب الفرنسي · المعرة وإدلب والهاتف", "١٩٢٨–١٩٣٠م، نطاق علبتين؛ فهرس المواضع بلا تاريخ",
+    "petition", "catalog", "2", "الأرشيف الدبلوماسي الفرنسي، رصيد الانتداب السوري اللبناني",
+    "FR MAE 1SL/1V/1593/I، 1593/J، 1588",
+    "يفهرس 1593/I أقضية سنجق حلب ومنها المعرة وإدلب، و1593/J فهرس مواضع حلب بالعربية، و1588 مشروع اتفاقية الهاتف.",
+    "تُقرأ الإحالات من الفهرس. يحتاج تعيين أريحا وخدماتها إلى أصل ملفات القضاءين ومشروع الاتفاقية.",
+    "اطلب ملفات المعرة وإدلب في 1593/I، وفهرس حلب العربي في 1593/J، ومشروع الهاتف في 1588 وملاحقه التي تسمي المراكز إن وجدت.",
+    [(FR_DISTRICTS, "ص٤–٥، ملفات القضاءين وفهارس المواضع"), (FR_PHONE, "ص٣، مشروع الهاتف"),
+     (FRENCH_INVENTORY, "فهرس خرائط الانتداب وسجلات المسح")],
+    "S1039 S1040 S1032 S1025 S996", ["G06", "G15"],
+    [("witnesses.html#W335", "مقابلة الإحالات"), ("witnesses.html#W329", "تأريخ طريق المعرة وأريحا")],
+))
+records[-1]["statusDate"] = MANDATE_REVIEW_DATE

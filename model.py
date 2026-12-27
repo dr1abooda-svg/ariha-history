@@ -3102,3 +3102,24 @@ d["releases"].append(dict(
         "توثيق نطاق تقدير مساحة كرز أريحا وشهادة مزارع من جوزف عن بيع محصوله في سوقها.",
     ],
 ))
+
+
+from press_covers_and_mandate_records import add_press_covers_and_mandate_records
+
+add_press_covers_and_mandate_records(d)
+version = d["version"] = "3.9.134"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة صورتَي معصرة سرجيلا الكبرى وتوقيت رواية ابن القلانسي مع خبرَي لطمين وتل فاس.",
+        "إضافة قراءتين من محلة عليم وتوثيق اسم محمد نوري آل المفتي وردمك طبعة النفحات على غلافها.",
+        "تعيين ملفات المعرة وإدلب والهاتف في فهرس الانتداب وتوثيق بداية مزاد الكرز في أريحا سنة ٢٠٢٦.",
+    ],
+))
