@@ -3228,3 +3228,25 @@ d["releases"].append(dict(
         "قراءة مدخل سياث في صورة المعجم الجغرافي ومقابلة إعلانَي صيانة القسم المتضرر من المجمع الحكومي في أريحا.",
     ],
 ))
+
+
+from babulin_siath_and_fatwa import add_babulin_siath_and_fatwa
+
+add_babulin_siath_and_fatwa(d)
+version = d["version"] = "3.9.140"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    date="2026-12-27",
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "توثيق منحوتات بابولين الرومانية وعرضها بمتحف المعرة، ومقابلة خبر سياث عند أسامة بن منقذ بروايتي ياقوت وابن العديم.",
+        "تعيين مكتبة جامعة القاهرة للبحث عن ملحق حجة المؤيد شيخ، ومقابلة نقش خان أسعد باشا برواية الجندي عن حجارة القلعة.",
+        "توثيق أسماء العاملين في دار فتوى حلب وصلتها العلمية بابن محفوظ، وتوثيق بدء رفع الأنقاض في إحسم.",
+    ],
+))
