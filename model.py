@@ -3165,3 +3165,24 @@ d["releases"].append(dict(
         "مقابلة بطاقتَي إعلانَي تأجير المحال في أريحا وتعيين رقم إعلان تموز ٢٠٢١.",
     ],
 ))
+
+
+from bustan_deeds_and_qarnasiyya import add_bustan_deeds_and_qarnasiyya
+
+add_bustan_deeds_and_qarnasiyya(d)
+version = d["version"] = "3.9.137"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "تعيين نطاق تصوير كنيسة سرجيلا جوًا، وقراءة موضع بلاد المعرة في طبعة رايت ودي خويه من رحلة ابن جبير.",
+        "توثيق حدود بستان الجنان في نقل حجتين من المعرة وإضافة قراءة إبراهيم في تحرير ٣٩٧.",
+        "مقابلة تراجم ابن محفوظ والبادنجكي والزرقا وتتبع ذكر أحمد مظهر، وتوثيق إعلان إزالة الأنقاض في أريحا وحصيلتها المنشورة.",
+    ],
+))
