@@ -3413,3 +3413,24 @@ d["releases"].append(dict(
         "توثيق سياق النيل في الحكم البرهاني، ونشاط كامل شحادة وزيارة التدريب الميداني إلى سرجيلا والبارة.",
     ],
 ))
+
+
+from kafr_ruma_waqf_and_research import add_kafr_ruma_waqf_and_research
+
+add_kafr_ruma_waqf_and_research(d)
+version = d["version"] = "3.9.149"
+sources = {item["id"]: item for item in d["sources"]}
+claims = {item[0]: item for item in d["claims"]}
+d["releases"].append(dict(
+    d["releases"][-1],
+    version=version,
+    sources=len(sources),
+    claims=len(claims),
+    timelineEvents=len(d["timeline"]),
+    evidenceRecords=len(d["evidence"]),
+    changes=[
+        "مقابلة رسم كفر روما وكفر دوما في وكالة ٩٨٤هـ، وتعيين قيود ريع الوقفين في سجل القدس ٦١.",
+        "توثيق تيجان كفر روما ومعاينة ١٩٧٧، وخبر الحصن في ٥١٣هـ، وحجة وقف العجيل وشاهد السكان.",
+        "تعيين مدخل حفظ جريدة النيل في دار الكتب المصرية وتوثيق مشاركة كفر روما في جلسة خدمات سنة ٢٠٢٦.",
+    ],
+))
